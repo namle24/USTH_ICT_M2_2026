@@ -1,6 +1,6 @@
 # Data Visualization labs (BC2.04, week 1)
 
-**Student:** LÊ Hoài Nam, student ID 2540079
+**Student:** Lê Hoài Nam, student ID 2540079
 
 The four lab notebooks of the course are completed and executed: every code cell has been run, and the
 exercises, questions and homework are answered in the notebooks themselves.

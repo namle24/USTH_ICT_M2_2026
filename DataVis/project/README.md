@@ -1,7 +1,7 @@
 # Data Visualization project: Population and Demography
 
 **Course:** BC2.04 Data Visualization (USTH, Master 2 ICT, 2026), N. Sidere and K. Bertet
-**Student:** LÊ Hoài Nam, student ID 2540079
+**Student:** Lê Hoài Nam, student ID 2540079
 
 The goal is to produce eight visualizations of the *Population and Demography* dataset
 (countries, 1950–2021, age groups, births by age of the mother). Each visualization is delivered as a

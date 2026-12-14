@@ -1,6 +1,6 @@
 # USTH ICT Master 2 (2026): coursework
 
-**Student:** LÊ Hoài Nam, student ID 2540079
+**Student:** Lê Hoài Nam, student ID 2540079
 **Programme:** Master 2 ICT / Data Science, University of Science and Technology of Hanoi (USTH)
 
 This repository is my fork of the course repository
