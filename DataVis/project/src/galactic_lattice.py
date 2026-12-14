@@ -6,8 +6,9 @@ of the class most (SelectiveStrategy), and repeats inside each group while it ho
 countries (RecursiveStrategy). The result is a lattice of concepts: a concept is a group of countries
 (extent) and the intervals that describe all of them (intent).
 
-Usage: python src/galactic_lattice.py NAME YEAR MIN_POP SUPPORT CLASS VAR [VAR ...]
-Writes: galactic/NAME_items.csv, NAME_concepts.csv, NAME_cover.csv, NAME_hasse_galactic.dot
+Usage: python src/galactic_lattice.py NAME YEAR MIN_POP SUPPORT CLASS VAR [VAR ...] [--hasse]
+Writes: galactic/NAME_items.csv, NAME_concepts.csv, NAME_cover.csv
+(and NAME_hasse_galactic.dot with --hasse: Galactic's own drawing, slow on 100+ concepts)
 """
 import sys
 import time
@@ -29,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "galactic"
 
 
-def run(name, year, min_pop, support, klass, variables):
+def run(name, year, min_pop, support, klass, variables, hasse=False):
     OUT.mkdir(exist_ok=True)
     d = pd.read_csv(ROOT / "data/processed/demography.csv").dropna(subset=["continent"])
     big = d.loc[(d.year == year) & (d.population >= min_pop), "code"]
@@ -75,13 +76,16 @@ def run(name, year, min_pop, support, klass, variables):
     edges = pd.DataFrame([(index[x], index[y]) for x, y in lattice.cover], columns=["lower", "upper"])
     edges.to_csv(OUT / f"{name}_cover.csv", index=False)
     items.to_csv(path, index=False)  # rewrite with names for readers
-
-    # Galactic's own Hasse diagram, kept as a reference
-    graph = ConceptHasseDiagramDrawer(domain_renderer=ConceptRenderer(display_items=False)).draw(lattice)
-    (OUT / f"{name}_hasse_galactic.dot").write_text(graph.digraph.source, encoding="utf-8")
     print("wrote", OUT / f"{name}_concepts.csv", f"{len(edges)} cover edges", flush=True)
+
+    if hasse:  # Galactic's own Hasse diagram, as a reference (the figures use src/draw_lattice.py)
+        graph = ConceptHasseDiagramDrawer(domain_renderer=ConceptRenderer(display_items=False)).draw(lattice)
+        (OUT / f"{name}_hasse_galactic.dot").write_text(graph.digraph.source, encoding="utf-8")
+        print("wrote", OUT / f"{name}_hasse_galactic.dot", flush=True)
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    run(a[0], int(a[1]), float(a[2]), int(a[3]), a[4], a[5:])
+    a = [x for x in sys.argv[1:] if x != "--hasse"]
+    if len(a) < 6:
+        sys.exit(__doc__)
+    run(a[0], int(a[1]), float(a[2]), int(a[3]), a[4], a[5:], hasse="--hasse" in sys.argv)

@@ -1,11 +1,14 @@
 """Draw a Galactic concept lattice (V7, V8) as a readable Hasse diagram.
 
-Reads galactic/NAME_concepts.csv and NAME_cover.csv written by galactic_lattice.py. Graphviz computes
-the layout only (dot -Tplain); the drawing is done with matplotlib so that every box shows:
-  - the number of countries in the concept (width of the bar = share of the 93 countries),
-  - the intervals it introduces (the new constraints compared with the concepts above it),
-  - its composition by continent (stacked bar, same colours as V1/V3),
-  - for small concepts (<= 8 countries), the names.
+Reads galactic/NAME_concepts.csv (and NAME_cover.csv if present) written by galactic_lattice.py.
+A lattice of 100+ concepts cannot be read, so it is simplified first:
+  - keep the top and the meet-irreducible concepts (exactly one upper cover): the groups produced by
+    the splits; the other concepts are only their intersections;
+  - merge a concept into its parent when it has fewer than MIN_GAP countries less.
+Graphviz computes the layout only (dot -Tplain); the drawing is done with matplotlib. Every box shows
+the number of countries, a stacked bar of their continents (length = share of all countries), the
+intervals introduced by the concept and its most populous members.
+Writes figures/NAME_lattice.png and galactic/NAME_drawn.csv (the concepts kept).
 Usage: python src/draw_lattice.py NAME "title" "subtitle"
 """
 import shutil
