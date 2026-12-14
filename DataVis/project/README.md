@@ -47,7 +47,8 @@ cd ..
 python src/galactic_lattice.py g1_structure 2021 1e7 12 continent median_age life_expectancy fertility_rate
 python src/galactic_lattice.py g2_mothers 2021 1e7 12 continent share_births_under20 share_births_35plus mean_age_mother
 cd src
-python draw_lattice.py g1_structure "..." "..."   # titles: see report/v7.tex and v8.tex
+python draw_lattice.py g1_structure "Continents are pure only at the extremes: young Africa, old Europe" "93 countries (10M+, 2021) described by median age, life expectancy, fertility; simplified lattice (14 of 121 concepts)"
+python draw_lattice.py g2_mothers "Early births join Africa and Latin America; late births join Europe and the Maghreb" "93 countries (10M+, 2021) described by the age of mothers at birth; simplified lattice (13 of 156 concepts)"
 cd ../report && latexmk -pdf v*.tex
 ```
 
@@ -68,6 +69,6 @@ src/        scripts (one per visualization + shared helpers)
 data/       raw and processed data
 figures/    PNG figures used in the PDFs
 tableau/    CSV extracts, .twb workbooks, network export (.gexf)
-galactic/   Galactic inputs and outputs (items, concepts, cover relation, Galactic's own Hasse diagram)
+galactic/   Galactic inputs and outputs (items, concepts, cover relation, concepts kept in the drawing); each run takes about 20 minutes
 report/     LaTeX sources and the 8 PDFs
 ```

@@ -1,0 +1,94 @@
+code,country,median_age,life_expectancy,fertility_rate,class
+AFG,Afghanistan,16.58,60.42,5.04,Asia
+DZA,Algeria,27.78,75.21,2.87,Africa
+AGO,Angola,16.34,62.96,5.3,Africa
+ARG,Argentina,31.4,73.95,1.58,South America
+AUS,Australia,37.26,83.56,1.65,Oceania
+AZE,Azerbaijan,31.57,71.0,1.71,Asia
+BGD,Bangladesh,24.73,71.1,2.17,Asia
+BEL,Belgium,40.94,81.66,1.6,Europe
+BEN,Benin,17.53,59.61,4.71,Africa
+BOL,Bolivia,24.18,61.43,2.62,South America
+BRA,Brazil,33.09,73.04,1.64,South America
+BFA,Burkina Faso,16.84,60.05,4.36,Africa
+BDI,Burundi,15.48,62.1,5.08,Africa
+KHM,Cambodia,25.35,69.3,2.66,Asia
+CMR,Cameroon,17.52,61.15,4.47,Africa
+CAN,Canada,40.1,81.98,1.43,North America
+TCD,Chad,14.98,53.14,6.26,Africa
+CHL,Chile,35.11,78.88,1.18,South America
+CHN,China,38.01,78.12,1.12,Asia
+COL,Colombia,30.8,72.7,1.68,South America
+CIV,Cote d'Ivoire,17.9,60.29,4.41,Africa
+CUB,Cuba,41.42,73.2,1.43,North America
+CZE,Czechia,42.64,77.23,1.82,Europe
+COD,Democratic Republic of Congo,15.79,60.04,6.16,Africa
+DOM,Dominican Republic,27.0,71.76,2.29,North America
+ECU,Ecuador,27.58,72.75,1.91,South America
+EGY,Egypt,23.64,68.98,2.75,Africa
+ETH,Ethiopia,18.33,65.33,4.18,Africa
+FRA,France,41.39,82.32,1.8,Europe
+DEU,Germany,44.92,81.11,1.58,Europe
+GHA,Ghana,20.56,64.29,3.49,Africa
+GRC,Greece,44.86,80.53,1.43,Europe
+GTM,Guatemala,21.89,67.86,2.39,North America
+GIN,Guinea,17.7,59.37,4.4,Africa
+HTI,Haiti,23.0,62.61,2.75,North America
+HND,Honduras,22.88,69.49,2.55,North America
+IND,India,27.35,67.28,2.01,Asia
+IDN,Indonesia,29.34,67.45,2.17,Asia
+IRN,Iran,31.84,73.75,1.71,Asia
+IRQ,Iraq,19.84,70.7,3.36,Asia
+ITA,Italy,46.77,82.87,1.25,Europe
+JPN,Japan,48.12,84.55,1.27,Asia
+JOR,Jordan,23.61,74.2,2.74,Asia
+KAZ,Kazakhstan,29.29,70.13,3.32,Asia
+KEN,Kenya,19.02,61.23,3.31,Africa
+MDG,Madagascar,18.56,62.52,4.1,Africa
+MWI,Malawi,17.11,64.78,3.79,Africa
+MYS,Malaysia,29.1,73.92,1.56,Asia
+MLI,Mali,15.23,59.12,5.78,Africa
+MEX,Mexico,28.22,69.75,1.97,North America
+MAR,Morocco,28.55,73.38,2.29,Africa
+MOZ,Mozambique,16.19,60.27,4.9,Africa
+MMR,Myanmar,28.98,65.55,2.16,Asia
+NPL,Nepal,24.02,68.38,2.02,Asia
+NLD,Netherlands,41.55,81.36,1.62,Europe
+NER,Niger,14.96,59.54,6.2,Africa
+NGA,Nigeria,17.39,53.46,4.64,Africa
+PRK,North Korea,35.57,73.44,1.81,Asia
+PAK,Pakistan,19.99,65.77,3.72,Asia
+PNG,Papua New Guinea,21.93,64.36,3.22,Oceania
+PER,Peru,28.8,71.6,2.03,South America
+PHL,Philippines,24.47,66.68,1.95,Asia
+POL,Poland,40.46,75.64,1.32,Europe
+PRT,Portugal,45.42,81.4,1.33,Europe
+ROU,Romania,42.22,72.74,1.72,Europe
+RUS,Russia,38.86,69.81,1.5,Europe
+RWA,Rwanda,19.03,66.85,3.84,Africa
+SAU,Saudi Arabia,28.51,77.09,2.17,Asia
+SEN,Senegal,18.63,66.87,3.94,Africa
+SOM,Somalia,15.31,55.7,6.35,Africa
+ZAF,South Africa,27.61,62.01,2.25,Africa
+KOR,South Korea,43.37,83.85,0.78,Asia
+SSD,South Sudan,17.31,57.05,4.05,Africa
+ESP,Spain,43.92,82.95,1.19,Europe
+LKA,Sri Lanka,32.32,76.28,2.0,Asia
+SDN,Sudan,17.96,64.46,4.46,Africa
+SWE,Sweden,39.64,83.02,1.67,Europe
+SYR,Syria,20.98,72.42,2.8,Asia
+TWN,Taiwan,42.32,80.78,0.98,Asia
+TZA,Tanzania,17.02,66.13,4.73,Africa
+THA,Thailand,38.71,77.61,1.23,Asia
+TUN,Tunisia,31.4,72.89,1.8,Africa
+TUR,Turkey,31.65,75.72,1.71,Asia
+UGA,Uganda,16.14,66.45,4.51,Africa
+UKR,Ukraine,41.07,71.63,1.15,Europe
+GBR,United Kingdom,39.32,80.71,1.58,Europe
+USA,United States,37.47,76.38,1.63,North America
+UZB,Uzbekistan,26.72,71.68,3.27,Asia
+VEN,Venezuela,28.56,71.54,2.1,South America
+VNM,Vietnam,31.48,74.14,1.94,Asia
+YEM,Yemen,18.08,66.02,4.6,Asia
+ZMB,Zambia,17.11,62.36,4.25,Africa
+ZWE,Zimbabwe,17.54,60.13,3.76,Africa

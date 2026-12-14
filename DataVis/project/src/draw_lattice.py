@@ -22,9 +22,11 @@ from common import CONT_COLOR, CONTINENTS, INK, INK2, ROOT, save, style
 # graphviz from the conda environment when it is not on the PATH
 DOT = shutil.which("dot") or str(Path(sys.prefix) / "Library/bin/dot.exe")
 
+MIN_GAP = 5
+
 LABEL = {"median_age": "median age", "life_expectancy": "life exp.", "fertility_rate": "fertility",
-         "share_births_under20": "% births mother<20", "share_births_35plus": "% births mother 35+",
-         "mean_age_mother": "mother's mean age"}
+         "share_births_under20": "% births <20", "share_births_35plus": "% births 35+",
+         "mean_age_mother": "mother age"}
 
 
 def pretty(intro):
@@ -41,14 +43,51 @@ def pretty(intro):
 def main(name, title, subtitle):
     G = ROOT / "galactic"
     con = pd.read_csv(G / f"{name}_concepts.csv")
-    cov = pd.read_csv(G / f"{name}_cover.csv")
     n_items = con["size"].max()
+    d = pd.read_csv(ROOT / "data/processed/demography.csv", keep_default_na=False, na_values=[""])
+    pop = d[d.year == 2021].set_index("country")["population"].to_dict()
     con = con[con["size"] > 0]  # drop the empty bottom concept
+    if (G / f"{name}_cover.csv").exists():
+        cov = pd.read_csv(G / f"{name}_cover.csv")
+    else:  # same relation, recomputed from the extents (the order of a concept lattice is extent inclusion)
+        ext = {r.concept: frozenset(r.countries.split("; ")) for r in con.itertuples()}
+        lt = {(a, b) for a in ext for b in ext if ext[a] < ext[b]}
+        cov = pd.DataFrame([(a, b) for a, b in lt if not any((a, c) in lt and (c, b) in lt for c in ext)],
+                           columns=["lower", "upper"])
+    if len(con) > 25:
+        # Too many concepts to read: keep the top and the meet-irreducible concepts (exactly one upper cover).
+        # Every meet-irreducible concept is one of the groups produced by the splitting strategy; the other
+        # concepts are only their intersections. Edges = transitive reduction of extent inclusion.
+        n_up = cov.groupby("lower").size()
+        top = con.loc[con["size"].idxmax(), "concept"]
+        con = con[(con.concept == top) | con.concept.map(n_up).eq(1)].copy()
+        ext = {r.concept: set(r.countries.split("; ")) for r in con.itertuples()}
+
+        def reduce(ext):
+            below = {(a, b) for a in ext for b in ext if a != b and ext[a] < ext[b]}  # a strictly inside b
+            return pd.DataFrame([(a, b) for a, b in below
+                                 if not any((a, c) in below and (c, b) in below for c in ext)],
+                                columns=["lower", "upper"])
+        # quantile cuts often peel off one or two countries at a time: merge a concept into its parent when
+        # it holds fewer than MIN_GAP countries less (its intervals are then shown on its first kept descendant)
+        cov = reduce(ext)
+        while True:
+            small = [(l, u) for l, u in zip(cov.lower, cov.upper) if len(ext[u]) - len(ext[l]) < MIN_GAP]
+            if not small:
+                break
+            ext.pop(small[0][0])
+            cov = reduce(ext)
+        con = con[con.concept.isin(ext)].copy()
+        # constraints new with respect to the parents in this smaller diagram
+        intents = {r.concept: set(r.intent.split("; ")) for r in con.itertuples()}
+        parents = cov.groupby("lower").upper.apply(list).to_dict()
+        con["introduced"] = [
+            "; ".join(sorted(intents[c] - set().union(*(intents[p] for p in parents.get(c, []))))) for c in con.concept]
     keep = set(con.concept)
     cov = cov[cov.lower.isin(keep) & cov.upper.isin(keep)]
 
     # layout by graphviz (top concept at the top)
-    dot = "digraph{rankdir=TB; node[shape=box,width=1.9,height=0.9,fixedsize=true];" + \
+    dot = "digraph{rankdir=TB; ranksep=0.25; nodesep=0.3; node[shape=box,width=2.3,height=1.45,fixedsize=true];" + \
           "".join(f"c{u}->c{l};" for l, u in zip(cov.lower, cov.upper)) + \
           "".join(f"c{c};" for c in con.concept) + "}"
     plain = subprocess.run([DOT, "-Tplain"], input=dot, capture_output=True, text=True, check=True).stdout
@@ -61,11 +100,14 @@ def main(name, title, subtitle):
             pos[int(f[1][1:])] = (float(f[2]), float(f[3]))
 
     style()
-    fig, ax = plt.subplots(figsize=(max(8, W * 0.95), max(5, H * 0.95)))
+    S = 0.78  # inches per layout unit: small figure, so the text stays legible once placed in the PDF
+    ys = [p[1] for p in pos.values()]
+    y0, y1 = min(ys) - 0.8, max(ys) + 0.8
+    fig, ax = plt.subplots(figsize=(W * S + 1.6, (y1 - y0) * S + 0.6))
     for l, u in zip(cov.lower, cov.upper):
-        (x1, y1), (x2, y2) = pos[l], pos[u]
-        ax.plot([x1, x2], [y1 + 0.45, y2 - 0.45], color="#b0b0b0", lw=0.8, zorder=1)
-    bw, bh = 1.8, 0.85
+        (xa, ya), (xb, yb) = pos[l], pos[u]
+        ax.plot([xa, xb], [ya + 0.45, yb - 0.45], color="#b0b0b0", lw=0.8, zorder=1)
+    bw, bh = 2.22, 1.38
     for _, r in con.iterrows():
         x, y = pos[r.concept]
         ax.add_patch(FancyBboxPatch((x - bw / 2, y - bh / 2), bw, bh, boxstyle="round,pad=0.02,rounding_size=0.05",
@@ -78,28 +120,37 @@ def main(name, title, subtitle):
             if w > 0:
                 ax.add_patch(Rectangle((x0, y + bh / 2 - 0.2), w, 0.12, fc=CONT_COLOR[c], ec="white", lw=0.4, zorder=3))
                 x0 += w
-        ax.text(x - bw / 2 + 0.06, y + bh / 2 - 0.27, f"{r['size']} countries", fontsize=6.6, color=INK,
+        ax.text(x - bw / 2 + 0.06, y + bh / 2 - 0.3, f"{r['size']} countries", fontsize=7.5, color=INK,
                 fontweight="bold", va="top", zorder=4)
         if r["size"] == n_items:
             txt = "all countries studied"
         else:
             txt = pretty(r.introduced) or "no new interval:\nintersection of the boxes above"
-        if r["size"] <= 8:
-            names = r.countries.split("; ")
-            txt = (txt + "\n" if txt else "") + ", ".join(names[:3]) + (f" +{len(names) - 3}" if len(names) > 3 else "")
-        ax.text(x - bw / 2 + 0.06, y + bh / 2 - 0.42, txt, fontsize=5.6, color=INK2, va="top", zorder=4,
+        if r["size"] < n_items:
+            names = sorted(r.countries.split("; "), key=lambda c: -pop.get(c, 0))
+            eg = names[0]
+            for nm in names[1:3]:
+                if len(eg) + len(nm) + 2 <= 25:
+                    eg += ", " + nm
+            txt += "\ne.g. " + eg
+        ax.text(x - bw / 2 + 0.06, y + bh / 2 - 0.5, txt, fontsize=6.3, color=INK2, va="top", zorder=4,
                 linespacing=1.15, wrap=True)
-    ax.set_xlim(-0.2, W + 0.2)
-    ax.set_ylim(-0.2, H + 0.9)
+    ax.set_xlim(-0.2, W + 2.2)
+    ax.set_ylim(y0, y1)
+    fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
     ax.axis("off")
     handles = [plt.Rectangle((0, 0), 1, 1, fc=CONT_COLOR[c]) for c in CONTINENTS]
-    ax.legend(handles, CONTINENTS, loc="upper right", fontsize=7, ncol=1, title="continent", title_fontsize=7)
-    fig.text(0.02, 0.985, title, fontsize=11, fontweight="bold", color=INK, va="top")
-    fig.text(0.02, 0.985 - 0.32 / fig.get_figheight(), subtitle, fontsize=8.5, color=INK2, va="top")
-    fig.text(0.02, 0.01, "Data: UN World Population Prospects 2024, via Our World in Data. Concept lattice computed "
+    ax.legend(handles, CONTINENTS, loc="upper right", fontsize=6.5, ncol=1, title="continent", title_fontsize=6.5, borderaxespad=0)
+    fig.text(0.02, 1.0 + 0.45 / fig.get_figheight(), title, fontsize=9.5, fontweight="bold", color=INK, va="top")
+    fig.text(0.02, 1.0 + 0.2 / fig.get_figheight(), subtitle, fontsize=7, color=INK2, va="top")
+    fig.text(0.02, -0.01, "Data: UN World Population Prospects 2024, via Our World in Data.\nConcept lattice computed "
              "with Galactic (interval descriptions, quantile cuts chosen by class entropy, recursive).",
-             fontsize=7, color=INK2)
+             fontsize=6, color=INK2, va="top")
     save(fig, name + "_lattice")
+    out = con[["concept", "size", "introduced", "intent", "classes"]].copy()
+    out["largest"] = [", ".join(sorted(c.split("; "), key=lambda x: -pop.get(x, 0))[:6]) for c in con.countries]
+    out["countries"] = con.countries.values
+    out.sort_values("size", ascending=False).to_csv(G / f"{name}_drawn.csv", index=False)
 
 
 if __name__ == "__main__":
