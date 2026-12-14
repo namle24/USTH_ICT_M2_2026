@@ -1,0 +1,79 @@
+\input{preamble}
+\newcommand{\vizid}{V2}
+\begin{document}
+\vizhead{V2}{The U-turn of the mother's age at birth}{Bases -- Tableau (connected scatter plot)}
+
+\pagetitle{Information page}
+\begin{center}\includegraphics[width=0.93\linewidth]{../figures/v2_mother_age.png}\end{center}
+
+\textbf{Data shown.} Six countries chosen to cover the range of situations (South Korea, France, United States, China,
+Vietnam, Nigeria), one point per country and per year from 1950 to 2021, joined in time order.
+$x$ = total fertility rate (children per woman), axis reversed so that time runs mostly from left to right;
+$y$ = mean age of the mother at birth, \emph{computed} from the dataset's births by age of the mother (nine 5-year
+groups 10--14 \dots{} 50--54): $\bar a = \sum_g B_g\, m_g / \sum_g B_g$, with $B_g$ the births to mothers of group $g$
+and $m_g$ its mid-point (12.5, 17.5, \dots, 52.5). Circles mark 1950, squares 2021.
+
+\textbf{What the visualization shows.}
+\begin{itemize}
+\item \textbf{Mothers first got younger, then older.} In all five countries whose fertility fell below 2.2, the
+  mean age of mothers first \emph{decreased} and then increased. South Korea: 29.9 years in 1950, 25.9 in 1984,
+  33.3 in 2021, the oldest of the six.
+\item \textbf{The turn happens at about two children per woman.} The lowest mean age is reached at a fertility rate of
+  1.83 (France 1976, South Korea 1984), 1.92 (United States 1973), 1.93 (China 1991) and 2.10 (Vietnam 1998): the
+  grey band. The turn came 25 years later in China and Vietnam than in France and the United States, but at the same
+  fertility level.
+\item \textbf{Why a U.} With six children per woman, many births are fourth or fifth children born to mothers
+  in their late thirties, which keeps the mean age high. When families get smaller, these late births disappear first
+  and the mean age falls. Once most women have one or two children, the only remaining lever is \emph{when} they have
+  them: first births are postponed, and the mean age rises.
+\item \textbf{Vietnam is still near the bottom of the U} (27.8 years in 2021, 1.9 children), two years younger than China
+  (29.7 years), whose fertility has fallen much further (1.1 children).
+\item \textbf{Nigeria has not entered the U}: fertility fell from 6.4 to 4.6, and the mean age of mothers stayed
+  around 27--28 years.
+\end{itemize}
+\textbf{Message.} The age of mothers is not a simple ``modernisation'' trend: it is a U-shaped function of fertility,
+and its turning point is remarkably stable across very different countries.
+
+\newpage
+\pagetitle{Technical page}
+\textbf{Source data.} UN WPP 2024 via Our World in Data: \code{births-by-age-of-mother.csv} (births by 5-year age group
+of the mother, 10--14 to 50--54) and \code{fertility-rate-with-projections.csv} (estimates only, up to 2021). Merged
+with the other variables by country code and year in \code{src/prepare\_data.py}.
+
+\textbf{Calculated data} (in \code{prepare\_data.py}).
+\begin{itemize}
+\item \code{births\_total} = sum of the nine groups;
+\item \code{mean\_age\_mother} = mean of the group mid-points weighted by the births (formula on page 1). Using
+  mid-points assumes births are evenly spread inside each 5-year group; the error on the mean is well under a year;
+\item \code{share\_births\_under20}, \code{share\_births\_35plus} (used in V7--V8).
+\end{itemize}
+
+\textbf{Processing} (\code{src/v2\_mother\_age.py}). Filter the six countries; write
+\code{tableau/v2\_mother\_age.csv} (6 $\times$ 72 = 432 rows: country, year, fertility\_rate, mean\_age\_mother,
+share\_births\_under20, share\_births\_35plus). The year of the minimum of the mean age and the fertility at that year
+are computed in the same script and printed (they are the numbers quoted on page 1).
+
+\textbf{Tableau.} Workbook \code{tableau/v2\_mother\_age.twb}:
+\begin{itemize}
+\item Columns \code{AVG(fertility\_rate)}, Rows \code{AVG(mean\_age\_mother)}, Marks \emph{Line}, Color
+  \code{country}, Detail \code{year}.
+\item To finish in Tableau: put \code{year} on \emph{Path} (so that the line follows time and not the $x$ value),
+  reverse the $x$ axis (Edit axis $\rightarrow$ Reversed), and add a reference band from 1.8 to 2.2 on $x$.
+\end{itemize}
+The figure on page 1 is rendered with matplotlib from the same CSV: \code{ax.plot} in time order, markers for 1950 and
+2021, \code{axvspan} for the band, inverted $x$ axis, labels at the 2021 point.
+
+\textbf{Design choices.}
+\begin{itemize}
+\item A connected scatter plot shows the \emph{relation} between two variables and its evolution in one view; two
+  separate time series would hide that the turn happens at the same fertility level.
+\item Six countries only: with more lines the plot becomes unreadable (``spaghetti''). The countries were chosen to
+  span early decliners (France, United States), fast decliners (South Korea, China), a country in the middle of the
+  transition (Vietnam) and one before it (Nigeria). V6 extends the analysis to all 160 countries.
+\item Colours: the same validated 6-colour categorical palette as V1, assigned in a fixed order; every line is also
+  labelled by name.
+\end{itemize}
+
+\textbf{Limits.} The curves are not smoothed. The horizontal zigzag of China around 1959--1963 is real: fertility
+fell to 3.9 during the famine and rebounded to 7.5 in 1963. Values for the 1950s are UN reconstructions.
+\end{document}

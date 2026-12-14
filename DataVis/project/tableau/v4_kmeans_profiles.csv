@@ -1,0 +1,6 @@
+cluster,median_age,fertility_rate,life_expectancy,mean_age_mother,share_births_under20,share_pop_65plus,countries,examples
+1,17.7,4.5,61.3,27.3,16.3,3.0,42,"Nigeria, Ethiopia, Democratic Republic of Congo"
+2,25.0,2.5,68.8,27.2,12.2,5.7,39,"India, Indonesia, Pakistan"
+3,29.3,2.2,74.7,30.8,2.4,5.3,16,"Iran, Algeria, Morocco"
+4,37.7,1.5,74.0,29.0,6.3,14.9,31,"China, United States, Brazil"
+5,41.6,1.5,81.1,31.8,1.5,19.4,32,"Japan, Germany, United Kingdom"

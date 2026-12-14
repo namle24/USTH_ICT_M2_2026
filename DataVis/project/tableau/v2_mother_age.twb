@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.2.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption="v2_mother_age.csv" inline='true' name='federated.v2_mother_age_csv' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v2_mother_age.csv" name='textscan.federated.v2_mother_age_csv'>
+            <connection class='textscan' directory='.' filename="v2_mother_age.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.federated.v2_mother_age_csv' name="v2_mother_age.csv" table='[v2_mother_age#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="country" ordinal='0' />
+            <column datatype='integer' name="year" ordinal='1' />
+            <column datatype='real' name="fertility_rate" ordinal='2' />
+            <column datatype='real' name="mean_age_mother" ordinal='3' />
+            <column datatype='real' name="share_births_under20" ordinal='4' />
+            <column datatype='real' name="share_births_35plus" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[country]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fertility_rate]' role='measure' type='quantitative' />
+      <column datatype='real' name='[mean_age_mother]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_under20]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_35plus]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Mother age vs fertility">
+      <layout-options><title><formatted-text><run>Mean age of the mother at birth against the fertility rate, 1950-2021 (put YEAR on Path)</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="v2_mother_age.csv" name='federated.v2_mother_age_csv' /></datasources>
+          <datasource-dependencies datasource='federated.v2_mother_age_csv'>
+      <column datatype='string' name='[country]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fertility_rate]' role='measure' type='quantitative' />
+      <column datatype='real' name='[mean_age_mother]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_under20]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_35plus]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.v2_mother_age_csv].[none:country:nk]' /> <lod column='[federated.v2_mother_age_csv].[none:year:ok]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.v2_mother_age_csv].[avg:mean_age_mother:qk]</rows>
+        <cols>[federated.v2_mother_age_csv].[avg:fertility_rate:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class='worksheet' maximized='true' name="Mother age vs fertility"><cards /></window>
+  </windows>
+</workbook>

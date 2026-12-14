@@ -1,0 +1,75 @@
+\input{preamble}
+\newcommand{\vizid}{V5}
+\begin{document}
+\vizhead{V5}{Demographic neighbours and demographic frontiers}{Advanced -- network graph (networkx)}
+
+\pagetitle{Information page}
+\begin{center}\includegraphics[width=\linewidth]{../figures/v5_borders_network.png}\end{center}
+
+\textbf{Data shown.} A graph whose \emph{nodes} are the 160 countries of V3--V4 (one million inhabitants or more), placed
+at their geographic centroid, sized by population and coloured by their k-means group of V4 (1 = youngest). Two
+countries are joined by an \emph{edge} when they share a land border (290 edges). The colour and width of an edge give
+the gap between the median ages of the two neighbours in 2021 (grey = similar, dark red = very different). Island
+countries (Japan, Australia, the Philippines\dots) have no edge.
+
+\textbf{What the visualization shows.}
+\begin{itemize}
+\item \textbf{Neighbours look alike.} 65\,\% of the borders join two countries of the same group. If the groups were
+  shuffled at random among the countries, only 21\,\% would (mean of 500 random shuffles; the highest of the 500 is
+  under 27\,\%). The numeric assortativity of the median age over the network is 0.84 (1 would mean that neighbours
+  always have the same median age).
+\item Large homogeneous regions appear as grey meshes: sub-Saharan Africa (light blue nodes, short grey edges),
+  Western and Central Europe (dark nodes).
+\item \textbf{The demographic frontiers are few and concentrated.} The largest gaps are around China: Afghanistan--China
+  (21 years of difference in median age), Pakistan--China (18), Tajikistan--China (16), Laos--China, Nepal--China.
+  Others: Morocco--Spain (15, the land borders of Ceuta and Melilla), Laos--Thailand (15), Iraq--Kuwait (15),
+  Greece--Turkey (13).
+\item Most frontiers separate a country that went through its fertility decline early (China, Thailand, Spain) from a
+  neighbour where it started late or has barely started (Afghanistan, Pakistan, Laos, Morocco).
+\end{itemize}
+\textbf{Message.} Demographic profiles are spatially continuous; the exceptions are a handful of sharp frontiers,
+most of them on the edges of China.
+
+\newpage
+\pagetitle{Technical page}
+\textbf{Source data.}
+\begin{itemize}
+\item Nodes: \code{tableau/v4\_kmeans\_2021.csv} (output of V4: group of each country) and the 2021 median age from
+  \code{data/processed/demography.csv}.
+\item Edges: list of land borders by GeoDataSource (\code{data/geo/country\_borders.csv}, pairs of ISO-2 codes,
+  public on GitHub), restricted in \code{prepare\_data.py} to pairs of countries present in the dataset
+  (\code{data/processed/borders.csv}, 321 pairs, 290 between the 160 countries kept here).
+\item Positions: country centroids from the Google DSPL country table (\code{data/geo/country\_centroids.csv});
+  South Sudan, missing from that table (it predates 2011), was added by hand (7.3\textdegree N, 30.0\textdegree E).
+  ISO-2 / ISO-3 matching with \code{pycountry}; care was needed for Namibia, whose ISO-2 code ``NA'' is read as a
+  missing value by pandas by default.
+\end{itemize}
+
+\textbf{Processing} (\code{src/v5\_network.py}, networkx 3).
+\begin{enumerate}
+\item Build an undirected \code{nx.Graph}: 160 nodes with attributes (country, group, median age, population, lon,
+  lat); 290 edges with attribute \code{gap} = $|\text{median age}_a - \text{median age}_b|$.
+\item Statistics: share of edges inside a group; null model = the same graph with the group labels randomly permuted
+  500 times (\code{numpy} generator, seed 0), which keeps the graph and the group sizes; numeric assortativity
+  coefficient of the median age (\code{nx.numeric\_assortativity\_coefficient}). The graph has 19 connected components
+  (the largest one: 122 countries, Afro-Eurasia).
+\item Drawing with matplotlib: background map (Natural Earth, light grey), edges as a \code{LineCollection} sorted by
+  gap so that the large gaps are drawn on top, nodes with \code{scatter}.
+\item Exports: \code{tableau/v5\_borders\_network.gexf} (to open in Gephi) and \code{tableau/v5\_border\_gaps.csv}
+  (all 290 borders sorted by gap).
+\end{enumerate}
+
+\textbf{Design choices.}
+\begin{itemize}
+\item Geographic layout rather than a force-directed layout: the question is about geography, and a reader recognises
+  the countries by their position. A force layout of this graph mostly re-draws the map, with distortions.
+\item Two encodings, two questions: node colour = which group (same sequential blues as V4), edge colour = how
+  different the neighbours are (light grey $\rightarrow$ dark red, a separate scale so the two are not confused).
+\item Only five frontiers are labelled, chosen as the largest gap in each region; the other China borders are visible
+  but not labelled to avoid overlapping labels.
+\end{itemize}
+
+\textbf{Limits.} Centroids make the edges of large countries long (Russia's centroid is in Siberia, so its European
+borders cross the map). ``Proximity'' is reduced to land borders: maritime neighbours (Japan--South Korea) are not
+linked; a distance threshold between centroids would add them but also link countries that do not touch.
+\end{document}

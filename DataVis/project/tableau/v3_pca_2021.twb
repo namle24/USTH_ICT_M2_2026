@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.2.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption="v3_pca_2021.csv" inline='true' name='federated.v3_pca_2021_csv' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v3_pca_2021.csv" name='textscan.federated.v3_pca_2021_csv'>
+            <connection class='textscan' directory='.' filename="v3_pca_2021.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.federated.v3_pca_2021_csv' name="v3_pca_2021.csv" table='[v3_pca_2021#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="country" ordinal='0' />
+            <column datatype='string' name="code" ordinal='1' />
+            <column datatype='string' name="continent" ordinal='2' />
+            <column datatype='integer' name="population" ordinal='3' />
+            <column datatype='real' name="PC1" ordinal='4' />
+            <column datatype='real' name="PC2" ordinal='5' />
+            <column datatype='real' name="share_pop_0_4" ordinal='6' />
+            <column datatype='real' name="share_pop_5_14" ordinal='7' />
+            <column datatype='real' name="share_pop_15_24" ordinal='8' />
+            <column datatype='real' name="share_pop_25_64" ordinal='9' />
+            <column datatype='real' name="share_pop_65plus" ordinal='10' />
+            <column datatype='real' name="share_births_under20" ordinal='11' />
+            <column datatype='real' name="share_births_20_34" ordinal='12' />
+            <column datatype='real' name="share_births_35plus" ordinal='13' />
+            <column datatype='real' name="mean_age_mother" ordinal='14' />
+            <column datatype='real' name="fertility_rate" ordinal='15' />
+            <column datatype='real' name="life_expectancy" ordinal='16' />
+            <column datatype='real' name="median_age" ordinal='17' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[country]' role='dimension' type='nominal' />
+      <column datatype='string' name='[code]' role='dimension' type='nominal' />
+      <column datatype='string' name='[continent]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[population]' role='measure' type='quantitative' />
+      <column datatype='real' name='[PC1]' role='measure' type='quantitative' />
+      <column datatype='real' name='[PC2]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_0_4]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_5_14]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_15_24]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_25_64]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_65plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_under20]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_20_34]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_35plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[mean_age_mother]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fertility_rate]' role='measure' type='quantitative' />
+      <column datatype='real' name='[life_expectancy]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_age]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="PCA 2021">
+      <layout-options><title><formatted-text><run>PCA of the 2021 demographic profile (PC1 72%, PC2 14% of the variance)</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="v3_pca_2021.csv" name='federated.v3_pca_2021_csv' /></datasources>
+          <datasource-dependencies datasource='federated.v3_pca_2021_csv'>
+      <column datatype='string' name='[country]' role='dimension' type='nominal' />
+      <column datatype='string' name='[code]' role='dimension' type='nominal' />
+      <column datatype='string' name='[continent]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[population]' role='measure' type='quantitative' />
+      <column datatype='real' name='[PC1]' role='measure' type='quantitative' />
+      <column datatype='real' name='[PC2]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_0_4]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_5_14]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_15_24]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_25_64]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_pop_65plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_under20]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_20_34]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_births_35plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[mean_age_mother]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fertility_rate]' role='measure' type='quantitative' />
+      <column datatype='real' name='[life_expectancy]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_age]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.v3_pca_2021_csv].[none:continent:nk]' /> <lod column='[federated.v3_pca_2021_csv].[none:country:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.v3_pca_2021_csv].[avg:PC2:qk]</rows>
+        <cols>[federated.v3_pca_2021_csv].[avg:PC1:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class='worksheet' maximized='true' name="PCA 2021"><cards /></window>
+  </windows>
+</workbook>

@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.2.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption="v6_trajectories.csv" inline='true' name='federated.v6_trajectories_csv' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v6_trajectories.csv" name='textscan.federated.v6_trajectories_csv'>
+            <connection class='textscan' directory='.' filename="v6_trajectories.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.federated.v6_trajectories_csv' name="v6_trajectories.csv" table='[v6_trajectories#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="country" ordinal='0' />
+            <column datatype='integer' name="year" ordinal='1' />
+            <column datatype='real' name="mean_age_mother" ordinal='2' />
+            <column datatype='real' name="fertility_rate" ordinal='3' />
+            <column datatype='string' name="trajectory" ordinal='4' />
+            <column datatype='string' name="code" ordinal='5' />
+            <column datatype='string' name="continent" ordinal='6' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[country]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='measure' type='quantitative' />
+      <column datatype='real' name='[mean_age_mother]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fertility_rate]' role='measure' type='quantitative' />
+      <column datatype='string' name='[trajectory]' role='dimension' type='nominal' />
+      <column datatype='string' name='[code]' role='dimension' type='nominal' />
+      <column datatype='string' name='[continent]' role='dimension' type='nominal' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Trajectories">
+      <layout-options><title><formatted-text><run>Mean age of mothers at birth, 1950-2021, coloured by trajectory cluster</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="v6_trajectories.csv" name='federated.v6_trajectories_csv' /></datasources>
+          <datasource-dependencies datasource='federated.v6_trajectories_csv'>
+      <column datatype='string' name='[country]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='measure' type='quantitative' />
+      <column datatype='real' name='[mean_age_mother]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fertility_rate]' role='measure' type='quantitative' />
+      <column datatype='string' name='[trajectory]' role='dimension' type='nominal' />
+      <column datatype='string' name='[code]' role='dimension' type='nominal' />
+      <column datatype='string' name='[continent]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.v6_trajectories_csv].[none:trajectory:nk]' /> <lod column='[federated.v6_trajectories_csv].[none:country:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.v6_trajectories_csv].[avg:mean_age_mother:qk]</rows>
+        <cols>[federated.v6_trajectories_csv].[none:year:ok]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class='worksheet' maximized='true' name="Trajectories"><cards /></window>
+  </windows>
+</workbook>

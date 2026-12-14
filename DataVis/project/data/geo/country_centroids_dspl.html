@@ -1,0 +1,3613 @@
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html 
+      lang="en"
+      dir="ltr">
+  <head>
+    <meta name="google-signin-client-id" content="721724668570-nbkv1cfusk7kk4eni4pjvepaus73b13t.apps.googleusercontent.com"><meta name="google-signin-scope"
+          content="profile email https://www.googleapis.com/auth/developerprofiles https://www.googleapis.com/auth/developerprofiles.award https://www.googleapis.com/auth/devprofiles.full_control.firstparty"><meta property="og:site_name" content="Google for Developers">
+    <meta property="og:type" content="website"><meta name="theme-color" content="#3f51b5"><meta charset="utf-8">
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+
+    <link rel="manifest" href="/_pwa/developers/manifest.json"
+          crossorigin="use-credentials">
+    <link rel="preconnect" href="//www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="//fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="//www.google-analytics.com" crossorigin><link rel="stylesheet" href="//fonts.googleapis.com/css?family=Google+Sans+Flex:400,500|Roboto:400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap">
+      <link rel="stylesheet"
+            href="//fonts.googleapis.com/css2?family=Material+Icons&family=Material+Symbols+Outlined&display=block"><link rel="stylesheet" href="https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers/css/app.css">
+      <link rel="shortcut icon" href="https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers/images/favicon-new.png">
+    <link rel="apple-touch-icon" href="https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers/images/touchicon-180-new.png"><link rel="canonical" href="https://developers.google.com/public-data/docs/canonical/countries_csv"><link rel="search" type="application/opensearchdescription+xml"
+            title="Google for Developers" href="https://developers.google.com/s/opensearch.xml">
+      <link rel="alternate" hreflang="en"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv" /><link rel="alternate" hreflang="x-default" href="https://developers.google.com/public-data/docs/canonical/countries_csv" /><link rel="alternate" hreflang="ar"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=ar" /><link rel="alternate" hreflang="bn"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=bn" /><link rel="alternate" hreflang="zh-Hans"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=zh-cn" /><link rel="alternate" hreflang="zh-Hant"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=zh-tw" /><link rel="alternate" hreflang="fa"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=fa" /><link rel="alternate" hreflang="fr"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=fr" /><link rel="alternate" hreflang="de"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=de" /><link rel="alternate" hreflang="he"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=he" /><link rel="alternate" hreflang="hi"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=hi" /><link rel="alternate" hreflang="id"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=id" /><link rel="alternate" hreflang="it"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=it" /><link rel="alternate" hreflang="ja"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=ja" /><link rel="alternate" hreflang="ko"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=ko" /><link rel="alternate" hreflang="pl"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=pl" /><link rel="alternate" hreflang="pt-BR"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=pt-br" /><link rel="alternate" hreflang="ru"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=ru" /><link rel="alternate" hreflang="es-419"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=es-419" /><link rel="alternate" hreflang="th"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=th" /><link rel="alternate" hreflang="tr"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=tr" /><link rel="alternate" hreflang="vi"
+          href="https://developers.google.com/public-data/docs/canonical/countries_csv?hl=vi" /><link rel="alternate" type="text/markdown" href="https://developers.google.com/public-data/docs/canonical/countries_csv.md.txt"><title>countries.csv &nbsp;|&nbsp; Dataset Publishing Language &nbsp;|&nbsp; Google for Developers</title>
+
+<meta property="og:title" content="countries.csv &nbsp;|&nbsp; Dataset Publishing Language &nbsp;|&nbsp; Google for Developers"><meta property="og:url" content="https://developers.google.com/public-data/docs/canonical/countries_csv"><meta property="og:image" content="https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers/images/opengraph/indigo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675"><meta property="og:locale" content="en"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    
+    "headline": "countries.csv"
+  }
+</script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Dataset Publishing Language",
+      "item": "https://developers.google.com/public-data"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "countries.csv",
+      "item": "https://developers.google.com/public-data/docs/canonical/countries_csv"
+    }]
+  }
+  </script>
+  
+
+
+
+
+
+
+    </head>
+  <body class="color-scheme--light"
+        template="page"
+        theme="indigo"
+        type="article"
+        
+        
+        
+        layout="docs"
+        
+        
+        
+        
+        
+          
+            concierge='closed'
+          
+        
+        display-toc
+        pending>
+  
+    <devsite-progress type="indeterminate" id="app-progress"></devsite-progress>
+  
+  
+    <a href="#main-content" class="skip-link button">
+      
+      Skip to main content
+    </a>
+    <section class="devsite-wrapper">
+      <devsite-cookie-notification-bar></devsite-cookie-notification-bar>
+        <devsite-header role="banner">
+  
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="devsite-header--inner" data-nosnippet>
+  <div class="devsite-top-logo-row-wrapper-wrapper">
+    <div class="devsite-top-logo-row-wrapper">
+      <div class="devsite-top-logo-row">
+        <button type="button" id="devsite-hamburger-menu"
+          class="devsite-header-icon-button button-flat material-icons gc-analytics-event"
+          data-category="Site-Wide Custom Events"
+          data-label="Navigation menu button"
+          visually-hidden
+          aria-label="Open menu">
+        </button>
+        
+<div class="devsite-product-name-wrapper">
+
+  
+    
+  
+
+
+
+  
+  
+  <span class="devsite-product-name">
+    <ul class="devsite-breadcrumb-list"
+  >
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+      
+        
+  <a href="https://developers.google.com/public-data"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Upper Header"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail="Dataset Publishing Language"
+      
+    >
+    
+          Dataset Publishing Language
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+  </span>
+
+</div>
+        <div class="devsite-top-logo-row-middle">
+          <div class="devsite-header-upper-tabs">
+            
+           </div>
+          
+<devsite-search
+    enable-signin
+    enable-search
+    enable-suggestions
+      enable-query-completion
+    
+    enable-search-summaries
+    project-name="Dataset Publishing Language"
+    tenant-name="Google for Developers"
+    project-scope="/public-data"
+    url-scoped="https://developers.google.com/s/results/public-data"
+    
+    
+    
+    >
+  <form class="devsite-search-form" action="https://developers.google.com/s/results" method="GET">
+    <div class="devsite-search-container">
+      <button type="button"
+              search-open
+              class="devsite-search-button devsite-header-icon-button button-flat material-icons"
+              
+              aria-label="Open search"></button>
+      <div class="devsite-searchbox">
+        <input
+          aria-activedescendant=""
+          aria-autocomplete="list"
+          
+          aria-label="Search"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+          autocomplete="off"
+          class="devsite-search-field devsite-search-query"
+          name="q"
+          
+          placeholder="Search"
+          role="combobox"
+          type="text"
+          value=""
+          >
+          <div class="devsite-search-image material-icons" aria-hidden="true">
+            
+              <svg class="devsite-search-ai-image" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_6641_386)">
+                    <path d="M19.6 21L13.3 14.7C12.8 15.1 12.225 15.4167 11.575 15.65C10.925 15.8833 10.2333 16 9.5 16C7.68333 16 6.14167 15.375 4.875 14.125C3.625 12.8583 3 11.3167 3 9.5C3 7.68333 3.625 6.15 4.875 4.9C6.14167 3.63333 7.68333 3 9.5 3C10.0167 3 10.5167 3.05833 11 3.175C11.4833 3.275 11.9417 3.43333 12.375 3.65L10.825 5.2C10.6083 5.13333 10.3917 5.08333 10.175 5.05C9.95833 5.01667 9.73333 5 9.5 5C8.25 5 7.18333 5.44167 6.3 6.325C5.43333 7.19167 5 8.25 5 9.5C5 10.75 5.43333 11.8167 6.3 12.7C7.18333 13.5667 8.25 14 9.5 14C10.6667 14 11.6667 13.625 12.5 12.875C13.35 12.1083 13.8417 11.15 13.975 10H15.975C15.925 10.6333 15.7833 11.2333 15.55 11.8C15.3333 12.3667 15.05 12.8667 14.7 13.3L21 19.6L19.6 21ZM17.5 12C17.5 10.4667 16.9667 9.16667 15.9 8.1C14.8333 7.03333 13.5333 6.5 12 6.5C13.5333 6.5 14.8333 5.96667 15.9 4.9C16.9667 3.83333 17.5 2.53333 17.5 0.999999C17.5 2.53333 18.0333 3.83333 19.1 4.9C20.1667 5.96667 21.4667 6.5 23 6.5C21.4667 6.5 20.1667 7.03333 19.1 8.1C18.0333 9.16667 17.5 10.4667 17.5 12Z" fill="#5F6368"/>
+                  </g>
+                <defs>
+                <clipPath id="clip0_6641_386">
+                <rect width="24" height="24" fill="white"/>
+                </clipPath>
+                </defs>
+              </svg>
+            
+          </div>
+          <div class="devsite-search-shortcut-icon-container" aria-hidden="true">
+            <kbd class="devsite-search-shortcut-icon">/</kbd>
+          </div>
+      </div>
+    </div>
+  </form>
+  <button type="button"
+          search-close
+          class="devsite-search-button devsite-header-icon-button button-flat material-icons"
+          
+          aria-label="Close search"></button>
+</devsite-search>
+
+        </div>
+
+        
+
+          
+
+          
+
+          
+
+          
+
+          
+<devsite-language-selector>
+  <ul role="presentation">
+    
+    
+    <li role="presentation">
+      <a role="menuitem" lang="en"
+        >English</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="de"
+        >Deutsch</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es"
+        >Español</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es_419"
+        >Español – América Latina</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fr"
+        >Français</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="id"
+        >Indonesia</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="it"
+        >Italiano</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pl"
+        >Polski</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pt_br"
+        >Português – Brasil</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="vi"
+        >Tiếng Việt</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="tr"
+        >Türkçe</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ru"
+        >Русский</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="he"
+        >עברית</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ar"
+        >العربيّة</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fa"
+        >فارسی</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="hi"
+        >हिंदी</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="bn"
+        >বাংলা</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="th"
+        >ภาษาไทย</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_cn"
+        >中文 – 简体</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_tw"
+        >中文 – 繁體</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ja"
+        >日本語</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ko"
+        >한국어</a>
+    </li>
+    
+  </ul>
+</devsite-language-selector>
+
+
+          
+
+        
+
+        
+          <devsite-user 
+                        
+                        
+                          enable-profiles
+                        
+                        
+                          fp-auth
+                        
+                        id="devsite-user">
+            
+              
+              <span class="button devsite-top-button" aria-hidden="true" visually-hidden>Sign in</span>
+            
+          </devsite-user>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="devsite-collapsible-section
+    ">
+    <div class="devsite-header-background">
+      
+        
+      
+      
+        <div class="devsite-doc-set-nav-row">
+          
+          
+            
+            
+  <devsite-tabs class="lower-tabs">
+
+    <nav class="devsite-tabs-wrapper" aria-label="Lower tabs">
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/public-data"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/public-data"
+    
+       track-type="nav"
+       track-metadata-position="nav - home"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Home"
+         
+           track-name="home"
+         
+       >
+    Home
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/public-data/overview"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/public-data/overview"
+    
+       track-type="nav"
+       track-metadata-position="nav - guides"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Guides"
+         
+           track-name="guides"
+         
+       >
+    Guides
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/public-data/docs/concepts"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/public-data/docs/concepts"
+    
+       track-type="nav"
+       track-metadata-position="nav - reference"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Reference"
+         
+           track-name="reference"
+         
+       >
+    Reference
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/public-data/docs/examples"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/public-data/docs/examples"
+    
+       track-type="nav"
+       track-metadata-position="nav - samples"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Samples"
+         
+           track-name="samples"
+         
+       >
+    Samples
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+        
+          <tab  >
+            
+    <a href="https://developers.google.com/public-data/faq"
+    class="devsite-tabs-content gc-analytics-event "
+      track-metadata-eventdetail="https://developers.google.com/public-data/faq"
+    
+       track-type="nav"
+       track-metadata-position="nav - support"
+       track-metadata-module="primary nav"
+       
+       
+         
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Tab: Support"
+         
+           track-name="support"
+         
+       >
+    Support
+  
+    </a>
+    
+  
+          </tab>
+        
+      
+    </nav>
+
+  </devsite-tabs>
+
+          
+          
+        </div>
+      
+    </div>
+  </div>
+
+</div>
+
+
+
+  
+</devsite-header>
+        <devsite-book-nav scrollbars >
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="devsite-book-nav-filter"
+     >
+  <span class="filter-list-icon material-icons" aria-hidden="true"></span>
+  <input type="text"
+         placeholder="Filter"
+         
+         aria-label="Type to filter"
+         role="searchbox">
+  
+  <span class="filter-clear-button hidden"
+        data-title="Clear filter"
+        aria-label="Clear filter"
+        role="button"
+        tabindex="0"></span>
+</div>
+
+<nav class="devsite-book-nav devsite-nav nocontent"
+     aria-label="Side menu">
+  <div class="devsite-mobile-header" data-nosnippet>
+    <button type="button"
+            id="devsite-close-nav"
+            class="devsite-header-icon-button button-flat material-icons gc-analytics-event"
+            data-category="Site-Wide Custom Events"
+            data-label="Close navigation"
+            aria-label="Close navigation">
+    </button>
+    <div class="devsite-product-name-wrapper">
+
+  
+    
+  
+
+
+  
+      <span class="devsite-product-name">
+        
+        
+        <ul class="devsite-breadcrumb-list"
+  >
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+      
+        
+  <a href="https://developers.google.com/public-data"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Upper Header"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail="Dataset Publishing Language"
+      
+    >
+    
+          Dataset Publishing Language
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+      </span>
+    
+
+</div>
+  </div>
+
+  <div class="devsite-book-nav-wrapper" data-nosnippet>
+    <div class="devsite-mobile-nav-top">
+      
+        <ul class="devsite-nav-list">
+          
+            
+<li class="devsite-nav-item">
+
+  
+  <a href="/public-data"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Home"
+      
+        track-name="home"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Home"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Home
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+          
+            
+<li class="devsite-nav-item">
+
+  
+  <a href="/public-data/overview"
+    
+       class="devsite-nav-title gc-analytics-event
+              devsite-nav-has-children
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Guides"
+      
+        track-name="guides"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Guides"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Guides
+   </span>
+    
+    <span class="devsite-nav-icon material-icons" data-icon="forward"
+          >
+    </span>
+    
+  
+  </a>
+  
+
+</li>
+
+          
+            
+<li class="devsite-nav-item">
+
+  
+  <a href="/public-data/docs/concepts"
+    
+       class="devsite-nav-title gc-analytics-event
+              devsite-nav-has-children
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Reference"
+      
+        track-name="reference"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Reference"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Reference
+   </span>
+    
+    <span class="devsite-nav-icon material-icons" data-icon="forward"
+          >
+    </span>
+    
+  
+  </a>
+  
+
+</li>
+
+          
+            
+<li class="devsite-nav-item">
+
+  
+  <a href="/public-data/docs/examples"
+    
+       class="devsite-nav-title gc-analytics-event
+              
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Samples"
+      
+        track-name="samples"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Samples"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Samples
+   </span>
+    
+  
+  </a>
+  
+
+</li>
+
+          
+            
+<li class="devsite-nav-item">
+
+  
+  <a href="/public-data/faq"
+    
+       class="devsite-nav-title gc-analytics-event
+              devsite-nav-has-children
+              "
+    
+
+    
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Tab: Support"
+      
+        track-name="support"
+      
+    
+     data-category="Site-Wide Custom Events"
+     data-label="Responsive Tab: Support"
+     track-type="navMenu"
+     track-metadata-eventDetail="globalMenu"
+     track-metadata-position="nav">
+  
+    <span class="devsite-nav-text" tooltip >
+      Support
+   </span>
+    
+    <span class="devsite-nav-icon material-icons" data-icon="forward"
+          >
+    </span>
+    
+  
+  </a>
+  
+
+</li>
+
+          
+          
+          
+        </ul>
+      
+    </div>
+    
+      <div class="devsite-mobile-nav-bottom">
+        
+          
+          <ul class="devsite-nav-list" menu="_book">
+            <li class="devsite-nav-item"><a href="/public-data/overview"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Overview</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/public-data/docs/tutorial"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Tutorial</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/public-data/docs/developer_guide"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>DSPL Guide</span></a></li>
+
+  <li class="devsite-nav-item"><a href="/public-data/docs/cookbook"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>DSPL Cookbook</span></a></li>
+
+  <li class="devsite-nav-item
+           devsite-nav-heading"><div class="devsite-nav-title devsite-nav-title-no-path">
+        <span class="devsite-nav-text" tooltip>DSPL Tools</span>
+      </div><ul class="devsite-nav-section"><li class="devsite-nav-item"><a href="/public-data/docs/dspltools"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>Overview</span></a></li><li class="devsite-nav-item"><a href="/public-data/docs/dsplcheck"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>DSPL Check</span></a></li><li class="devsite-nav-item"><a href="/public-data/docs/dsplgen"
+        class="devsite-nav-title"
+      ><span class="devsite-nav-text" tooltip>DSPL Gen</span></a></li></ul></li>
+          </ul>
+        
+        
+        
+          
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+        
+      </div>
+    
+  </div>
+</nav>
+          
+        </devsite-book-nav>
+      
+      <section id="gc-wrapper">
+        <main role="main" id="main-content" class="devsite-main-content"
+            
+              has-book-nav
+              has-sidebar
+            >
+          <div class="devsite-sidebar">
+            <div class="devsite-sidebar-content" data-nosnippet>
+                
+                <devsite-toc class="devsite-nav"
+                            role="navigation"
+                            aria-label="On this page"
+                            depth="2"
+                            scrollbars
+                  ></devsite-toc>
+                <devsite-recommendations-sidebar class="nocontent devsite-nav">
+                </devsite-recommendations-sidebar>
+            </div>
+          </div>
+          <devsite-content>
+            
+              
+
+
+
+
+
+
+
+
+
+
+<article class="devsite-article"><style>
+      /* Styles inlined from /public-data/css/local_extensions.css */
+/* General styles */
+.icon-text ul {
+  padding-left: 250px;
+}
+
+.redtext {
+  color: #FF0000;
+}
+
+ul.bullets li {
+  list-style-type: none;
+}
+
+#gc-container {
+  padding-bottom: 100px;
+}
+
+.inline-toc ul, .inline-toc ol {
+  list-style-type: none;
+}
+
+h3 {
+  margin-top: 1.0em;
+  margin-bottom: 0.45em;
+}
+
+h4 {
+  margin-top: 0.6em !important;
+  margin-bottom: 0.25em !important;
+  font-size: 110% !important;
+}
+
+/* Landing page formatting */
+.feature_title {
+  font-weight: bold;
+  font-size: 115% !important;
+  margin-top: 0 !important;
+}
+
+/* Overview formatting */
+#embed_table {
+  border-style: hidden;
+  width: auto;
+  margin-top: 5px;
+}
+
+#embed_table td {
+  text-align: center;
+  vertical-align: center;
+  padding: 12px;
+  margin: 0px;
+  border-style: hidden;
+}
+
+#embed_table tr {
+  border-style: hidden;
+}
+
+/* Table formatting for canonical concepts and schema documentation */
+.details_table, .inner_details_table {
+  width: 90% !important;
+  table-layout: auto !important;
+}
+
+.details_table th {
+  width: 15% !important;
+  font-size: 1.03em !important;
+  vertical-align: top !important;
+  background: #EFF5FC !important;
+  color: #000000 !important;
+  border: 1px solid #BBB !important;
+}
+
+.details_table pre {
+  font-size: 90% !important;
+}
+
+.inner_details_table {
+  margin-top: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+.inner_details_table th {
+  width: 15% !important;
+  font-size: 1.0em !important;
+  background: #EFF5FC !important;
+  color: #000000 !important;
+  border: 1px solid #BBB !important;
+}
+
+.basic_table {
+  width: 60% !important;
+}
+
+.basic_table th {
+  width: 15% !important;
+  font-size: 1.03em !important;
+  background: #EFF5FC !important;
+  border: 1px solid #BBB !important;
+  color: #000000 !important;
+}
+
+.attributes_properties_list {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+.subtable {
+  width: 350px !important;
+}
+
+.subtable td, .subtable th {
+  border-style: none !important;
+}
+
+.no_data {
+  font-style: italic;
+}
+
+.is_parent {
+  font-style: italic;
+  margin-left: 10px;
+}
+
+.implied_id_warning {
+  font-style: italic;
+  font-size: 0.85em;
+}
+
+.hidden_table, .hidden_table tr, .hidden_table td {
+  border-style: none !important;
+  border-width: 0px !important;
+  border-collapse: collapse !important;
+  padding: 0px !important;
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+}
+
+.examples_table {
+  width: 85% !important;
+}
+
+/* FAQ page formatting */
+.faq_answers p {
+  padding-left:10px;
+}
+
+.faq_answers table {
+  margin-left:10px;
+}
+
+.faq_answers h4 {
+  padding-top:10px;
+  font-size:115%;
+}
+
+.faq_answers h4.first_header {
+  padding-top:0px;
+}
+
+      </style>
+  
+  
+  
+  
+  
+
+  <div class="devsite-article-meta nocontent" role="navigation" data-nosnippet>
+    
+    
+    <ul class="devsite-breadcrumb-list"
+  
+    aria-label="Breadcrumb">
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="1"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="1"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Home
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/products"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="2"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="2"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Products
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/public-data"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="3"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="3"
+      
+        track-metadata-eventdetail="Dataset Publishing Language"
+      
+    >
+    
+          Dataset Publishing Language
+        
+  </a>
+  
+      
+    
+  </li>
+  
+  <li class="devsite-breadcrumb-item
+             ">
+    
+      
+      <div class="devsite-breadcrumb-guillemet material-icons" aria-hidden="true"></div>
+    
+    
+    
+      
+        
+  <a href="https://developers.google.com/public-data/overview"
+      
+        class="devsite-breadcrumb-link gc-analytics-event"
+      
+        data-category="Site-Wide Custom Events"
+      
+        data-label="Breadcrumbs"
+      
+        data-value="4"
+      
+        track-type="globalNav"
+      
+        track-name="breadcrumb"
+      
+        track-metadata-position="4"
+      
+        track-metadata-eventdetail=""
+      
+    >
+    
+          Guides
+        
+  </a>
+  
+      
+    
+  </li>
+  
+</ul>
+    
+      
+    <devsite-thumb-rating position="header">
+    </devsite-thumb-rating>
+  
+    
+  </div>
+  
+    <h1 class="devsite-page-title" tabindex="-1">
+      countries.csv<span data-nosnippet>
+    <devsite-actions hidden><devsite-feature-tooltip
+      ack-key="AckCollectionsBookmarkTooltipDismiss"
+      analytics-category="Site-Wide Custom Events"
+      analytics-action-show="Callout Profile displayed"
+      analytics-action-close="Callout Profile dismissed"
+      analytics-label="Create Collection Callout"
+      class="devsite-page-bookmark-tooltip nocontent"
+      dismiss-button="true"
+      id="devsite-collections-dropdown"
+      
+      dismiss-button-text="Dismiss"
+
+      
+      close-button-text="Got it">
+
+    
+    
+      <devsite-bookmark></devsite-bookmark>
+    
+
+    <span slot="popout-heading" data-nosnippet>
+      
+      Stay organized with collections
+    </span>
+    <span slot="popout-contents" data-nosnippet>
+      
+      Save and categorize content based on your preferences.
+    </span>
+  </devsite-feature-tooltip>
+      <devsite-llm-tools></devsite-llm-tools></devsite-actions>
+  </span>
+  
+      
+    </h1>
+  <div class="devsite-page-title-meta"><devsite-view-release-notes></devsite-view-release-notes></div>
+  
+
+  <devsite-toc class="devsite-nav"
+    depth="2"
+    devsite-toc-embedded
+    >
+  </devsite-toc>
+  <div class="devsite-article-body clearfix
+  ">
+
+  
+    
+      <devsite-key-takeaways-panel role="region" aria-labelledby="key-takeaways-panel-title">
+  <div class="devsite-key-takeaways-panel-header" aria-labelledby="key-takeaways-panel-title" aria-expanded="false" role="button" tabindex="0">
+    
+    <img src="/_static/images/icons/spark.svg" alt="Spark icon" />
+    <div class="devsite-key-takeaways-panel-title">
+      
+      <h2 class="no-link hide-from-toc" id="key-takeaways-panel-title" data-tooltip="Generated with AI">Page Summary</h2>
+    </div>
+    <span
+      class="material-icons devsite-key-takeaways-panel-toggle-button" aria-hidden="true"></span>
+  </div>
+  <div class="devsite-key-takeaways-panel-content">
+    <devsite-feedback
+      product-id="5123748"
+      bucket="8963846920012181156"
+      disable-product-feedback>
+      <button
+        class="button-flat button-primary devsite-key-takeaways-report-button"
+        
+        data-title="Report Key Takeaways!"
+        
+        aria-label="Report Key Takeaways!">
+        <span
+          class="material-icons"
+          
+          aria-label="Report Key Takeaways!"
+          >outlined_flag</span
+        >
+      </button>
+    </devsite-feedback>
+    <ul class="devsite-key-takeaways-panel-list">
+      
+        <li>
+          <p>The dataset provides the geographical coordinates (latitude and longitude) for a comprehensive list of countries.</p>
+
+        </li>
+      
+        <li>
+          <p>Each country is identified by its full name and a unique two-letter country code (ISO 3166-1 alpha-2).</p>
+
+        </li>
+      
+        <li>
+          <p>This data can be used for various geographical analyses, mapping applications, and data visualization.</p>
+
+        </li>
+      
+        <li>
+          <p>The table is essentially a digital world atlas, providing a structured way to access and utilize country location information.</p>
+
+        </li>
+      
+    </ul>
+  </div>
+</devsite-key-takeaways-panel>
+    
+    
+<table>
+  <tr>
+    <th scope="col">country</th>
+    <th scope="col">latitude</th>
+    <th scope="col">longitude</th>
+    <th scope="col">name</th>
+  </tr>
+  <tr>
+    <td>AD</td>
+    <td>42.546245</td>
+    <td>1.601554</td>
+    <td>Andorra</td>
+  </tr>
+  <tr>
+    <td>AE</td>
+    <td>23.424076</td>
+    <td>53.847818</td>
+    <td>United Arab Emirates</td>
+  </tr>
+  <tr>
+    <td>AF</td>
+    <td>33.93911</td>
+    <td>67.709953</td>
+    <td>Afghanistan</td>
+  </tr>
+  <tr>
+    <td>AG</td>
+    <td>17.060816</td>
+    <td>-61.796428</td>
+    <td>Antigua and Barbuda</td>
+  </tr>
+  <tr>
+    <td>AI</td>
+    <td>18.220554</td>
+    <td>-63.068615</td>
+    <td>Anguilla</td>
+  </tr>
+  <tr>
+    <td>AL</td>
+    <td>41.153332</td>
+    <td>20.168331</td>
+    <td>Albania</td>
+  </tr>
+  <tr>
+    <td>AM</td>
+    <td>40.069099</td>
+    <td>45.038189</td>
+    <td>Armenia</td>
+  </tr>
+  <tr>
+    <td>AN</td>
+    <td>12.226079</td>
+    <td>-69.060087</td>
+    <td>Netherlands Antilles</td>
+  </tr>
+  <tr>
+    <td>AO</td>
+    <td>-11.202692</td>
+    <td>17.873887</td>
+    <td>Angola</td>
+  </tr>
+  <tr>
+    <td>AQ</td>
+    <td>-75.250973</td>
+    <td>-0.071389</td>
+    <td>Antarctica</td>
+  </tr>
+  <tr>
+    <td>AR</td>
+    <td>-38.416097</td>
+    <td>-63.616672</td>
+    <td>Argentina</td>
+  </tr>
+  <tr>
+    <td>AS</td>
+    <td>-14.270972</td>
+    <td>-170.132217</td>
+    <td>American Samoa</td>
+  </tr>
+  <tr>
+    <td>AT</td>
+    <td>47.516231</td>
+    <td>14.550072</td>
+    <td>Austria</td>
+  </tr>
+  <tr>
+    <td>AU</td>
+    <td>-25.274398</td>
+    <td>133.775136</td>
+    <td>Australia</td>
+  </tr>
+  <tr>
+    <td>AW</td>
+    <td>12.52111</td>
+    <td>-69.968338</td>
+    <td>Aruba</td>
+  </tr>
+  <tr>
+    <td>AZ</td>
+    <td>40.143105</td>
+    <td>47.576927</td>
+    <td>Azerbaijan</td>
+  </tr>
+  <tr>
+    <td>BA</td>
+    <td>43.915886</td>
+    <td>17.679076</td>
+    <td>Bosnia and Herzegovina</td>
+  </tr>
+  <tr>
+    <td>BB</td>
+    <td>13.193887</td>
+    <td>-59.543198</td>
+    <td>Barbados</td>
+  </tr>
+  <tr>
+    <td>BD</td>
+    <td>23.684994</td>
+    <td>90.356331</td>
+    <td>Bangladesh</td>
+  </tr>
+  <tr>
+    <td>BE</td>
+    <td>50.503887</td>
+    <td>4.469936</td>
+    <td>Belgium</td>
+  </tr>
+  <tr>
+    <td>BF</td>
+    <td>12.238333</td>
+    <td>-1.561593</td>
+    <td>Burkina Faso</td>
+  </tr>
+  <tr>
+    <td>BG</td>
+    <td>42.733883</td>
+    <td>25.48583</td>
+    <td>Bulgaria</td>
+  </tr>
+  <tr>
+    <td>BH</td>
+    <td>25.930414</td>
+    <td>50.637772</td>
+    <td>Bahrain</td>
+  </tr>
+  <tr>
+    <td>BI</td>
+    <td>-3.373056</td>
+    <td>29.918886</td>
+    <td>Burundi</td>
+  </tr>
+  <tr>
+    <td>BJ</td>
+    <td>9.30769</td>
+    <td>2.315834</td>
+    <td>Benin</td>
+  </tr>
+  <tr>
+    <td>BM</td>
+    <td>32.321384</td>
+    <td>-64.75737</td>
+    <td>Bermuda</td>
+  </tr>
+  <tr>
+    <td>BN</td>
+    <td>4.535277</td>
+    <td>114.727669</td>
+    <td>Brunei</td>
+  </tr>
+  <tr>
+    <td>BO</td>
+    <td>-16.290154</td>
+    <td>-63.588653</td>
+    <td>Bolivia</td>
+  </tr>
+  <tr>
+    <td>BR</td>
+    <td>-14.235004</td>
+    <td>-51.92528</td>
+    <td>Brazil</td>
+  </tr>
+  <tr>
+    <td>BS</td>
+    <td>25.03428</td>
+    <td>-77.39628</td>
+    <td>Bahamas</td>
+  </tr>
+  <tr>
+    <td>BT</td>
+    <td>27.514162</td>
+    <td>90.433601</td>
+    <td>Bhutan</td>
+  </tr>
+  <tr>
+    <td>BV</td>
+    <td>-54.423199</td>
+    <td>3.413194</td>
+    <td>Bouvet Island</td>
+  </tr>
+  <tr>
+    <td>BW</td>
+    <td>-22.328474</td>
+    <td>24.684866</td>
+    <td>Botswana</td>
+  </tr>
+  <tr>
+    <td>BY</td>
+    <td>53.709807</td>
+    <td>27.953389</td>
+    <td>Belarus</td>
+  </tr>
+  <tr>
+    <td>BZ</td>
+    <td>17.189877</td>
+    <td>-88.49765</td>
+    <td>Belize</td>
+  </tr>
+  <tr>
+    <td>CA</td>
+    <td>56.130366</td>
+    <td>-106.346771</td>
+    <td>Canada</td>
+  </tr>
+  <tr>
+    <td>CC</td>
+    <td>-12.164165</td>
+    <td>96.870956</td>
+    <td>Cocos [Keeling] Islands</td>
+  </tr>
+  <tr>
+    <td>CD</td>
+    <td>-4.038333</td>
+    <td>21.758664</td>
+    <td>Congo [DRC]</td>
+  </tr>
+  <tr>
+    <td>CF</td>
+    <td>6.611111</td>
+    <td>20.939444</td>
+    <td>Central African Republic</td>
+  </tr>
+  <tr>
+    <td>CG</td>
+    <td>-0.228021</td>
+    <td>15.827659</td>
+    <td>Congo [Republic]</td>
+  </tr>
+  <tr>
+    <td>CH</td>
+    <td>46.818188</td>
+    <td>8.227512</td>
+    <td>Switzerland</td>
+  </tr>
+  <tr>
+    <td>CI</td>
+    <td>7.539989</td>
+    <td>-5.54708</td>
+    <td>Côte d&#39;Ivoire</td>
+  </tr>
+  <tr>
+    <td>CK</td>
+    <td>-21.236736</td>
+    <td>-159.777671</td>
+    <td>Cook Islands</td>
+  </tr>
+  <tr>
+    <td>CL</td>
+    <td>-35.675147</td>
+    <td>-71.542969</td>
+    <td>Chile</td>
+  </tr>
+  <tr>
+    <td>CM</td>
+    <td>7.369722</td>
+    <td>12.354722</td>
+    <td>Cameroon</td>
+  </tr>
+  <tr>
+    <td>CN</td>
+    <td>35.86166</td>
+    <td>104.195397</td>
+    <td>China</td>
+  </tr>
+  <tr>
+    <td>CO</td>
+    <td>4.570868</td>
+    <td>-74.297333</td>
+    <td>Colombia</td>
+  </tr>
+  <tr>
+    <td>CR</td>
+    <td>9.748917</td>
+    <td>-83.753428</td>
+    <td>Costa Rica</td>
+  </tr>
+  <tr>
+    <td>CU</td>
+    <td>21.521757</td>
+    <td>-77.781167</td>
+    <td>Cuba</td>
+  </tr>
+  <tr>
+    <td>CV</td>
+    <td>16.002082</td>
+    <td>-24.013197</td>
+    <td>Cape Verde</td>
+  </tr>
+  <tr>
+    <td>CX</td>
+    <td>-10.447525</td>
+    <td>105.690449</td>
+    <td>Christmas Island</td>
+  </tr>
+  <tr>
+    <td>CY</td>
+    <td>35.126413</td>
+    <td>33.429859</td>
+    <td>Cyprus</td>
+  </tr>
+  <tr>
+    <td>CZ</td>
+    <td>49.817492</td>
+    <td>15.472962</td>
+    <td>Czech Republic</td>
+  </tr>
+  <tr>
+    <td>DE</td>
+    <td>51.165691</td>
+    <td>10.451526</td>
+    <td>Germany</td>
+  </tr>
+  <tr>
+    <td>DJ</td>
+    <td>11.825138</td>
+    <td>42.590275</td>
+    <td>Djibouti</td>
+  </tr>
+  <tr>
+    <td>DK</td>
+    <td>56.26392</td>
+    <td>9.501785</td>
+    <td>Denmark</td>
+  </tr>
+  <tr>
+    <td>DM</td>
+    <td>15.414999</td>
+    <td>-61.370976</td>
+    <td>Dominica</td>
+  </tr>
+  <tr>
+    <td>DO</td>
+    <td>18.735693</td>
+    <td>-70.162651</td>
+    <td>Dominican Republic</td>
+  </tr>
+  <tr>
+    <td>DZ</td>
+    <td>28.033886</td>
+    <td>1.659626</td>
+    <td>Algeria</td>
+  </tr>
+  <tr>
+    <td>EC</td>
+    <td>-1.831239</td>
+    <td>-78.183406</td>
+    <td>Ecuador</td>
+  </tr>
+  <tr>
+    <td>EE</td>
+    <td>58.595272</td>
+    <td>25.013607</td>
+    <td>Estonia</td>
+  </tr>
+  <tr>
+    <td>EG</td>
+    <td>26.820553</td>
+    <td>30.802498</td>
+    <td>Egypt</td>
+  </tr>
+  <tr>
+    <td>EH</td>
+    <td>24.215527</td>
+    <td>-12.885834</td>
+    <td>Western Sahara</td>
+  </tr>
+  <tr>
+    <td>ER</td>
+    <td>15.179384</td>
+    <td>39.782334</td>
+    <td>Eritrea</td>
+  </tr>
+  <tr>
+    <td>ES</td>
+    <td>40.463667</td>
+    <td>-3.74922</td>
+    <td>Spain</td>
+  </tr>
+  <tr>
+    <td>ET</td>
+    <td>9.145</td>
+    <td>40.489673</td>
+    <td>Ethiopia</td>
+  </tr>
+  <tr>
+    <td>FI</td>
+    <td>61.92411</td>
+    <td>25.748151</td>
+    <td>Finland</td>
+  </tr>
+  <tr>
+    <td>FJ</td>
+    <td>-16.578193</td>
+    <td>179.414413</td>
+    <td>Fiji</td>
+  </tr>
+  <tr>
+    <td>FK</td>
+    <td>-51.796253</td>
+    <td>-59.523613</td>
+    <td>Falkland Islands [Islas Malvinas]</td>
+  </tr>
+  <tr>
+    <td>FM</td>
+    <td>7.425554</td>
+    <td>150.550812</td>
+    <td>Micronesia</td>
+  </tr>
+  <tr>
+    <td>FO</td>
+    <td>61.892635</td>
+    <td>-6.911806</td>
+    <td>Faroe Islands</td>
+  </tr>
+  <tr>
+    <td>FR</td>
+    <td>46.227638</td>
+    <td>2.213749</td>
+    <td>France</td>
+  </tr>
+  <tr>
+    <td>GA</td>
+    <td>-0.803689</td>
+    <td>11.609444</td>
+    <td>Gabon</td>
+  </tr>
+  <tr>
+    <td>GB</td>
+    <td>55.378051</td>
+    <td>-3.435973</td>
+    <td>United Kingdom</td>
+  </tr>
+  <tr>
+    <td>GD</td>
+    <td>12.262776</td>
+    <td>-61.604171</td>
+    <td>Grenada</td>
+  </tr>
+  <tr>
+    <td>GE</td>
+    <td>42.315407</td>
+    <td>43.356892</td>
+    <td>Georgia</td>
+  </tr>
+  <tr>
+    <td>GF</td>
+    <td>3.933889</td>
+    <td>-53.125782</td>
+    <td>French Guiana</td>
+  </tr>
+  <tr>
+    <td>GG</td>
+    <td>49.465691</td>
+    <td>-2.585278</td>
+    <td>Guernsey</td>
+  </tr>
+  <tr>
+    <td>GH</td>
+    <td>7.946527</td>
+    <td>-1.023194</td>
+    <td>Ghana</td>
+  </tr>
+  <tr>
+    <td>GI</td>
+    <td>36.137741</td>
+    <td>-5.345374</td>
+    <td>Gibraltar</td>
+  </tr>
+  <tr>
+    <td>GL</td>
+    <td>71.706936</td>
+    <td>-42.604303</td>
+    <td>Greenland</td>
+  </tr>
+  <tr>
+    <td>GM</td>
+    <td>13.443182</td>
+    <td>-15.310139</td>
+    <td>Gambia</td>
+  </tr>
+  <tr>
+    <td>GN</td>
+    <td>9.945587</td>
+    <td>-9.696645</td>
+    <td>Guinea</td>
+  </tr>
+  <tr>
+    <td>GP</td>
+    <td>16.995971</td>
+    <td>-62.067641</td>
+    <td>Guadeloupe</td>
+  </tr>
+  <tr>
+    <td>GQ</td>
+    <td>1.650801</td>
+    <td>10.267895</td>
+    <td>Equatorial Guinea</td>
+  </tr>
+  <tr>
+    <td>GR</td>
+    <td>39.074208</td>
+    <td>21.824312</td>
+    <td>Greece</td>
+  </tr>
+  <tr>
+    <td>GS</td>
+    <td>-54.429579</td>
+    <td>-36.587909</td>
+    <td>South Georgia and the South Sandwich Islands</td>
+  </tr>
+  <tr>
+    <td>GT</td>
+    <td>15.783471</td>
+    <td>-90.230759</td>
+    <td>Guatemala</td>
+  </tr>
+  <tr>
+    <td>GU</td>
+    <td>13.444304</td>
+    <td>144.793731</td>
+    <td>Guam</td>
+  </tr>
+  <tr>
+    <td>GW</td>
+    <td>11.803749</td>
+    <td>-15.180413</td>
+    <td>Guinea-Bissau</td>
+  </tr>
+  <tr>
+    <td>GY</td>
+    <td>4.860416</td>
+    <td>-58.93018</td>
+    <td>Guyana</td>
+  </tr>
+  <tr>
+    <td>GZ</td>
+    <td>31.354676</td>
+    <td>34.308825</td>
+    <td>Gaza Strip</td>
+  </tr>
+  <tr>
+    <td>HK</td>
+    <td>22.396428</td>
+    <td>114.109497</td>
+    <td>Hong Kong</td>
+  </tr>
+  <tr>
+    <td>HM</td>
+    <td>-53.08181</td>
+    <td>73.504158</td>
+    <td>Heard Island and McDonald Islands</td>
+  </tr>
+  <tr>
+    <td>HN</td>
+    <td>15.199999</td>
+    <td>-86.241905</td>
+    <td>Honduras</td>
+  </tr>
+  <tr>
+    <td>HR</td>
+    <td>45.1</td>
+    <td>15.2</td>
+    <td>Croatia</td>
+  </tr>
+  <tr>
+    <td>HT</td>
+    <td>18.971187</td>
+    <td>-72.285215</td>
+    <td>Haiti</td>
+  </tr>
+  <tr>
+    <td>HU</td>
+    <td>47.162494</td>
+    <td>19.503304</td>
+    <td>Hungary</td>
+  </tr>
+  <tr>
+    <td>ID</td>
+    <td>-0.789275</td>
+    <td>113.921327</td>
+    <td>Indonesia</td>
+  </tr>
+  <tr>
+    <td>IE</td>
+    <td>53.41291</td>
+    <td>-8.24389</td>
+    <td>Ireland</td>
+  </tr>
+  <tr>
+    <td>IL</td>
+    <td>31.046051</td>
+    <td>34.851612</td>
+    <td>Israel</td>
+  </tr>
+  <tr>
+    <td>IM</td>
+    <td>54.236107</td>
+    <td>-4.548056</td>
+    <td>Isle of Man</td>
+  </tr>
+  <tr>
+    <td>IN</td>
+    <td>20.593684</td>
+    <td>78.96288</td>
+    <td>India</td>
+  </tr>
+  <tr>
+    <td>IO</td>
+    <td>-6.343194</td>
+    <td>71.876519</td>
+    <td>British Indian Ocean Territory</td>
+  </tr>
+  <tr>
+    <td>IQ</td>
+    <td>33.223191</td>
+    <td>43.679291</td>
+    <td>Iraq</td>
+  </tr>
+  <tr>
+    <td>IR</td>
+    <td>32.427908</td>
+    <td>53.688046</td>
+    <td>Iran</td>
+  </tr>
+  <tr>
+    <td>IS</td>
+    <td>64.963051</td>
+    <td>-19.020835</td>
+    <td>Iceland</td>
+  </tr>
+  <tr>
+    <td>IT</td>
+    <td>41.87194</td>
+    <td>12.56738</td>
+    <td>Italy</td>
+  </tr>
+  <tr>
+    <td>JE</td>
+    <td>49.214439</td>
+    <td>-2.13125</td>
+    <td>Jersey</td>
+  </tr>
+  <tr>
+    <td>JM</td>
+    <td>18.109581</td>
+    <td>-77.297508</td>
+    <td>Jamaica</td>
+  </tr>
+  <tr>
+    <td>JO</td>
+    <td>30.585164</td>
+    <td>36.238414</td>
+    <td>Jordan</td>
+  </tr>
+  <tr>
+    <td>JP</td>
+    <td>36.204824</td>
+    <td>138.252924</td>
+    <td>Japan</td>
+  </tr>
+  <tr>
+    <td>KE</td>
+    <td>-0.023559</td>
+    <td>37.906193</td>
+    <td>Kenya</td>
+  </tr>
+  <tr>
+    <td>KG</td>
+    <td>41.20438</td>
+    <td>74.766098</td>
+    <td>Kyrgyzstan</td>
+  </tr>
+  <tr>
+    <td>KH</td>
+    <td>12.565679</td>
+    <td>104.990963</td>
+    <td>Cambodia</td>
+  </tr>
+  <tr>
+    <td>KI</td>
+    <td>-3.370417</td>
+    <td>-168.734039</td>
+    <td>Kiribati</td>
+  </tr>
+  <tr>
+    <td>KM</td>
+    <td>-11.875001</td>
+    <td>43.872219</td>
+    <td>Comoros</td>
+  </tr>
+  <tr>
+    <td>KN</td>
+    <td>17.357822</td>
+    <td>-62.782998</td>
+    <td>Saint Kitts and Nevis</td>
+  </tr>
+  <tr>
+    <td>KP</td>
+    <td>40.339852</td>
+    <td>127.510093</td>
+    <td>North Korea</td>
+  </tr>
+  <tr>
+    <td>KR</td>
+    <td>35.907757</td>
+    <td>127.766922</td>
+    <td>South Korea</td>
+  </tr>
+  <tr>
+    <td>KW</td>
+    <td>29.31166</td>
+    <td>47.481766</td>
+    <td>Kuwait</td>
+  </tr>
+  <tr>
+    <td>KY</td>
+    <td>19.513469</td>
+    <td>-80.566956</td>
+    <td>Cayman Islands</td>
+  </tr>
+  <tr>
+    <td>KZ</td>
+    <td>48.019573</td>
+    <td>66.923684</td>
+    <td>Kazakhstan</td>
+  </tr>
+  <tr>
+    <td>LA</td>
+    <td>19.85627</td>
+    <td>102.495496</td>
+    <td>Laos</td>
+  </tr>
+  <tr>
+    <td>LB</td>
+    <td>33.854721</td>
+    <td>35.862285</td>
+    <td>Lebanon</td>
+  </tr>
+  <tr>
+    <td>LC</td>
+    <td>13.909444</td>
+    <td>-60.978893</td>
+    <td>Saint Lucia</td>
+  </tr>
+  <tr>
+    <td>LI</td>
+    <td>47.166</td>
+    <td>9.555373</td>
+    <td>Liechtenstein</td>
+  </tr>
+  <tr>
+    <td>LK</td>
+    <td>7.873054</td>
+    <td>80.771797</td>
+    <td>Sri Lanka</td>
+  </tr>
+  <tr>
+    <td>LR</td>
+    <td>6.428055</td>
+    <td>-9.429499</td>
+    <td>Liberia</td>
+  </tr>
+  <tr>
+    <td>LS</td>
+    <td>-29.609988</td>
+    <td>28.233608</td>
+    <td>Lesotho</td>
+  </tr>
+  <tr>
+    <td>LT</td>
+    <td>55.169438</td>
+    <td>23.881275</td>
+    <td>Lithuania</td>
+  </tr>
+  <tr>
+    <td>LU</td>
+    <td>49.815273</td>
+    <td>6.129583</td>
+    <td>Luxembourg</td>
+  </tr>
+  <tr>
+    <td>LV</td>
+    <td>56.879635</td>
+    <td>24.603189</td>
+    <td>Latvia</td>
+  </tr>
+  <tr>
+    <td>LY</td>
+    <td>26.3351</td>
+    <td>17.228331</td>
+    <td>Libya</td>
+  </tr>
+  <tr>
+    <td>MA</td>
+    <td>31.791702</td>
+    <td>-7.09262</td>
+    <td>Morocco</td>
+  </tr>
+  <tr>
+    <td>MC</td>
+    <td>43.750298</td>
+    <td>7.412841</td>
+    <td>Monaco</td>
+  </tr>
+  <tr>
+    <td>MD</td>
+    <td>47.411631</td>
+    <td>28.369885</td>
+    <td>Moldova</td>
+  </tr>
+  <tr>
+    <td>ME</td>
+    <td>42.708678</td>
+    <td>19.37439</td>
+    <td>Montenegro</td>
+  </tr>
+  <tr>
+    <td>MG</td>
+    <td>-18.766947</td>
+    <td>46.869107</td>
+    <td>Madagascar</td>
+  </tr>
+  <tr>
+    <td>MH</td>
+    <td>7.131474</td>
+    <td>171.184478</td>
+    <td>Marshall Islands</td>
+  </tr>
+  <tr>
+    <td>MK</td>
+    <td>41.608635</td>
+    <td>21.745275</td>
+    <td>Macedonia [FYROM]</td>
+  </tr>
+  <tr>
+    <td>ML</td>
+    <td>17.570692</td>
+    <td>-3.996166</td>
+    <td>Mali</td>
+  </tr>
+  <tr>
+    <td>MM</td>
+    <td>21.913965</td>
+    <td>95.956223</td>
+    <td>Myanmar [Burma]</td>
+  </tr>
+  <tr>
+    <td>MN</td>
+    <td>46.862496</td>
+    <td>103.846656</td>
+    <td>Mongolia</td>
+  </tr>
+  <tr>
+    <td>MO</td>
+    <td>22.198745</td>
+    <td>113.543873</td>
+    <td>Macau</td>
+  </tr>
+  <tr>
+    <td>MP</td>
+    <td>17.33083</td>
+    <td>145.38469</td>
+    <td>Northern Mariana Islands</td>
+  </tr>
+  <tr>
+    <td>MQ</td>
+    <td>14.641528</td>
+    <td>-61.024174</td>
+    <td>Martinique</td>
+  </tr>
+  <tr>
+    <td>MR</td>
+    <td>21.00789</td>
+    <td>-10.940835</td>
+    <td>Mauritania</td>
+  </tr>
+  <tr>
+    <td>MS</td>
+    <td>16.742498</td>
+    <td>-62.187366</td>
+    <td>Montserrat</td>
+  </tr>
+  <tr>
+    <td>MT</td>
+    <td>35.937496</td>
+    <td>14.375416</td>
+    <td>Malta</td>
+  </tr>
+  <tr>
+    <td>MU</td>
+    <td>-20.348404</td>
+    <td>57.552152</td>
+    <td>Mauritius</td>
+  </tr>
+  <tr>
+    <td>MV</td>
+    <td>3.202778</td>
+    <td>73.22068</td>
+    <td>Maldives</td>
+  </tr>
+  <tr>
+    <td>MW</td>
+    <td>-13.254308</td>
+    <td>34.301525</td>
+    <td>Malawi</td>
+  </tr>
+  <tr>
+    <td>MX</td>
+    <td>23.634501</td>
+    <td>-102.552784</td>
+    <td>Mexico</td>
+  </tr>
+  <tr>
+    <td>MY</td>
+    <td>4.210484</td>
+    <td>101.975766</td>
+    <td>Malaysia</td>
+  </tr>
+  <tr>
+    <td>MZ</td>
+    <td>-18.665695</td>
+    <td>35.529562</td>
+    <td>Mozambique</td>
+  </tr>
+  <tr>
+    <td>NA</td>
+    <td>-22.95764</td>
+    <td>18.49041</td>
+    <td>Namibia</td>
+  </tr>
+  <tr>
+    <td>NC</td>
+    <td>-20.904305</td>
+    <td>165.618042</td>
+    <td>New Caledonia</td>
+  </tr>
+  <tr>
+    <td>NE</td>
+    <td>17.607789</td>
+    <td>8.081666</td>
+    <td>Niger</td>
+  </tr>
+  <tr>
+    <td>NF</td>
+    <td>-29.040835</td>
+    <td>167.954712</td>
+    <td>Norfolk Island</td>
+  </tr>
+  <tr>
+    <td>NG</td>
+    <td>9.081999</td>
+    <td>8.675277</td>
+    <td>Nigeria</td>
+  </tr>
+  <tr>
+    <td>NI</td>
+    <td>12.865416</td>
+    <td>-85.207229</td>
+    <td>Nicaragua</td>
+  </tr>
+  <tr>
+    <td>NL</td>
+    <td>52.132633</td>
+    <td>5.291266</td>
+    <td>Netherlands</td>
+  </tr>
+  <tr>
+    <td>NO</td>
+    <td>60.472024</td>
+    <td>8.468946</td>
+    <td>Norway</td>
+  </tr>
+  <tr>
+    <td>NP</td>
+    <td>28.394857</td>
+    <td>84.124008</td>
+    <td>Nepal</td>
+  </tr>
+  <tr>
+    <td>NR</td>
+    <td>-0.522778</td>
+    <td>166.931503</td>
+    <td>Nauru</td>
+  </tr>
+  <tr>
+    <td>NU</td>
+    <td>-19.054445</td>
+    <td>-169.867233</td>
+    <td>Niue</td>
+  </tr>
+  <tr>
+    <td>NZ</td>
+    <td>-40.900557</td>
+    <td>174.885971</td>
+    <td>New Zealand</td>
+  </tr>
+  <tr>
+    <td>OM</td>
+    <td>21.512583</td>
+    <td>55.923255</td>
+    <td>Oman</td>
+  </tr>
+  <tr>
+    <td>PA</td>
+    <td>8.537981</td>
+    <td>-80.782127</td>
+    <td>Panama</td>
+  </tr>
+  <tr>
+    <td>PE</td>
+    <td>-9.189967</td>
+    <td>-75.015152</td>
+    <td>Peru</td>
+  </tr>
+  <tr>
+    <td>PF</td>
+    <td>-17.679742</td>
+    <td>-149.406843</td>
+    <td>French Polynesia</td>
+  </tr>
+  <tr>
+    <td>PG</td>
+    <td>-6.314993</td>
+    <td>143.95555</td>
+    <td>Papua New Guinea</td>
+  </tr>
+  <tr>
+    <td>PH</td>
+    <td>12.879721</td>
+    <td>121.774017</td>
+    <td>Philippines</td>
+  </tr>
+  <tr>
+    <td>PK</td>
+    <td>30.375321</td>
+    <td>69.345116</td>
+    <td>Pakistan</td>
+  </tr>
+  <tr>
+    <td>PL</td>
+    <td>51.919438</td>
+    <td>19.145136</td>
+    <td>Poland</td>
+  </tr>
+  <tr>
+    <td>PM</td>
+    <td>46.941936</td>
+    <td>-56.27111</td>
+    <td>Saint Pierre and Miquelon</td>
+  </tr>
+  <tr>
+    <td>PN</td>
+    <td>-24.703615</td>
+    <td>-127.439308</td>
+    <td>Pitcairn Islands</td>
+  </tr>
+  <tr>
+    <td>PR</td>
+    <td>18.220833</td>
+    <td>-66.590149</td>
+    <td>Puerto Rico</td>
+  </tr>
+  <tr>
+    <td>PS</td>
+    <td>31.952162</td>
+    <td>35.233154</td>
+    <td>Palestinian Territories</td>
+  </tr>
+  <tr>
+    <td>PT</td>
+    <td>39.399872</td>
+    <td>-8.224454</td>
+    <td>Portugal</td>
+  </tr>
+  <tr>
+    <td>PW</td>
+    <td>7.51498</td>
+    <td>134.58252</td>
+    <td>Palau</td>
+  </tr>
+  <tr>
+    <td>PY</td>
+    <td>-23.442503</td>
+    <td>-58.443832</td>
+    <td>Paraguay</td>
+  </tr>
+  <tr>
+    <td>QA</td>
+    <td>25.354826</td>
+    <td>51.183884</td>
+    <td>Qatar</td>
+  </tr>
+  <tr>
+    <td>RE</td>
+    <td>-21.115141</td>
+    <td>55.536384</td>
+    <td>Réunion</td>
+  </tr>
+  <tr>
+    <td>RO</td>
+    <td>45.943161</td>
+    <td>24.96676</td>
+    <td>Romania</td>
+  </tr>
+  <tr>
+    <td>RS</td>
+    <td>44.016521</td>
+    <td>21.005859</td>
+    <td>Serbia</td>
+  </tr>
+  <tr>
+    <td>RU</td>
+    <td>61.52401</td>
+    <td>105.318756</td>
+    <td>Russia</td>
+  </tr>
+  <tr>
+    <td>RW</td>
+    <td>-1.940278</td>
+    <td>29.873888</td>
+    <td>Rwanda</td>
+  </tr>
+  <tr>
+    <td>SA</td>
+    <td>23.885942</td>
+    <td>45.079162</td>
+    <td>Saudi Arabia</td>
+  </tr>
+  <tr>
+    <td>SB</td>
+    <td>-9.64571</td>
+    <td>160.156194</td>
+    <td>Solomon Islands</td>
+  </tr>
+  <tr>
+    <td>SC</td>
+    <td>-4.679574</td>
+    <td>55.491977</td>
+    <td>Seychelles</td>
+  </tr>
+  <tr>
+    <td>SD</td>
+    <td>12.862807</td>
+    <td>30.217636</td>
+    <td>Sudan</td>
+  </tr>
+  <tr>
+    <td>SE</td>
+    <td>60.128161</td>
+    <td>18.643501</td>
+    <td>Sweden</td>
+  </tr>
+  <tr>
+    <td>SG</td>
+    <td>1.352083</td>
+    <td>103.819836</td>
+    <td>Singapore</td>
+  </tr>
+  <tr>
+    <td>SH</td>
+    <td>-24.143474</td>
+    <td>-10.030696</td>
+    <td>Saint Helena</td>
+  </tr>
+  <tr>
+    <td>SI</td>
+    <td>46.151241</td>
+    <td>14.995463</td>
+    <td>Slovenia</td>
+  </tr>
+  <tr>
+    <td>SJ</td>
+    <td>77.553604</td>
+    <td>23.670272</td>
+    <td>Svalbard and Jan Mayen</td>
+  </tr>
+  <tr>
+    <td>SK</td>
+    <td>48.669026</td>
+    <td>19.699024</td>
+    <td>Slovakia</td>
+  </tr>
+  <tr>
+    <td>SL</td>
+    <td>8.460555</td>
+    <td>-11.779889</td>
+    <td>Sierra Leone</td>
+  </tr>
+  <tr>
+    <td>SM</td>
+    <td>43.94236</td>
+    <td>12.457777</td>
+    <td>San Marino</td>
+  </tr>
+  <tr>
+    <td>SN</td>
+    <td>14.497401</td>
+    <td>-14.452362</td>
+    <td>Senegal</td>
+  </tr>
+  <tr>
+    <td>SO</td>
+    <td>5.152149</td>
+    <td>46.199616</td>
+    <td>Somalia</td>
+  </tr>
+  <tr>
+    <td>SR</td>
+    <td>3.919305</td>
+    <td>-56.027783</td>
+    <td>Suriname</td>
+  </tr>
+  <tr>
+    <td>ST</td>
+    <td>0.18636</td>
+    <td>6.613081</td>
+    <td>São Tomé and Príncipe</td>
+  </tr>
+  <tr>
+    <td>SV</td>
+    <td>13.794185</td>
+    <td>-88.89653</td>
+    <td>El Salvador</td>
+  </tr>
+  <tr>
+    <td>SY</td>
+    <td>34.802075</td>
+    <td>38.996815</td>
+    <td>Syria</td>
+  </tr>
+  <tr>
+    <td>SZ</td>
+    <td>-26.522503</td>
+    <td>31.465866</td>
+    <td>Swaziland</td>
+  </tr>
+  <tr>
+    <td>TC</td>
+    <td>21.694025</td>
+    <td>-71.797928</td>
+    <td>Turks and Caicos Islands</td>
+  </tr>
+  <tr>
+    <td>TD</td>
+    <td>15.454166</td>
+    <td>18.732207</td>
+    <td>Chad</td>
+  </tr>
+  <tr>
+    <td>TF</td>
+    <td>-49.280366</td>
+    <td>69.348557</td>
+    <td>French Southern Territories</td>
+  </tr>
+  <tr>
+    <td>TG</td>
+    <td>8.619543</td>
+    <td>0.824782</td>
+    <td>Togo</td>
+  </tr>
+  <tr>
+    <td>TH</td>
+    <td>15.870032</td>
+    <td>100.992541</td>
+    <td>Thailand</td>
+  </tr>
+  <tr>
+    <td>TJ</td>
+    <td>38.861034</td>
+    <td>71.276093</td>
+    <td>Tajikistan</td>
+  </tr>
+  <tr>
+    <td>TK</td>
+    <td>-8.967363</td>
+    <td>-171.855881</td>
+    <td>Tokelau</td>
+  </tr>
+  <tr>
+    <td>TL</td>
+    <td>-8.874217</td>
+    <td>125.727539</td>
+    <td>Timor-Leste</td>
+  </tr>
+  <tr>
+    <td>TM</td>
+    <td>38.969719</td>
+    <td>59.556278</td>
+    <td>Turkmenistan</td>
+  </tr>
+  <tr>
+    <td>TN</td>
+    <td>33.886917</td>
+    <td>9.537499</td>
+    <td>Tunisia</td>
+  </tr>
+  <tr>
+    <td>TO</td>
+    <td>-21.178986</td>
+    <td>-175.198242</td>
+    <td>Tonga</td>
+  </tr>
+  <tr>
+    <td>TR</td>
+    <td>38.963745</td>
+    <td>35.243322</td>
+    <td>Turkey</td>
+  </tr>
+  <tr>
+    <td>TT</td>
+    <td>10.691803</td>
+    <td>-61.222503</td>
+    <td>Trinidad and Tobago</td>
+  </tr>
+  <tr>
+    <td>TV</td>
+    <td>-7.109535</td>
+    <td>177.64933</td>
+    <td>Tuvalu</td>
+  </tr>
+  <tr>
+    <td>TW</td>
+    <td>23.69781</td>
+    <td>120.960515</td>
+    <td>Taiwan</td>
+  </tr>
+  <tr>
+    <td>TZ</td>
+    <td>-6.369028</td>
+    <td>34.888822</td>
+    <td>Tanzania</td>
+  </tr>
+  <tr>
+    <td>UA</td>
+    <td>48.379433</td>
+    <td>31.16558</td>
+    <td>Ukraine</td>
+  </tr>
+  <tr>
+    <td>UG</td>
+    <td>1.373333</td>
+    <td>32.290275</td>
+    <td>Uganda</td>
+  </tr>
+  <tr>
+    <td>UM</td>
+    <td></td>
+    <td></td>
+    <td>U.S. Minor Outlying Islands</td>
+  </tr>
+  <tr>
+    <td>US</td>
+    <td>37.09024</td>
+    <td>-95.712891</td>
+    <td>United States</td>
+  </tr>
+  <tr>
+    <td>UY</td>
+    <td>-32.522779</td>
+    <td>-55.765835</td>
+    <td>Uruguay</td>
+  </tr>
+  <tr>
+    <td>UZ</td>
+    <td>41.377491</td>
+    <td>64.585262</td>
+    <td>Uzbekistan</td>
+  </tr>
+  <tr>
+    <td>VA</td>
+    <td>41.902916</td>
+    <td>12.453389</td>
+    <td>Vatican City</td>
+  </tr>
+  <tr>
+    <td>VC</td>
+    <td>12.984305</td>
+    <td>-61.287228</td>
+    <td>Saint Vincent and the Grenadines</td>
+  </tr>
+  <tr>
+    <td>VE</td>
+    <td>6.42375</td>
+    <td>-66.58973</td>
+    <td>Venezuela</td>
+  </tr>
+  <tr>
+    <td>VG</td>
+    <td>18.420695</td>
+    <td>-64.639968</td>
+    <td>British Virgin Islands</td>
+  </tr>
+  <tr>
+    <td>VI</td>
+    <td>18.335765</td>
+    <td>-64.896335</td>
+    <td>U.S. Virgin Islands</td>
+  </tr>
+  <tr>
+    <td>VN</td>
+    <td>14.058324</td>
+    <td>108.277199</td>
+    <td>Vietnam</td>
+  </tr>
+  <tr>
+    <td>VU</td>
+    <td>-15.376706</td>
+    <td>166.959158</td>
+    <td>Vanuatu</td>
+  </tr>
+  <tr>
+    <td>WF</td>
+    <td>-13.768752</td>
+    <td>-177.156097</td>
+    <td>Wallis and Futuna</td>
+  </tr>
+  <tr>
+    <td>WS</td>
+    <td>-13.759029</td>
+    <td>-172.104629</td>
+    <td>Samoa</td>
+  </tr>
+  <tr>
+    <td>XK</td>
+    <td>42.602636</td>
+    <td>20.902977</td>
+    <td>Kosovo</td>
+  </tr>
+  <tr>
+    <td>YE</td>
+    <td>15.552727</td>
+    <td>48.516388</td>
+    <td>Yemen</td>
+  </tr>
+  <tr>
+    <td>YT</td>
+    <td>-12.8275</td>
+    <td>45.166244</td>
+    <td>Mayotte</td>
+  </tr>
+  <tr>
+    <td>ZA</td>
+    <td>-30.559482</td>
+    <td>22.937506</td>
+    <td>South Africa</td>
+  </tr>
+  <tr>
+    <td>ZM</td>
+    <td>-13.133897</td>
+    <td>27.849332</td>
+    <td>Zambia</td>
+  </tr>
+  <tr>
+    <td>ZW</td>
+    <td>-19.015438</td>
+    <td>29.154857</td>
+    <td>Zimbabwe</td>
+  </tr>
+</table>
+
+  
+
+  
+</div>
+
+  
+    
+      <devsite-recommendations display="in-page" hidden yield>
+      </devsite-recommendations>
+    
+    
+      
+    <devsite-thumb-rating position="footer">
+    </devsite-thumb-rating>
+  
+       
+    
+    
+      <devsite-recommendations id="recommendations-link" yield></devsite-recommendations>
+    
+  
+
+  <div class="devsite-floating-action-buttons"></div></article>
+
+
+<devsite-content-footer class="nocontent">
+  <div data-nosnippet>
+    <p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+    <p>Last updated 2024-06-26 UTC.</p>
+  </div>
+</devsite-content-footer>
+
+
+<devsite-notification
+>
+</devsite-notification>
+
+
+  
+<div class="devsite-content-data">
+  
+  
+    <template class="devsite-content-data-template">
+      [[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Missing the information I need","missingTheInformationINeed","thumb-down"],["Too complicated / too many steps","tooComplicatedTooManySteps","thumb-down"],["Out of date","outOfDate","thumb-down"],["Samples / code issue","samplesCodeIssue","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2024-06-26 UTC."],[],["The provided data lists countries and territories with their corresponding two-letter country codes, latitude, and longitude coordinates. The key information includes the unique identifier for each location (Country Code), its precise geographical location (Latitude and Longitude), and its full name (Country/Territory Name). Each row represents a different country or territory with its specific location details.\n"]]
+    </template>
+  
+</div>
+            
+          </devsite-content>
+        </main>
+        <devsite-footer-promos class="devsite-footer">
+          
+            
+          
+        </devsite-footer-promos>
+        <devsite-footer-linkboxes class="devsite-footer">
+          
+            
+<nav class="devsite-footer-linkboxes nocontent"
+     aria-label="Footer links">
+  
+  <div data-nosnippet>
+    <ul class="devsite-footer-linkboxes-list">
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Product Info</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="/apps-script/terms"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            >
+            
+              
+              
+            
+          
+            Terms of Service
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Connect</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//googledevelopers.blogspot.com"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            >
+            
+          
+            Blog
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://bsky.app/profile/developers.google.com"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            >
+            
+          
+            Bluesky
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://www.instagram.com/googlefordevs/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            >
+            
+          
+            Instagram
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://www.linkedin.com/showcase/googledevelopers/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            >
+            
+          
+            LinkedIn
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//twitter.com/googledevs"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 5)"
+            >
+            
+          
+            X (Twitter)
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="//www.youtube.com/user/GoogleDevelopers"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 6)"
+            >
+            
+              
+              
+            
+          
+            YouTube
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    <li class="devsite-footer-linkbox ">
+    <h3 class="devsite-footer-linkbox-heading no-link">Build</h3>
+      <ul class="devsite-footer-linkbox-list">
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developer.android.com/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 1)"
+            >
+            
+          
+            Android
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://developer.chrome.com/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 2)"
+            >
+            
+          
+            Chrome
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://firebase.google.com/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 3)"
+            >
+            
+          
+            Firebase
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://aistudio.google.com/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 4)"
+            >
+            
+          
+            Google AI Studio
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://antigravity.google/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 5)"
+            >
+            
+          
+            Google Antigravity
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://cloud.google.com/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 6)"
+            >
+            
+          
+            Google Cloud
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="https://play.google.com/console/about/"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 7)"
+            >
+            
+          
+            Google Play
+          
+          </a>
+          
+          
+        </li>
+        
+        <li class="devsite-footer-linkbox-item">
+          
+          <a href="/products"
+             class="devsite-footer-linkbox-link gc-analytics-event"
+             data-category="Site-Wide Custom Events"
+            
+             data-label="Footer Link (index 8)"
+            >
+            
+              
+              
+            
+          
+            View all
+          
+          </a>
+          
+          
+        </li>
+        
+      </ul>
+    </li>
+    
+    </ul>
+  </div>
+  
+</nav>
+          
+        </devsite-footer-linkboxes>
+        <devsite-footer-utility class="devsite-footer">
+          
+            
+
+<div class="devsite-footer-utility nocontent" data-nosnippet>
+  
+  
+  <nav class="devsite-footer-sites" aria-label="Other Google Developers websites">
+    <a href="https://developers.google.com/"
+       class="devsite-footer-sites-logo-link gc-analytics-event"
+       data-category="Site-Wide Custom Events"
+       data-label="Footer Google Developers Link">
+      <picture>
+        
+        <img class="devsite-footer-sites-logo"
+             src="https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers/images/lockup-google-for-developers.svg"
+             loading="lazy"
+             alt="Google Developers">
+      </picture>
+    </a>
+    <ul class="devsite-footer-sites-list">
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//developer.android.com"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Android Link"
+         
+         >
+          Android
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//developer.chrome.com/home"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Chrome Link"
+         
+         >
+          Chrome
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//firebase.google.com"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Firebase Link"
+         
+         >
+          Firebase
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//cloud.google.com"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Google Cloud Platform Link"
+         
+         >
+          Google Cloud Platform
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="//ai.google.dev/"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer Google AI Link"
+         
+         >
+          Google AI
+        </a>
+      </li>
+      
+      <li class="devsite-footer-sites-item">
+        <a href="/products"
+           class="devsite-footer-sites-link
+                  gc-analytics-event"
+           data-category="Site-Wide Custom Events"
+         
+           data-label="Footer All products Link"
+         
+         >
+          All products
+        </a>
+      </li>
+      
+    </ul>
+  </nav>
+  
+
+  
+  <nav class="devsite-footer-utility-links" aria-label="Utility links">
+    
+    <ul class="devsite-footer-utility-list">
+      
+      <li class="devsite-footer-utility-item
+                 ">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="/terms/site-terms"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Terms link"
+         >
+          Terms
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 ">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="//policies.google.com/privacy"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Privacy link"
+         >
+          Privacy
+        </a>
+        
+      </li>
+      
+      <li class="devsite-footer-utility-item
+                 glue-cookie-notification-bar-control">
+        
+        
+        <a class="devsite-footer-utility-link gc-analytics-event"
+           href="#"
+           data-category="Site-Wide Custom Events"
+           data-label="Footer Manage cookies link"
+         
+           aria-hidden="true"
+         >
+          Manage cookies
+        </a>
+        
+      </li>
+      
+    </ul>
+    
+    
+<devsite-language-selector>
+  <ul role="presentation">
+    
+    
+    <li role="presentation">
+      <a role="menuitem" lang="en"
+        >English</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="de"
+        >Deutsch</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es"
+        >Español</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="es_419"
+        >Español – América Latina</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fr"
+        >Français</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="id"
+        >Indonesia</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="it"
+        >Italiano</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pl"
+        >Polski</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="pt_br"
+        >Português – Brasil</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="vi"
+        >Tiếng Việt</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="tr"
+        >Türkçe</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ru"
+        >Русский</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="he"
+        >עברית</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ar"
+        >العربيّة</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="fa"
+        >فارسی</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="hi"
+        >हिंदी</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="bn"
+        >বাংলা</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="th"
+        >ภาษาไทย</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_cn"
+        >中文 – 简体</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="zh_tw"
+        >中文 – 繁體</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ja"
+        >日本語</a>
+    </li>
+    
+    <li role="presentation">
+      <a role="menuitem" lang="ko"
+        >한국어</a>
+    </li>
+    
+  </ul>
+</devsite-language-selector>
+
+  </nav>
+</div>
+          
+        </devsite-footer-utility>
+        <devsite-panel>
+          
+        </devsite-panel>
+        
+          <devsite-concierge
+  
+  
+    data-info-panel
+  
+  
+    data-ai-panel
+  
+  
+  
+  
+    data-api-explorer-panel
+  >
+</devsite-concierge>
+        
+      </section>
+      </section>
+    <devsite-sitemask></devsite-sitemask>
+    <devsite-snackbar></devsite-snackbar>
+    <devsite-tooltip ></devsite-tooltip>
+    <devsite-heading-link></devsite-heading-link>
+    <devsite-analytics>
+      
+        <script type="application/json" analytics>[{&#34;dimensions&#34;: {&#34;dimension3&#34;: false, &#34;dimension1&#34;: &#34;Signed out&#34;, &#34;dimension4&#34;: &#34;Dataset Publishing Language&#34;, &#34;dimension6&#34;: &#34;en&#34;, &#34;dimension5&#34;: &#34;en&#34;, &#34;dimension11&#34;: false}, &#34;gaid&#34;: &#34;UA-24532603-1&#34;, &#34;metrics&#34;: {&#34;ratings_count&#34;: &#34;metric2&#34;, &#34;ratings_value&#34;: &#34;metric1&#34;}, &#34;purpose&#34;: 1}]</script>
+<script type="application/json" tag-management>{&#34;at&#34;: &#34;True&#34;, &#34;ga4&#34;: [{&#34;id&#34;: &#34;G-272J68FCRF&#34;, &#34;purpose&#34;: 1}], &#34;ga4p&#34;: [{&#34;id&#34;: &#34;G-272J68FCRF&#34;, &#34;purpose&#34;: 1}], &#34;gtm&#34;: [{&#34;id&#34;: &#34;GTM-T98GCPGN&#34;, &#34;purpose&#34;: 1}], &#34;parameters&#34;: {&#34;internalUser&#34;: &#34;False&#34;, &#34;language&#34;: {&#34;machineTranslated&#34;: &#34;False&#34;, &#34;requested&#34;: &#34;en&#34;, &#34;served&#34;: &#34;en&#34;}, &#34;pageType&#34;: &#34;article&#34;, &#34;projectName&#34;: &#34;Dataset Publishing Language&#34;, &#34;signedIn&#34;: &#34;False&#34;, &#34;tenant&#34;: &#34;developers&#34;, &#34;recommendations&#34;: {&#34;sourcePage&#34;: &#34;&#34;, &#34;sourceType&#34;: 0, &#34;sourceRank&#34;: 0, &#34;sourceIdenticalDescriptions&#34;: 0, &#34;sourceTitleWords&#34;: 0, &#34;sourceDescriptionWords&#34;: 0, &#34;experiment&#34;: &#34;&#34;}, &#34;experiment&#34;: {&#34;ids&#34;: &#34;&#34;}}}</script>
+      
+    </devsite-analytics>
+    
+      <devsite-badger></devsite-badger>
+    
+    
+    
+    
+    
+<script nonce="kSkRJmx2joL3Mf0WHPLPo4sdFmkKzK">
+  
+  (function(d,e,v,s,i,t,E){d['GoogleDevelopersObject']=i;
+    t=e.createElement(v);t.async=1;t.src=s;E=e.getElementsByTagName(v)[0];
+    E.parentNode.insertBefore(t,E);})(window, document, 'script',
+    'https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers/js/app_loader.js', '[1,"en",null,"/js/devsite_app_module.js","https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9","https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers","https://developers-dot-devsite-v2-prod.appspot.com",null,null,["/_pwa/developers/manifest.json","https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/images/video-placeholder.svg","https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/developers/images/favicon-new.png","https://fonts.googleapis.com/css?family=Google+Sans+Flex:400,500|Roboto:400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap"],1,null,[1,6,8,12,14,17,21,25,50,52,63,70,75,76,80,87,91,92,93,97,98,100,101,102,103,104,105,107,108,109,110,112,113,117,118,120,122,124,125,126,127,129,130,131,132,133,134,135,136,138,140,141,147,148,149,151,152,156,157,158,159,161,163,164,168,169,170,179,180,182,183,186,191,193,196],"AIzaSyAP-jjEJBzmIyKR4F-3XITp8yM9T1gEEI8","AIzaSyB6xiKGDR5O3Ak2okS4rLkauxGUG7XP0hg","developers.google.com","AIzaSyAQk0fBONSGUqCNznf6Krs82Ap1-NV6J4o","AIzaSyCCxcqdrZ_7QMeLCRY20bh_SXdAYqy70KY",null,null,null,["DevPro__enable_google_one_card","Profiles__enable_public_developer_profiles","MiscFeatureFlags__remove_cross_domain_tracking_params","DevPro__enable_credits_banner","MiscFeatureFlags__gdp_dashboard_reskin_enabled","Profiles__enable_targeted_hero","Concierge__enable_remove_info_panel_tags","Profiles__require_profile_eligibility_for_signin","Cloud__enable_cloud_dlp_service","Cloud__enable_cloud_shell","SignIn__enable_l1_signup_flow","Search__enable_ai_eligibility_checks","MiscFeatureFlags__enable_markdown_accept_header","Concierge__enable_actions_menu","MiscFeatureFlags__enable_framebox_badge_methods","Concierge__enable_key_takeaways","Profiles__enable_awarding_url","Cloud__enable_cloudx_experiment_ids","Profiles__enable_page_saving","MiscFeatureFlags__developers_footer_image","Cloud__cache_serialized_dynamic_content","MiscFeatureFlags__enable_md_servepath_rendering","Profiles__enable_callout_notifications","TpcFeatures__proxy_prod_host","Experiments__reqs_query_experiments","MiscFeatureFlags__developers_footer_dark_image","MiscFeatureFlags__enable_view_transitions","Search__enable_ai_search_summaries","AIStudioInteractionsToggle__interactions_are_default","Cloud__fast_free_trial","Home__enable_chatbot","Profiles__enable_auto_apply_credits","Search__enable_page_map","DevPro__enable_g1_ineligible_redirect","Concierge__enable_devsite_llm_tools","EngEduTelemetry__enable_engedu_telemetry","Profiles__enable_developer_profile_benefits_ui_redesign","DevPro__remove_eu_tax_intake_form","Concierge__enable_key_takeaways_new_ui","Profiles__enable_playlist_community_acl","DevPro__enable_free_benefits","DevPro__enable_devpro_offers","DevPro__enable_enterprise","DevPro__enable_developer_subscriptions","MiscFeatureFlags__enable_appearance_cookies","DevPro__enable_devsite_captcha","MiscFeatureFlags__fix_lower_breadcrumbs","ProgramGroups__enable_auto_enroll","Search__enable_suggestions_from_borg","Profiles__enable_user_type","Profiles__enable_dashboard_curated_recommendations","Search__enable_ai_search_summaries_restricted","MiscFeatureFlags__enable_firebase_utm","Concierge__enable_concierge_restricted","Search__enable_dynamic_content_confidential_banner","Profiles__enable_completequiz_endpoint","Search__enable_ai_search_summaries_for_all","Concierge__enable_concierge","Analytics__enable_devpro_interaction_logging","DevPro__enable_g1_integration","Profiles__enable_join_program_group_endpoint","Significatio__enable_by_tenant","Profiles__enable_profile_collections","Profiles__enable_recognition_badges","Profiles__enable_purchase_prompts","TpcFeatures__enable_unmirrored_page_left_nav","CloudShell__cloud_code_overflow_menu","Concierge__enable_pushui","CloudShell__cloud_shell_button","Profiles__enable_developer_profile_pages_as_content","DevPro__enable_nvidia_credits_card","MiscFeatureFlags__enable_variable_operator","Profiles__enable_stripe_subscription_management","MiscFeatureFlags__enable_variable_operator_index_yaml","MiscFeatureFlags__enable_explain_this_code","Profiles__enable_complete_playlist_endpoint","Profiles__enable_developer_profiles_callout","Profiles__enable_completecodelab_endpoint","Cloud__enable_legacy_calculator_redirect","BookNav__enable_tenant_cache_key","Profiles__enable_release_notes_notifications","DevPro__enable_google_payments_buyflow","MiscFeatureFlags__enable_project_variables","MiscFeatureFlags__enable_markdown_noindex_and_link_tags","DevPro__enable_vertex_credit_card","Cloud__enable_free_trial_server_call","DevPro__enable_firebase_workspaces_card","DevPro__enable_code_assist","MiscFeatureFlags__enable_explicit_template_dependencies","Analytics__enable_clearcut_logging","DevPro__enable_embed_profile_creation","Cloud__enable_cloud_shell_fte_user_flow","DevPro__enable_cloud_innovators_plus"],null,null,"AIzaSyBLEMok-5suZ67qRPzx0qUtbnLmyT_kCVE","https://developerscontentserving-pa.clients6.google.com","AIzaSyCM4QpTRSqP5qI4Dvjt4OAScIN8sOUlO-k","https://developerscontentsearch-pa.clients6.google.com",1,4,null,"https://developerprofiles-pa.clients6.google.com",[1,"developers","Google for Developers","developers.google.com",null,"developers-dot-devsite-v2-prod.appspot.com",null,null,[1,1,[1],null,null,null,null,null,null,null,null,[1],null,null,null,null,null,null,[1],[1,null,null,[1,20],"/recommendations/information"],null,null,null,[1,1,1],[1,1,null,1,1,null,null,["/meridian"]],[1,null,null,null,null,null,null,["/admob","/ad-manager/mobile-ads-sdk","/ml-kit"]],null,[null,["/meridian","/youtube/devices/"]],1,null,[1]],null,[null,null,null,null,null,null,"/images/lockup-new.svg","/images/touchicon-180-new.png",null,null,null,null,1,null,null,null,null,null,null,null,null,1,null,null,null,"/images/lockup-dark-theme-new.svg",[]],[],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[6,1,14,15,20,22,23,29,32,36],null,[[null,null,null,[3,7,10,2,39,17,4,32,24,11,12,34,15,25],null,null,[1,[["docType","Choose a content type",[["Tutorial",null,null,null,null,null,null,null,null,"Tutorial"],["Guide",null,null,null,null,null,null,null,null,"Guide"],["Sample",null,null,null,null,null,null,null,null,"Sample"]]],["product","Choose a product",[["Android",null,null,null,null,null,null,null,null,"Android"],["ARCore",null,null,null,null,null,null,null,null,"ARCore"],["ChromeOS",null,null,null,null,null,null,null,null,"ChromeOS"],["Firebase",null,null,null,null,null,null,null,null,"Firebase"],["Flutter",null,null,null,null,null,null,null,null,"Flutter"],["Assistant",null,null,null,null,null,null,null,null,"Google Assistant"],["GoogleCloud",null,null,null,null,null,null,null,null,"Google Cloud"],["GoogleMapsPlatform",null,null,null,null,null,null,null,null,"Google Maps Platform"],["GooglePay",null,null,null,null,null,null,null,null,"Google Pay & Google Wallet"],["GooglePlay",null,null,null,null,null,null,null,null,"Google Play"],["Tensorflow",null,null,null,null,null,null,null,null,"TensorFlow"]]],["category","Choose a topic",[["AiAndMachineLearning",null,null,null,null,null,null,null,null,"AI and Machine Learning"],["Data",null,null,null,null,null,null,null,null,"Data"],["Enterprise",null,null,null,null,null,null,null,null,"Enterprise"],["Gaming",null,null,null,null,null,null,null,null,"Gaming"],["Mobile",null,null,null,null,null,null,null,null,"Mobile"],["Web",null,null,null,null,null,null,null,null,"Web"]]]]]],[1,1],null,1],[[["UA-24532603-1"],["UA-22084204-5"],null,null,["UA-24532603-5"],["GTM-T98GCPGN"],null,[["G-272J68FCRF"],null,null,[["G-272J68FCRF",2]]],[["UA-24532603-1",2]],null,[["UA-24532603-5",2]],[["GTM-T98GCPGN",2]],1],[[13,10],[4,3],[16,13],[15,12],[1,1],[14,11],[6,5],[5,4],[12,9],[3,2],[11,8]],[[2,2],[1,1]]],null,4,null,null,null,null,null,null,null,null,null,null,null,null,null,"developers.devsite.google",null,null,null,null,null,[]],null,"pk_live_5170syrHvgGVmSx9sBrnWtA5luvk9BwnVcvIi7HizpwauFG96WedXsuXh790rtij9AmGllqPtMLfhe2RSwD6Pn38V00uBCydV4m",1,null,"https://developerscontentinsights-pa.clients6.google.com","AIzaSyCg-ZUslalsEbXMfIo9ZP8qufZgo3LSBDU","AIzaSyDxT0vkxnY_KeINtA4LSePJO-4MAZPMRsE","https://developers.clients6.google.com",["https://codeassist.google.com","https://code-assist-free-tier.corp.google.com","https://pay.google.com","https://pay-merchant-console-autopush-qual.corp.google.com","https://pay-merchant-console-dev.corp.google.com","https://pay-merchant-console-preprod-qual.corp.google.com"],null,"AIzaSyBQom12tzI-rybN7Sf-KfeL4nwm-Rf7PmI\n",null,null,"https://developers.googleapis.com"]')
+  
+</script>
+
+    <devsite-a11y-announce></devsite-a11y-announce>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+,PC1,PC2
+share_pop_0_4,-0.324,-0.125
+share_pop_5_14,-0.33,-0.09
+share_pop_15_24,-0.315,0.021
+share_pop_25_64,0.307,0.135
+share_pop_65plus,0.292,-0.026
+share_births_under20,-0.286,0.011
+share_births_20_34,0.092,0.663
+share_births_35plus,0.211,-0.596
+mean_age_mother,0.282,-0.351
+fertility_rate,-0.303,-0.192
+life_expectancy,0.305,-0.003
+median_age,0.329,0.036

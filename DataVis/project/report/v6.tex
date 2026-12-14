@@ -1,0 +1,78 @@
+\input{preamble}
+\newcommand{\vizid}{V6}
+\begin{document}
+\vizhead{V6}{Four trajectories of the age of mothers, 1950--2021}{Advanced -- clustering (hierarchical, of time series) and Tableau}
+
+\pagetitle{Information page}
+\begin{center}\includegraphics[width=\linewidth]{../figures/v6_trajectories.png}\end{center}
+
+\textbf{Data shown.} For each of the 160 countries with at least one million inhabitants, the yearly series of the
+mean age of mothers at birth from 1950 to 2021 (72 values, computed from births by age of mother, see V2). The
+countries are grouped by the \emph{shape} of their series into four clusters; each panel shows one cluster: one thin
+grey line per country and, in colour, the mean curve of the cluster. Under each curve: the three most populous members
+and the continents most represented.
+
+\textbf{What the visualization shows.}
+\begin{itemize}
+\item \textbf{Flat} (59 countries, of which 36 in Africa; India, Pakistan, Nigeria): the mean age of mothers has
+  stayed around 27--28 years for 70 years. In these countries fertility either is still high or fell without a
+  change in the timing of births.
+\item \textbf{Falling until about 2010} (32 countries; Brazil, Bangladesh, Vietnam; Latin America and South-East Asia):
+  mothers got younger for 50 years (28.5 $\rightarrow$ 26.3 years) and the rise has only just begun. This is the
+  first half of the U described in V2.
+\item \textbf{Long low, then rising} (33 countries; China, Indonesia, Russia, Turkey; Eastern Europe and the former
+  USSR): a sharp fall in the 1970s, a low plateau from about 1980 to 1995 (around 26 years), then a fast rise to 29.8
+  years: the U completed late and quickly; for the former USSR the rise starts with the 1990s.
+\item \textbf{Early U-turn, strong rise} (36 countries; United States, Japan, Germany, United Kingdom; Western Europe):
+  the minimum is reached around 1975 (26.5 years) and the rise has been steady for 45 years, to 31.6 years in 2021
+  (5 years more than at the bottom).
+\item Inside each cluster the grey lines follow the shape of the coloured mean, with different levels (30--34 years
+  in 2021 in the last cluster): the level is what the clustering deliberately ignores.
+\end{itemize}
+\textbf{Message.} The whole world follows (or has not yet started) the same U; what differs between countries is
+\emph{when} they entered it, which these four clusters date.
+
+\newpage
+\pagetitle{Technical page}
+\textbf{Source data.} \code{mean\_age\_mother} in \code{data/processed/demography.csv}, derived from the births by
+5-year age group of mothers (UN WPP 2024 via Our World in Data); 160 countries with population $\geq 10^6$ in 2021 and
+a complete series 1950--2021 (no missing year).
+
+\textbf{Processing} (\code{src/v6\_trajectories.py}, SciPy and scikit-learn).
+\begin{enumerate}
+\item Pivot to a matrix of 160 countries $\times$ 72 years.
+\item \textbf{Centre each series on its own mean} (subtract the country's 1950--2021 average). Without this step, the
+  clustering grouped countries by their \emph{level} (old vs young mothers) and mixed different shapes; after it,
+  it groups them by shape.
+\item Agglomerative hierarchical clustering, Ward linkage, Euclidean distance (\code{scipy.cluster.hierarchy.linkage});
+  the tree is cut into $k = 4$ clusters (\code{fcluster(..., "maxclust")}).
+\item Choice of $k$: silhouette for $k = 2 \dots 7$: 0.41, 0.35, 0.27, 0.26, 0.23, 0.22. $k = 2$ only separates
+  ``flat'' from ``U-shaped''; $k=3$ splits the U-shaped countries in two; $k = 4$ also separates the countries
+  that are still in the falling part, which is the distinction the visualization is about. With $k=5$ the extra cluster
+  is a subset of 9 countries of the former USSR and China (not more readable).
+\item Naming rule, applied to the cluster mean curves (in the code, not by hand): the cluster with the smallest range
+  is ``flat''; among the others, the one whose minimum is latest is ``falling until $\sim$2010''; the two remaining
+  ones are U-turns, the one with the higher 2021 value being ``early U-turn, strong rise''.
+\item Export \code{tableau/v6\_trajectories.csv} (one row per country and year: country, year, mean\_age\_mother,
+  fertility\_rate, trajectory, code, continent; 11\,520 rows) and \code{v6\_trajectory\_groups.csv} (summary).
+\end{enumerate}
+
+\textbf{Tableau.} Workbook \code{tableau/v6\_trajectories.twb}: Columns \code{year}, Rows
+\code{AVG(mean\_age\_mother)}, Marks \emph{Line}, Color \code{trajectory}, Detail \code{country}. To get the small
+multiples of page 1: drag \code{trajectory} to Columns (one pane per cluster), set the line colour to light grey and
+add a reference line / second layer with the average per cluster.
+
+\textbf{Design choices.}
+\begin{itemize}
+\item Small multiples instead of one chart with 160 coloured lines: each cluster is readable on its own, and the
+  shared $y$ axis keeps the panels comparable.
+\item Individual countries in grey (context), cluster mean in colour (the message): colour is used only where the
+  eye should go.
+\item The four cluster colours come from the same validated categorical palette (worst adjacent $\Delta E$ 12.6 for
+  deuteranopia); the cluster name is also written above each panel, so colour is never the only cue.
+\end{itemize}
+
+\textbf{Limits.} Euclidean distance compares the series year by year; two countries with the same U shifted by ten
+years can fall into different clusters (this is wanted here, because the timing is the subject). Dynamic time warping
+would group shapes regardless of timing.
+\end{document}

@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.2.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption="v1_ageing_by_continent.csv" inline='true' name='federated.v1_ageing_by_continent_csv' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v1_ageing_by_continent.csv" name='textscan.federated.v1_ageing_by_continent_csv'>
+            <connection class='textscan' directory='.' filename="v1_ageing_by_continent.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.federated.v1_ageing_by_continent_csv' name="v1_ageing_by_continent.csv" table='[v1_ageing_by_continent#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="continent" ordinal='0' />
+            <column datatype='integer' name="year" ordinal='1' />
+            <column datatype='real' name="population_total" ordinal='2' />
+            <column datatype='real' name="pop_65plus" ordinal='3' />
+            <column datatype='real' name="share_65plus" ordinal='4' />
+            <column datatype='real' name="share_under15" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[continent]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='measure' type='quantitative' />
+      <column datatype='real' name='[population_total]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pop_65plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_65plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_under15]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Ageing by continent">
+      <layout-options><title><formatted-text><run>Share of the population aged 65 and over, by continent, 1950-2021</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="v1_ageing_by_continent.csv" name='federated.v1_ageing_by_continent_csv' /></datasources>
+          <datasource-dependencies datasource='federated.v1_ageing_by_continent_csv'>
+      <column datatype='string' name='[continent]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='measure' type='quantitative' />
+      <column datatype='real' name='[population_total]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pop_65plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_65plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[share_under15]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.v1_ageing_by_continent_csv].[none:continent:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.v1_ageing_by_continent_csv].[avg:share_65plus:qk]</rows>
+        <cols>[federated.v1_ageing_by_continent_csv].[none:year:ok]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows>
+    <window class='worksheet' maximized='true' name="Ageing by continent"><cards /></window>
+  </windows>
+</workbook>

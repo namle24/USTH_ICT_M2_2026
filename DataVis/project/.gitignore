@@ -1,0 +1,7 @@
+__pycache__/
+report/*.aux
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+galactic/*.log

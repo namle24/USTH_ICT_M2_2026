@@ -1,0 +1,73 @@
+\input{preamble}
+\newcommand{\vizid}{V4}
+\begin{document}
+\vizhead{V4}{Five demographic groups of countries in 2021}{Bases -- classical clustering (k-means) and Tableau (map)}
+
+\pagetitle{Information page}
+\begin{center}\includegraphics[width=\linewidth]{../figures/v4_kmeans_2021.png}\end{center}
+
+\textbf{Data shown.} The same 160 countries and 12 variables as V3 (2021 demographic profile: age structure, age of
+mothers at birth, fertility, life expectancy, median age). Countries are grouped by k-means into 5 groups, numbered from
+the youngest (1) to the oldest (5) median age; the map colours each country by its group (light = young, dark = old);
+the lines under the map give the mean profile of each group and its three most populous members. Grey countries are
+not in the study (under one million inhabitants, or no data, e.g.\ Greenland, Western Sahara).
+
+\textbf{What the visualization shows.}
+\begin{itemize}
+\item \textbf{Group 1 is almost entirely sub-Saharan Africa} (40 of 42 countries; plus Afghanistan and Yemen):
+  median age 18, 4.5 children per woman, 16\,\% of births to mothers under 20.
+\item \textbf{Group 2 is the middle of the transition} (39 countries: South Asia, Central America, the Andes, Egypt,
+  South Africa): 2.5 children, median age 25, but still 12\,\% of births to teenage mothers.
+\item \textbf{Group 3 is the surprise: North Africa, the Middle East and Central Asia} (16 countries: Iran, Algeria,
+  Morocco, Saudi Arabia, Kazakhstan\dots). Its fertility (2.2) is close to group 2, but births to teenagers are rare
+  (2.4\,\%) and mothers are older on average (30.8 years, more than in group 4): births come late, yet women still
+  have more than two children. A single variable (fertility or median age) would mix this group with group 2.
+\item \textbf{Groups 4 and 5 are both below replacement fertility (1.5 children)} but differ by health and by the
+  timing of births: group 4 (China, United States, Brazil, Russia, Eastern Europe, Vietnam, Thailand) has a life
+  expectancy of 74 years and mothers aged 29 on average; group 5 (Western Europe, Japan, South Korea, Canada, Australia)
+  81 years and 31.8.
+\item The map is spatially very coherent: the groups form contiguous regions, although no geographic information was
+  given to the algorithm. V5 measures this.
+\end{itemize}
+\textbf{Message.} Five demographic worlds; the least expected one, a band from Morocco to Kazakhstan, is defined by
+late but still numerous births.
+
+\newpage
+\pagetitle{Technical page}
+\textbf{Source data.} \code{data/processed/demography.csv} (UN WPP 2024 via Our World in Data, see V1--V3). Country
+outlines: Natural Earth 1:110m (\code{ne\_110m\_admin\_0\_countries.geojson}, public domain), joined on the ISO-3 code;
+country centroids (Google DSPL table) for the Tableau symbol map.
+
+\textbf{Processing} (\code{src/v4\_kmeans.py}, scikit-learn).
+\begin{enumerate}
+\item Same selection and standardisation as V3: year 2021, population $\geq 10^6$, 12 variables, z-scores.
+\item Choice of $k$: k-means for $k = 2 \dots 8$ (50 random initialisations each, \code{random\_state=0}),
+  silhouette score of each partition: 0.46, 0.36, 0.29, \textbf{0.32}, 0.31, 0.30, 0.28. $k=2$ is best but only splits
+  ``young'' from ``old'' (it repeats PC1 of V3); $k=5$ is the next local maximum and gives groups that can be
+  interpreted. The silhouette curve is printed next to the map.
+\item k-means with $k=5$; groups renumbered by increasing mean median age so that the number is an order.
+\item Group profiles: mean of the raw (not standardised) variables in each group (\code{tableau/v4\_kmeans\_profiles.csv}).
+\item Export \code{tableau/v4\_kmeans\_2021.csv} (country, code, continent, latitude, longitude, population, cluster,
+  cluster\_name, 12 variables).
+\end{enumerate}
+
+\textbf{Tableau.} Workbook \code{tableau/v4\_kmeans\_2021.twb}: a symbol map that needs no geocoding: Columns
+\code{AVG(longitude)}, Rows \code{AVG(latitude)}, Marks \emph{Circle}, Color \code{cluster\_name}, Detail
+\code{country}. To get a filled map in Tableau: set the geographic role \emph{Country/Region} on \code{country} (or
+\emph{ISO 3166-1 alpha-3} on \code{code}), double-click it, Marks \emph{Map}, Color \code{cluster\_name}; use a
+sequential blue palette in group order.
+The figure on page 1 is drawn with matplotlib: each Natural Earth polygon filled with the colour of its group.
+
+\textbf{Design choices.}
+\begin{itemize}
+\item The groups are ordered (by median age), so the colour scale is \emph{sequential} (one hue, light to dark), not
+  categorical: the reader sees the order without reading the legend.
+\item The legend is the profile table: a colour alone says nothing about what a group is.
+\item A choropleth map gives too much visual weight to large, sparsely populated countries (Russia, Canada); this is
+  acceptable here because the message is the spatial pattern, and population is shown in V3.
+\end{itemize}
+
+\textbf{Limits.} k-means assumes compact, similarly sized groups and depends on the standardisation; the silhouette
+values (around 0.3) show that the groups overlap: the transition is a continuum cut into five parts, not five
+separate species. 2021 values are affected by COVID-19 mortality (life expectancy).
+\end{document}

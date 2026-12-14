@@ -1,0 +1,291 @@
+country_a,country_b,median_age_gap
+Afghanistan,China,21.43
+China,Pakistan,18.02
+China,Tajikistan,16.44
+Morocco,Spain,15.37
+Afghanistan,Iran,15.26
+Laos,Thailand,15.04
+Iraq,Kuwait,14.95
+China,Laos,14.33
+China,Nepal,13.98
+Cambodia,Thailand,13.36
+Greece,Turkey,13.21
+China,Kyrgyzstan,13.2
+Algeria,Niger,12.82
+Algeria,Mali,12.55
+Bulgaria,Turkey,12.39
+Mongolia,Russia,12.34
+Iran,Iraq,12.0
+Iran,Pakistan,11.85
+Iraq,Turkey,11.81
+Libya,Niger,11.72
+Chad,Libya,11.69
+China,Mongolia,11.49
+Mozambique,South Africa,11.43
+Bolivia,Chile,10.92
+Algeria,Mauritania,10.89
+Syria,Turkey,10.68
+China,India,10.66
+Oman,Yemen,10.63
+Saudi Arabia,Yemen,10.43
+Afghanistan,Uzbekistan,10.15
+South Africa,Zimbabwe,10.07
+Myanmar,Thailand,9.73
+Israel,Palestine,9.61
+Malaysia,Thailand,9.61
+Kazakhstan,Russia,9.57
+Albania,Greece,9.31
+Mexico,United States,9.25
+Afghanistan,Turkmenistan,9.07
+China,Myanmar,9.02
+East Timor,Indonesia,8.99
+Bolivia,Brazil,8.91
+China,Kazakhstan,8.72
+Libya,Sudan,8.71
+Iraq,Saudi Arabia,8.66
+Djibouti,Somalia,8.49
+Costa Rica,Nicaragua,8.43
+Israel,Syria,8.07
+Albania,Serbia,7.99
+Laos,Vietnam,7.8
+North Korea,South Korea,7.8
+Indonesia,Papua New Guinea,7.41
+India,Pakistan,7.36
+Brazil,Paraguay,7.3
+Azerbaijan,Russia,7.28
+Argentina,Bolivia,7.22
+China,Hong Kong,7.03
+Lebanon,Syria,6.98
+Namibia,South Africa,6.82
+China,Vietnam,6.53
+Lesotho,South Africa,6.48
+Guatemala,Mexico,6.33
+Chile,Peru,6.3
+Kuwait,Saudi Arabia,6.28
+Iran,Turkmenistan,6.19
+Cambodia,Vietnam,6.13
+Eswatini,South Africa,6.08
+Egypt,Sudan,5.67
+Djibouti,Eritrea,5.62
+Argentina,Paraguay,5.61
+Djibouti,Ethiopia,5.47
+Israel,Jordan,5.44
+Egypt,Israel,5.41
+France,Italy,5.38
+Eswatini,Mozambique,5.35
+Botswana,Zambia,5.31
+Laos,Myanmar,5.31
+Greece,North Macedonia,5.21
+Botswana,South Africa,5.2
+Tajikistan,Uzbekistan,5.16
+Moldova,Romania,5.05
+Italy,Switzerland,5.03
+Afghanistan,Tajikistan,4.99
+Azerbaijan,Georgia,4.98
+Jordan,Saudi Arabia,4.9
+Georgia,Turkey,4.9
+Botswana,Zimbabwe,4.88
+Libya,Tunisia,4.73
+Bolivia,Peru,4.62
+Brazil,Venezuela,4.54
+Kazakhstan,Kyrgyzstan,4.48
+Germany,Poland,4.46
+Angola,Namibia,4.44
+Bulgaria,North Macedonia,4.39
+Brazil,Peru,4.29
+Bangladesh,Myanmar,4.25
+Egypt,Palestine,4.2
+El Salvador,Guatemala,4.2
+Lithuania,Russia,4.2
+Jordan,Palestine,4.17
+Albania,North Macedonia,4.1
+Austria,Italy,4.1
+Costa Rica,Panama,4.06
+Latvia,Russia,4.05
+Dominican Republic,Haiti,4.0
+Belgium,Germany,3.99
+Armenia,Azerbaijan,3.95
+Cameroon,Gabon,3.94
+Moldova,Ukraine,3.9
+North Macedonia,Serbia,3.89
+Armenia,Turkey,3.87
+Argentina,Uruguay,3.86
+Iraq,Jordan,3.76
+Central African Republic,Congo,3.75
+Burkina Faso,Ghana,3.72
+Kenya,Somalia,3.71
+Argentina,Chile,3.7
+Armenia,Iran,3.69
+Namibia,Zambia,3.68
+Denmark,Germany,3.68
+Kazakhstan,Turkmenistan,3.64
+Italy,Slovenia,3.63
+Algeria,Tunisia,3.62
+Central African Republic,Sudan,3.59
+Burundi,Rwanda,3.55
+Cameroon,Equatorial Guinea,3.54
+France,Germany,3.53
+Finland,Russia,3.48
+Qatar,Saudi Arabia,3.46
+Afghanistan,Pakistan,3.41
+Mali,Senegal,3.39
+Germany,Netherlands,3.37
+Congo,Gabon,3.34
+India,Nepal,3.32
+North Korea,Russia,3.29
+Democratic Republic of Congo,Rwanda,3.25
+Kyrgyzstan,Tajikistan,3.24
+Colombia,Ecuador,3.23
+El Salvador,Honduras,3.2
+Germany,Switzerland,3.18
+Belarus,Lithuania,3.17
+Cameroon,Central African Republic,3.14
+Finland,Norway,3.05
+Egypt,Libya,3.04
+Belarus,Latvia,3.02
+Ethiopia,Somalia,3.02
+Chad,Sudan,2.98
+Central African Republic,South Sudan,2.93
+Rwanda,Uganda,2.89
+Kenya,Uganda,2.88
+Finland,Sweden,2.7
+Cote d'Ivoire,Mali,2.67
+Cote d'Ivoire,Ghana,2.65
+Canada,United States,2.64
+Jordan,Syria,2.63
+Estonia,Russia,2.63
+Bangladesh,India,2.61
+Lithuania,Poland,2.59
+Benin,Niger,2.58
+Kazakhstan,Uzbekistan,2.56
+Cameroon,Chad,2.54
+France,Spain,2.53
+Guinea,Mali,2.47
+China,North Korea,2.44
+Niger,Nigeria,2.43
+Chad,Nigeria,2.41
+Ghana,Togo,2.39
+Saudi Arabia,United Arab Emirates,2.38
+Congo,Democratic Republic of Congo,2.34
+Georgia,Russia,2.3
+Brazil,Colombia,2.29
+Czechia,Germany,2.28
+Austria,Germany,2.25
+Colombia,Venezuela,2.25
+Russia,Ukraine,2.21
+Hungary,Slovakia,2.18
+Czechia,Poland,2.18
+Oman,United Arab Emirates,2.18
+Brazil,Uruguay,2.17
+Austria,Slovakia,2.13
+Czechia,Slovakia,2.09
+Rwanda,Tanzania,2.02
+Kenya,Tanzania,2.01
+Colombia,Peru,2.0
+Kyrgyzstan,Uzbekistan,1.92
+Burkina Faso,Niger,1.88
+Colombia,Panama,1.85
+Bulgaria,Romania,1.83
+Angola,Congo,1.78
+Mauritania,Senegal,1.73
+Croatia,Hungary,1.72
+Kenya,South Sudan,1.71
+Honduras,Nicaragua,1.7
+Argentina,Brazil,1.69
+Cambodia,Laos,1.68
+Ireland,United Kingdom,1.67
+Hungary,Ukraine,1.66
+Mali,Mauritania,1.66
+India,Myanmar,1.64
+Botswana,Namibia,1.63
+Poland,Russia,1.61
+Bolivia,Paraguay,1.61
+Burkina Faso,Mali,1.6
+Burundi,Tanzania,1.53
+Democratic Republic of Congo,South Sudan,1.52
+Portugal,Spain,1.51
+Estonia,Latvia,1.42
+Central African Republic,Democratic Republic of Congo,1.41
+Mozambique,Zimbabwe,1.35
+Burkina Faso,Togo,1.33
+Romania,Serbia,1.32
+Democratic Republic of Congo,Zambia,1.32
+Croatia,Slovenia,1.3
+Ecuador,Peru,1.23
+Democratic Republic of Congo,Tanzania,1.23
+Belarus,Ukraine,1.19
+South Sudan,Uganda,1.17
+Romania,Ukraine,1.15
+Iraq,Syria,1.13
+Guinea,Sierra Leone,1.12
+Algeria,Libya,1.11
+Israel,Lebanon,1.09
+Turkmenistan,Uzbekistan,1.08
+Burkina Faso,Cote d'Ivoire,1.07
+Armenia,Georgia,1.03
+Ethiopia,South Sudan,1.02
+Belarus,Russia,1.02
+Guatemala,Honduras,1.0
+Austria,Switzerland,0.94
+Guinea,Senegal,0.93
+Malawi,Mozambique,0.92
+Mozambique,Zambia,0.92
+Croatia,Serbia,0.9
+Tanzania,Uganda,0.88
+China,Russia,0.85
+Guinea,Guinea-Bissau,0.84
+Mozambique,Tanzania,0.83
+Bulgaria,Greece,0.82
+Gambia,Senegal,0.82
+Hungary,Serbia,0.81
+Liberia,Sierra Leone,0.79
+Algeria,Morocco,0.77
+Angola,Zambia,0.76
+Benin,Burkina Faso,0.7
+Ethiopia,Kenya,0.69
+Bosnia and Herzegovina,Serbia,0.66
+South Sudan,Sudan,0.66
+Benin,Togo,0.63
+Belgium,Netherlands,0.62
+Central African Republic,Chad,0.6
+Poland,Ukraine,0.6
+Cameroon,Congo,0.6
+Belarus,Poland,0.58
+Angola,Democratic Republic of Congo,0.56
+Slovakia,Ukraine,0.52
+Hungary,Romania,0.51
+Bulgaria,Serbia,0.5
+Austria,Slovenia,0.46
+Belgium,France,0.45
+Zambia,Zimbabwe,0.43
+Norway,Russia,0.43
+Hungary,Slovenia,0.41
+Equatorial Guinea,Gabon,0.4
+Norway,Sweden,0.36
+Ethiopia,Sudan,0.36
+Democratic Republic of Congo,Uganda,0.35
+France,Switzerland,0.35
+Guinea,Liberia,0.32
+Burundi,Democratic Republic of Congo,0.31
+Mali,Niger,0.28
+Azerbaijan,Iran,0.26
+Bosnia and Herzegovina,Croatia,0.25
+Indonesia,Malaysia,0.24
+Eritrea,Sudan,0.21
+Cote d'Ivoire,Guinea,0.2
+Oman,Saudi Arabia,0.2
+Iran,Turkey,0.19
+Eritrea,Ethiopia,0.15
+Benin,Nigeria,0.15
+Latvia,Lithuania,0.15
+Cameroon,Nigeria,0.13
+Cote d'Ivoire,Liberia,0.12
+Tanzania,Zambia,0.09
+Malawi,Tanzania,0.09
+Guinea-Bissau,Senegal,0.09
+Poland,Slovakia,0.08
+Azerbaijan,Turkey,0.08
+Austria,Hungary,0.05
+Austria,Czechia,0.04
+Chad,Niger,0.02
+Malawi,Zambia,0.0
