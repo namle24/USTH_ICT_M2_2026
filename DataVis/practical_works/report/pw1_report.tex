@@ -59,7 +59,7 @@ The attributes were tested on the same graph and the result saved in \code{graph
 (Figure~\ref{fig:attrs}): \code{color} (outline of a node, colour of an edge), \code{style=filled} with
 \code{fillcolor}, \code{label} on nodes (text instead of the identifier) and on edges (text along the edge),
 \code{penwidth}, \code{style=dashed}, \code{shape}. A \code{digraph} uses \code{->} and draws arrow heads;
-a \code{graph} uses \code{--} and has none.
+a \code{graph} uses \code{-{}-} and has none.
 
 \begin{figure}[H]\centering
 \includegraphics[height=4.2cm]{pw1_ex2_directed.png}\hspace{1.2cm}
@@ -98,8 +98,10 @@ edges and were checked against \code{nx.bfs\_edges} and \code{nx.dfs\_edges} (id
 shallow and wide, the DFS tree is a long chain with short branches (Figure~\ref{fig:bfs}).
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{pw1_ex7_8_bfs_dfs.png}
-\caption{BFS (left) and DFS (right) trees from node 0 of the random graph, drawn with \code{mydraw}.}\label{fig:bfs}
+\includegraphics[width=0.3\linewidth]{pw1_ex6_mydraw.png}\hfill
+\includegraphics[width=0.66\linewidth]{pw1_ex7_8_bfs_dfs.png}
+\caption{\code{mydraw} on the random graph: four selected edges (left), BFS tree (middle) and DFS tree (right)
+from node 0.}\label{fig:bfs}
 \end{figure}
 
 \section{The graph of the Paris metro (exercise 9)}
@@ -123,6 +125,9 @@ north) and weighted arcs (travel time in seconds). It is read by \code{load\_met
 \caption{Left: the metro drawn at the coordinates of the file. Right: BFS tree from Châtelet (line 1); the
 farthest node in number of arcs is Pont de Sèvres (line 9), 21 arcs away.}
 \end{figure}
+
+The BFS tree minimises the number of arcs, a walking transfer counting as one arc; it does not give the fastest
+routes, which need Dijkstra's algorithm with the weight \code{time} (PW2).
 
 %% ------------------------------------------------------------------
 \end{document}
