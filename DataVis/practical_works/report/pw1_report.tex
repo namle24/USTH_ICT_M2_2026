@@ -1,0 +1,128 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\sloppy\emergencystretch=3em
+\definecolor{ink2}{HTML}{555555}
+\graphicspath{{../figures/}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small BC2.04b Data Visualization -- PW1}
+\fancyhead[R]{\small Lê Hoài Nam (2540079) -- Đào Quý Tùng (2540109)}
+\fancyfoot[C]{\small\color{ink2} page \thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries PW1 -- Visualization of network graphs}\par\vspace{4pt}
+BC2.04b Data Visualization -- Advanced, K. Bertet -- Master 2 ICT, USTH, 2026--2027\par\vspace{4pt}
+\textbf{Lê Hoài Nam} (2540079) \quad--\quad \textbf{Đào Quý Tùng} (2540109)
+\end{center}
+
+\vspace{4pt}
+\noindent The code and all the outputs are in the executed notebook \code{pw1\_network\_graphs.ipynb} and the
+module \code{metro.py} (metro file reader); every figure below is produced by the notebook. Tools: Python 3.11,
+NetworkX 3.6, Graphviz 14 (\code{graphviz} package).
+
+
+
+\section{Graphviz: DOT language, engines and attributes (exercises 1--2)}
+The graph \code{a->c, a->d, d->e, b->d} was written in DOT and rendered with the six main Graphviz
+engines (Figure~\ref{fig:engines}). \code{dot} is the hierarchical engine for directed graphs: every arc
+points downwards, so the sources (\code{a}, \code{b}) are on top and the sink \code{e} at the bottom.
+\code{neato}, \code{fdp} and \code{sfdp} are spring models (energy minimisation, \code{sfdp} being the
+multiscale version for large graphs), \code{circo} is circular and \code{twopi} radial.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{pw1_ex2_engines.png}
+\caption{The same graph laid out by the six Graphviz engines.}\label{fig:engines}
+\end{figure}
+
+The attributes were tested on the same graph and the result saved in \code{graph.dot}
+(Figure~\ref{fig:attrs}): \code{color} (outline of a node, colour of an edge), \code{style=filled} with
+\code{fillcolor}, \code{label} on nodes (text instead of the identifier) and on edges (text along the edge),
+\code{penwidth}, \code{style=dashed}, \code{shape}. A \code{digraph} uses \code{->} and draws arrow heads;
+a \code{graph} uses \code{--} and has none.
+
+\begin{figure}[H]\centering
+\includegraphics[height=4.2cm]{pw1_ex2_directed.png}\hspace{1.2cm}
+\includegraphics[height=4.2cm]{pw1_ex2_undirected.png}\hspace{1.2cm}
+\includegraphics[height=4.2cm]{pw1_ex4_read_dot.png}
+\caption{Attributes in a directed graph (left) and an undirected graph (middle); right: \code{graph.dot}
+read back into NetworkX with \code{read\_dot}, drawn with the colours and labels stored in the file.}\label{fig:attrs}
+\end{figure}
+
+\section{NetworkX: random graph, DOT import, graph of divisors (exercises 3--5)}
+\begin{itemize}
+\item The code of the statement uses \code{from networkx import nx}, which no longer works with NetworkX 3;
+  we use \code{import networkx as nx}. The random graph \code{gnm\_random\_graph(10, 20)} is drawn with a
+  fixed seed so that the figures can be rebuilt.
+\item \code{read\_dot} returns a \code{MultiDiGraph} whose attributes are the strings of the DOT file; it is
+  converted to a \code{DiGraph}. The layout \code{nx\_pydot.graphviz\_layout} could not be used: on Windows
+  with conda it looks for \code{dot.bat}. We wrote a small function \code{gv\_layout} that calls the Graphviz
+  engine and reads its \code{-Tplain} output.
+\item \code{divGraph(n)} links \(i\) and \(j\) (\(2\le j<i\le n\)) when \(j\) divides \(i\); an option
+  returns the directed version (multiple \(\rightarrow\) divisor). For \(n=20\): 19 nodes, 27 edges, and the
+  primes larger than \(n/2\) (11, 13, 17, 19) are isolated (Figure~\ref{fig:div}). The \code{dot} layout of the
+  directed version shows the divisibility order in layers, with the primes 2, 3, 5, 7 at the bottom.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{pw1_ex5_divisors.png}
+\caption{Graph of divisors for \(n=20\): circular layout (left) and \code{dot} layout of the directed version (right).}\label{fig:div}
+\end{figure}
+
+\section{Highlighted edges, BFS and DFS (exercises 6--8)}
+\code{mydraw(G, edges, pos)} draws the whole graph in light grey, then draws the selected edges again with
+\code{draw\_networkx\_edges} \emph{with the same position dictionary}, in colour and thicker.
+\code{breadth\_first\_search(G, s)} uses a FIFO queue and \code{depth\_first\_search(G, s)} an explicit stack of
+iterators (no recursion limit); a set of visited nodes replaces the colours. Both return the list of tree
+edges and were checked against \code{nx.bfs\_edges} and \code{nx.dfs\_edges} (identical lists). The BFS tree is
+shallow and wide, the DFS tree is a long chain with short branches (Figure~\ref{fig:bfs}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{pw1_ex7_8_bfs_dfs.png}
+\caption{BFS (left) and DFS (right) trees from node 0 of the random graph, drawn with \code{mydraw}.}\label{fig:bfs}
+\end{figure}
+
+\section{The graph of the Paris metro (exercise 9)}
+The file has three sections: station names, map coordinates (1 unit \(\approx\) 25.7\,m, \(y\) pointing
+north) and weighted arcs (travel time in seconds). It is read by \code{load\_metro()} in \code{metro.py} into a
+\code{DiGraph} with node attributes \code{name}, \code{pos}, and arc attribute \code{time}.
+\begin{itemize}
+\item 376 nodes (one per station \emph{and} line; 296 distinct names) and 933 arcs (the header announces 932).
+  220 arcs of 120\,s are walking transfers; 13 arcs are one-way (the loop of line 10 at Porte d'Auteuil and
+  the loop of line 7bis). The graph is strongly connected.
+\item The file does not give the line of each node. Removing the transfers leaves exactly 16 connected
+  components: the 16 lines (1--14, 3bis, 7bis). Each component is named from a station served by that line
+  only (e.g.\ Dupleix \(\rightarrow\) 6, Saint-Fargeau \(\rightarrow\) 3bis), with a check that each component
+  matches exactly one line. A first version used termini and confused lines 11 and 3bis, which both serve
+  Porte des Lilas.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth]{pw1_ex9_metro.png}\hfill
+\includegraphics[width=0.48\linewidth]{pw1_ex9_bfs_metro.png}
+\caption{Left: the metro drawn at the coordinates of the file. Right: BFS tree from Châtelet (line 1); the
+farthest node in number of arcs is Pont de Sèvres (line 9), 21 arcs away.}
+\end{figure}
+
+%% ------------------------------------------------------------------
+\end{document}

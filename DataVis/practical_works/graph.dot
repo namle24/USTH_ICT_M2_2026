@@ -1,0 +1,12 @@
+digraph G {
+	node [fontname=Helvetica shape=ellipse]
+	a [label="a (source)" color=darkgreen fillcolor="#d9f2d9" style=filled]
+	b [label="b (source)" color=darkgreen fillcolor="#d9f2d9" style=filled]
+	c [color=steelblue]
+	d [label="d (hub)" color=crimson fillcolor="#f8d7da" style=filled]
+	e [label="e (sink)" color=black shape=box]
+	a -> c [label=1 color=steelblue]
+	a -> d [label=2 color=crimson penwidth=2]
+	d -> e [label=3 color=crimson penwidth=2]
+	b -> d [label=4 color=dimgray style=dashed]
+}

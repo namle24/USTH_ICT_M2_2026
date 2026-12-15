@@ -1,0 +1,13 @@
+# course files downloaded from Moodle (statements, slides): not redistributed
+course_material/
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.toc
+# Python
+__pycache__/
+.ipynb_checkpoints/
+submission/
