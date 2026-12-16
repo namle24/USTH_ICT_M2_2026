@@ -25,7 +25,7 @@ practical_works/
 │   └── metro, metro.gif           Paris metro (resources of PW1)
 ├── figures/                       every figure, written by the notebooks
 ├── report/
-│   └── pw1_report.tex, .pdf       report of PW1
+│   └── pw1_report, pw2_report     reports of PW1 and PW2 (.tex, .pdf)
 └── course_material/               statements and slides downloaded from Moodle (not versioned)
 ```
 
@@ -44,7 +44,7 @@ Run every notebook from this folder:
 ```bash
 jupyter nbconvert --to notebook --execute --inplace pw1_network_graphs.ipynb
 jupyter nbconvert --to notebook --execute --inplace pw2_paths_communities.ipynb
-cd report && latexmk -pdf pw1_report.tex
+cd report && latexmk -pdf pw1_report.tex pw2_report.tex
 ```
 
 ## Notes

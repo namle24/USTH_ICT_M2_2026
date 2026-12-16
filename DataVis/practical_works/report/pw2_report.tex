@@ -1,0 +1,137 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\sloppy\emergencystretch=3em
+\definecolor{ink2}{HTML}{555555}
+\graphicspath{{../figures/}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small BC2.04b Data Visualization -- PW2}
+\fancyhead[R]{\small Lê Hoài Nam (2540079) -- Đào Quý Tùng (2540109)}
+\fancyfoot[C]{\small\color{ink2} page \thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries PW2 -- Shortest paths and communities in a network graph}\par\vspace{4pt}
+BC2.04b Data Visualization -- Advanced, K. Bertet -- Master 2 ICT, USTH, 2026--2027\par\vspace{4pt}
+\textbf{Lê Hoài Nam} (2540079) \quad--\quad \textbf{Đào Quý Tùng} (2540109)
+\end{center}
+
+\vspace{4pt}
+\noindent The code and all the outputs are in the executed notebook \code{pw2\_paths\_communities.ipynb} and the
+module \code{metro.py} (metro file reader of PW1); every figure below is produced by the notebook. Tools:
+Python 3.11, NetworkX 3.6, python-louvain 0.16, scikit-learn 1.9.
+
+
+\section{Lines, degrees and graph colouring (exercise 1)}
+Figure~\ref{fig:lines} colours each arc with the colour of its line (RATP colours, transfers in grey dashes)
+and gives each node an area proportional to its squared degree, computed in the undirected graph. Most
+nodes have degree 2 (213 of 376); the largest degrees (6) are the nodes of Châtelet and République, the big
+interchanges.
+
+All the greedy colouring strategies of NetworkX (\code{largest\_first}, \code{smallest\_last},
+\code{independent\_set}, \code{DSATUR}, \code{random\_sequential}) use 5 colours, and 5 is optimal: the graph
+contains cliques of 5 nodes. At Châtelet (lines 1, 4, 7, 11, 14) and République (lines 3, 5, 8, 9, 11)
+every node is joined to every other node of the station by a transfer. Away from the
+interchanges 2 or 3 colours would be enough. (Lines 3bis and 13, and lines 7bis and 6, share the same official
+colour; 3bis and 7bis are the short lines of the north-east.)
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{pw2_ex1_lines_degree.png}\hfill
+\includegraphics[width=0.49\linewidth]{pw2_ex1_coloring.png}
+\caption{Left: arcs coloured by line, node area \(\propto\) degree\(^2\). Right: DSATUR colouring with 5 colours.}\label{fig:lines}
+\end{figure}
+
+\section{Dijkstra on the example graph (exercise 2)}
+The arcs and weights were read from the figure of the statement. \code{single\_source\_dijkstra} from
+\(s\) gives \(d(c)=5\), \(d(d)=7\), \(d(a)=8\), \(d(b)=9\), with the tree \(s\to c\to a\to b\) and
+\(c\to d\) (Figure~\ref{fig:dij}). The direct arc \(s\to a\) (10) is not used: going through \(c\) costs
+\(5+3=8\).
+
+\begin{figure}[H]\centering
+\includegraphics[height=6cm]{pw2_ex2_dijkstra.png}\hspace{0.6cm}
+\includegraphics[height=6cm]{pw2_ex3_shortest_paths.png}
+\caption{Left: distances from \(s\) and shortest-path tree (red). Right: fastest routes in the metro.}\label{fig:dij}
+\end{figure}
+
+\section{Shortest route between two stations (exercise 3)}
+A station has one node per line. A virtual source is linked (weight 0) to all the nodes of the departure
+station and all the nodes of the arrival station are linked to a virtual target; Dijkstra on the
+\code{time} attribute between the two virtual nodes gives the fastest route, transfers (120\,s) included.
+The route is drawn over the faded network in the colours of its lines and cut into legs:
+\begin{itemize}
+\item Grande Arche de la Défense \(\rightarrow\) Bibliothèque François Mitterand: 20.7 min, line 1 to
+  Châtelet (14 stops), then line 14 (4 stops);
+\item Porte de Clignancourt \(\rightarrow\) Mairie d'Issy: 21.7 min, line 4 to Montparnasse (19 stops),
+  then line 12 (8 stops).
+\end{itemize}
+Because of the one-way arcs, Michel Ange Molitor \(\rightarrow\) Javel takes 108\,s but the return trip takes
+186\,s through the loop of Porte d'Auteuil.
+
+\section{Communities: ground truth and modularity (exercises 4--7)}
+\code{planted\_partition\_graph(4, 10, 0.7, 0.03)} gives 4 groups of 10 nodes. On average a node has
+\(0.7\times 9=6.3\) neighbours in its group and \(0.03\times 30=0.9\) outside; 126 edges are expected inside
+the groups and 18 between them. As long as \(p_{in}\gg p_{out}\) the groups are dense and weakly connected:
+they are communities. When \(p_{out}\) approaches \(p_{in}\) the graph becomes an ordinary random graph.
+
+The statement gives no seed, but gives the modularity expected for its graph. We looked for the seed that
+reproduces it: seed 31816 (144 edges, 19 between groups). Our function
+\[
+Q=\sum_{c}\Big(\frac{L_c}{m}-\Big(\frac{D_c}{2m}\Big)^2\Big)
+\]
+(\(L_c\): edges inside community \(c\), \(D_c\): sum of its degrees, \(m\): number of edges) gives
+0.6175491898148148, equal to NetworkX's \code{modularity} and to the reference 0.6175491898148149 up to the
+last floating-point digit. Without any edge between the groups \(Q\) would be \(1-4\cdot(1/4)^2=0.75\).
+
+Figure~\ref{fig:q} (left) shows \(Q\) of the planted groups as a function of \(p_{out}\) (\(p_{in}=0.8\),
+mean of 30 graphs per point, band \(\pm1\) s.d.). \(Q\) falls from 0.75 to about 0 when \(p_{out}=p_{in}\);
+the curve is well explained by the share of edges inside the groups minus \(1/4\) (dashed line). At
+\(p_{out}=0.24\) there are already as many edges between the groups as inside them.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\linewidth]{pw2_ex7_modularity_pout.png}\hfill
+\includegraphics[width=0.56\linewidth]{pw2_ex8_louvain.png}
+\caption{Left: modularity of the ground truth vs \(p_{out}\). Right: ground truth and Louvain communities
+(dashed edges join two communities).}\label{fig:q}
+\end{figure}
+
+\section{Louvain vs ground truth (exercises 8--9)}
+\code{community\_louvain.best\_partition} (python-louvain) finds exactly the 4 planted groups on the graph of
+exercise 4 (adjusted Rand index = NMI = 1, same modularity 0.6175). For 4 groups of 32 nodes and
+\(p_{in}=0.7\) (Figure~\ref{fig:lv}, 20 graphs per point):
+\begin{itemize}
+\item up to \(p_{out}\approx0.22\) Louvain recovers the planted groups exactly in all the graphs (ARI = 1) and
+  up to 0.35 it makes very few mistakes (ARI \(\approx\) 0.98), even when \(Q\) is already low (0.14): a low
+  modularity does not mean that the groups cannot be found;
+\item between 0.4 and 0.5 the detection breaks down (ARI from 0.9 to 0.2): this is the detectability threshold;
+\item beyond 0.5, Louvain's modularity is \emph{higher} than that of the planted groups: it fits the random
+  fluctuations of the graph. At \(p_{out}=p_{in}\) it still reaches \(Q=0.04\) whereas there is no structure
+  left (\(Q_{\text{truth}}\approx0\)). A positive modularity alone does not prove that communities exist.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{pw2_ex9_louvain_vs_gt.png}
+\caption{Modularity of the Louvain partition and of the ground truth (left), and their agreement (adjusted Rand index, right).}\label{fig:lv}
+\end{figure}
+
+
+\end{document}
