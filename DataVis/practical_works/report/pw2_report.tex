@@ -48,9 +48,9 @@ and gives each node an area proportional to its squared degree, computed in the 
 nodes have degree 2 (213 of 376); the largest degrees (6) are the nodes of Châtelet and République, the big
 interchanges.
 
-All the greedy colouring strategies of NetworkX (\code{largest\_first}, \code{smallest\_last},
-\code{independent\_set}, \code{DSATUR}, \code{random\_sequential}) use 5 colours, and 5 is optimal: the graph
-contains cliques of 5 nodes. At Châtelet (lines 1, 4, 7, 11, 14) and République (lines 3, 5, 8, 9, 11)
+With seed 0, the five greedy colouring strategies of NetworkX (\code{largest\_first}, \code{smallest\_last},
+\code{independent\_set}, \code{DSATUR}, \code{random\_sequential}) use 5 colours. A random order can do worse (6 colours for 8 of
+150 seeds). DSATUR reaches 5, which is optimal: the graph contains cliques of 5 nodes. At Châtelet (lines 1, 4, 7, 11, 14) and République (lines 3, 5, 8, 9, 11)
 every node is joined to every other node of the station by a transfer. Away from the
 interchanges 2 or 3 colours would be enough. (Lines 3bis and 13, and lines 7bis and 6, share the same official
 colour; 3bis and 7bis are the short lines of the north-east.)
@@ -58,7 +58,8 @@ colour; 3bis and 7bis are the short lines of the north-east.)
 \begin{figure}[H]\centering
 \includegraphics[width=0.49\linewidth]{pw2_ex1_lines_degree.png}\hfill
 \includegraphics[width=0.49\linewidth]{pw2_ex1_coloring.png}
-\caption{Left: arcs coloured by line, node area \(\propto\) degree\(^2\). Right: DSATUR colouring with 5 colours.}\label{fig:lines}
+\caption{Left: arcs coloured by line, node area \(\propto\) degree\(^2\). Right: DSATUR colouring with 5 colours;
+the 5 nodes of Châtelet, superposed on the map, are drawn again in the corner.}\label{fig:lines}
 \end{figure}
 
 \section{Dijkstra on the example graph (exercise 2)}
@@ -68,9 +69,10 @@ The arcs and weights were read from the figure of the statement. \code{single\_s
 \(5+3=8\).
 
 \begin{figure}[H]\centering
-\includegraphics[height=6cm]{pw2_ex2_dijkstra.png}\hspace{0.6cm}
-\includegraphics[height=6cm]{pw2_ex3_shortest_paths.png}
-\caption{Left: distances from \(s\) and shortest-path tree (red). Right: fastest routes in the metro.}\label{fig:dij}
+\includegraphics[height=5.2cm]{pw2_ex2_dijkstra.png}\par\vspace{4pt}
+\includegraphics[width=0.8\linewidth]{pw2_ex3_shortest_paths.png}
+\caption{Top: distances from \(s\) and shortest-path tree (red). Bottom: fastest routes between two pairs of
+metro stations, transfers included.}\label{fig:dij}
 \end{figure}
 
 \section{Shortest route between two stations (exercise 3)}
@@ -100,12 +102,13 @@ Q=\sum_{c}\Big(\frac{L_c}{m}-\Big(\frac{D_c}{2m}\Big)^2\Big)
 \]
 (\(L_c\): edges inside community \(c\), \(D_c\): sum of its degrees, \(m\): number of edges) gives
 0.6175491898148148, equal to NetworkX's \code{modularity} and to the reference 0.6175491898148149 up to the
-last floating-point digit. Without any edge between the groups \(Q\) would be \(1-4\cdot(1/4)^2=0.75\).
+last floating-point digit. Without edges between the groups \(Q=1-\sum_c(D_c/2m)^2\), which is
+\(1-4\cdot(1/4)^2=0.75\) when the four groups have the same total degree; here it would be 0.749.
 
 Figure~\ref{fig:q} (left) shows \(Q\) of the planted groups as a function of \(p_{out}\) (\(p_{in}=0.8\),
-mean of 30 graphs per point, band \(\pm1\) s.d.). \(Q\) falls from 0.75 to about 0 when \(p_{out}=p_{in}\);
+mean of 30 graphs per point, band \(\pm1\) s.d.). \(Q\) falls from 0.749 to about 0 when \(p_{out}=p_{in}\);
 the curve is well explained by the share of edges inside the groups minus \(1/4\) (dashed line). At
-\(p_{out}=0.24\) there are already as many edges between the groups as inside them.
+\(p_{out}=0.24\) the expected number of edges between the groups already equals the one inside them (144).
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.42\linewidth]{pw2_ex7_modularity_pout.png}\hfill
@@ -122,7 +125,8 @@ exercise 4 (adjusted Rand index = NMI = 1, same modularity 0.6175). For 4 groups
 \item up to \(p_{out}\approx0.22\) Louvain recovers the planted groups exactly in all the graphs (ARI = 1) and
   up to 0.35 it makes very few mistakes (ARI \(\approx\) 0.98), even when \(Q\) is already low (0.14): a low
   modularity does not mean that the groups cannot be found;
-\item between 0.4 and 0.5 the detection breaks down (ARI from 0.9 to 0.2): this is the detectability threshold;
+\item we observe a drop of the mean ARI from 0.89 at \(p_{out}=0.4\) to 0.16 at 0.5; 0.45 is the first tested value
+  where it is below 0.5. The position of this drop depends on the size of the groups and on \(p_{in}\);
 \item beyond 0.5, Louvain's modularity is \emph{higher} than that of the planted groups: it fits the random
   fluctuations of the graph. At \(p_{out}=p_{in}\) it still reaches \(Q=0.04\) whereas there is no structure
   left (\(Q_{\text{truth}}\approx0\)). A positive modularity alone does not prove that communities exist.
