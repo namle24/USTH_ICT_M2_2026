@@ -1,0 +1,235 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\sloppy\emergencystretch=3em
+\definecolor{ink2}{HTML}{555555}
+\graphicspath{{../figures/}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small BC2.04b Data Visualization -- Practical works}
+\fancyhead[R]{\small Lê Hoài Nam (2540079) -- Đào Quý Tùng (2540109)}
+\fancyfoot[C]{\small\color{ink2} page \thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Data Visualization -- Advanced: practical works}\par\vspace{4pt}
+{\large Network graphs (PW1, PW2) and semantic clustering with GALACTIC (PW3)}\par\vspace{6pt}
+BC2.04b, K. Bertet -- Master 2 ICT, USTH, 2026--2027\par\vspace{4pt}
+\textbf{Lê Hoài Nam} (2540079) \quad--\quad \textbf{Đào Quý Tùng} (2540109)
+\end{center}
+
+\vspace{4pt}
+\noindent This report gathers the work done during the week. The code and all the outputs are in three
+executed Jupyter notebooks (\code{pw1\_network\_graphs.ipynb}, \code{pw2\_paths\_communities.ipynb},
+\code{pw3\_galactic\_clustering.ipynb}) and the module \code{metro.py}; every figure below is produced by
+these notebooks. Tools: Python 3.11, NetworkX 3.6, Graphviz 14 (\code{graphviz} package), python-louvain
+0.16, scikit-learn 1.9, GALACTIC 0.5 (convex packages).
+
+\tableofcontents
+
+%% ------------------------------------------------------------------
+\section{PW1 -- Visualization of network graphs}
+
+\subsection{Graphviz: DOT language, engines and attributes (exercises 1--2)}
+The graph \code{a->c, a->d, d->e, b->d} was written in DOT and rendered with the six main Graphviz
+engines (Figure~\ref{fig:engines}). \code{dot} is the hierarchical engine for directed graphs: every arc
+points downwards, so the sources (\code{a}, \code{b}) are on top and the sink \code{e} at the bottom.
+\code{neato}, \code{fdp} and \code{sfdp} are spring models (energy minimisation, \code{sfdp} being the
+multiscale version for large graphs), \code{circo} is circular and \code{twopi} radial.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{pw1_ex2_engines.png}
+\caption{The same graph laid out by the six Graphviz engines.}\label{fig:engines}
+\end{figure}
+
+The attributes were tested on the same graph and the result saved in \code{graph.dot}
+(Figure~\ref{fig:attrs}): \code{color} (outline of a node, colour of an edge), \code{style=filled} with
+\code{fillcolor}, \code{label} on nodes (text instead of the identifier) and on edges (text along the edge),
+\code{penwidth}, \code{style=dashed}, \code{shape}. A \code{digraph} uses \code{->} and draws arrow heads;
+a \code{graph} uses \code{-{}-} and has none.
+
+\begin{figure}[H]\centering
+\includegraphics[height=4.2cm]{pw1_ex2_directed.png}\hspace{1.2cm}
+\includegraphics[height=4.2cm]{pw1_ex2_undirected.png}\hspace{1.2cm}
+\includegraphics[height=4.2cm]{pw1_ex4_read_dot.png}
+\caption{Attributes in a directed graph (left) and an undirected graph (middle); right: \code{graph.dot}
+read back into NetworkX with \code{read\_dot}, drawn with the colours and labels stored in the file.}\label{fig:attrs}
+\end{figure}
+
+\subsection{NetworkX: random graph, DOT import, graph of divisors (exercises 3--5)}
+\begin{itemize}
+\item The code of the statement uses \code{from networkx import nx}, which no longer works with NetworkX 3;
+  we use \code{import networkx as nx}. The random graph \code{gnm\_random\_graph(10, 20)} is drawn with a
+  fixed seed so that the figures can be rebuilt.
+\item \code{read\_dot} returns a \code{MultiDiGraph} whose attributes are the strings of the DOT file; it is
+  converted to a \code{DiGraph}. The layout \code{nx\_pydot.graphviz\_layout} could not be used: on Windows
+  with conda it looks for \code{dot.bat}. We wrote a small function \code{gv\_layout} that calls the Graphviz
+  engine and reads its \code{-Tplain} output.
+\item \code{divGraph(n)} links \(i\) and \(j\) (\(2\le j<i\le n\)) when \(j\) divides \(i\); an option
+  returns the directed version (multiple \(\rightarrow\) divisor). For \(n=20\): 19 nodes, 27 edges, and the
+  primes larger than \(n/2\) (11, 13, 17, 19) are isolated (Figure~\ref{fig:div}). The \code{dot} layout of the
+  directed version shows the divisibility order in layers, with the primes 2, 3, 5, 7 at the bottom.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{pw1_ex5_divisors.png}
+\caption{Graph of divisors for \(n=20\): circular layout (left) and \code{dot} layout of the directed version (right).}\label{fig:div}
+\end{figure}
+
+\subsection{Highlighted edges, BFS and DFS (exercises 6--8)}
+\code{mydraw(G, edges, pos)} draws the whole graph in light grey, then draws the selected edges again with
+\code{draw\_networkx\_edges} \emph{with the same position dictionary}, in colour and thicker.
+\code{breadth\_first\_search(G, s)} uses a FIFO queue and \code{depth\_first\_search(G, s)} an explicit stack of
+iterators (no recursion limit); a set of visited nodes replaces the colours. Both return the list of tree
+edges and were checked against \code{nx.bfs\_edges} and \code{nx.dfs\_edges} (identical lists). The BFS tree is
+shallow and wide, the DFS tree is a long chain with short branches (Figure~\ref{fig:bfs}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.3\linewidth]{pw1_ex6_mydraw.png}\hfill
+\includegraphics[width=0.66\linewidth]{pw1_ex7_8_bfs_dfs.png}
+\caption{\code{mydraw} on the random graph: four selected edges (left), BFS tree (middle) and DFS tree (right)
+from node 0.}\label{fig:bfs}
+\end{figure}
+
+\subsection{The graph of the Paris metro (exercise 9)}
+The file has three sections: station names, map coordinates (1 unit \(\approx\) 25.7\,m, \(y\) pointing
+north) and weighted arcs (travel time in seconds). It is read by \code{load\_metro()} in \code{metro.py} into a
+\code{DiGraph} with node attributes \code{name}, \code{pos}, and arc attribute \code{time}.
+\begin{itemize}
+\item 376 nodes (one per station \emph{and} line; 296 distinct names) and 933 arcs (the header announces 932).
+  220 arcs of 120\,s are walking transfers; 13 arcs are one-way (the loop of line 10 at Porte d'Auteuil and
+  the loop of line 7bis). The graph is strongly connected.
+\item The file does not give the line of each node. Removing the transfers leaves exactly 16 connected
+  components: the 16 lines (1--14, 3bis, 7bis). Each component is named from a station served by that line
+  only (e.g.\ Dupleix \(\rightarrow\) 6, Saint-Fargeau \(\rightarrow\) 3bis), with a check that each component
+  matches exactly one line. A first version used termini and confused lines 11 and 3bis, which both serve
+  Porte des Lilas.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth]{pw1_ex9_metro.png}\hfill
+\includegraphics[width=0.48\linewidth]{pw1_ex9_bfs_metro.png}
+\caption{Left: the metro drawn at the coordinates of the file. Right: BFS tree from Châtelet (line 1); the
+farthest node in number of arcs is Pont de Sèvres (line 9), 21 arcs away.}
+\end{figure}
+
+The BFS tree minimises the number of arcs, a walking transfer counting as one arc; it does not give the fastest
+routes, which need Dijkstra's algorithm with the weight \code{time} (PW2).
+
+%% ------------------------------------------------------------------
+\section{PW2 -- Shortest paths and communities}
+
+\subsection{Lines, degrees and graph colouring (exercise 1)}
+Figure~\ref{fig:lines} colours each arc with the colour of its line (RATP colours, transfers in grey dashes)
+and gives each node an area proportional to its squared degree, computed in the undirected graph. Most
+nodes have degree 2 (213 of 376); the largest degrees (6) are the nodes of Châtelet and République, the big
+interchanges.
+
+All the greedy colouring strategies of NetworkX (\code{largest\_first}, \code{smallest\_last},
+\code{independent\_set}, \code{DSATUR}, \code{random\_sequential}) use 5 colours, and 5 is optimal: the graph
+contains cliques of 5 nodes. At Châtelet (lines 1, 4, 7, 11, 14) and République (lines 3, 5, 8, 9, 11)
+every node is joined to every other node of the station by a transfer. Away from the
+interchanges 2 or 3 colours would be enough. (Lines 3bis and 13, and lines 7bis and 6, share the same official
+colour; 3bis and 7bis are the short lines of the north-east.)
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{pw2_ex1_lines_degree.png}\hfill
+\includegraphics[width=0.49\linewidth]{pw2_ex1_coloring.png}
+\caption{Left: arcs coloured by line, node area \(\propto\) degree\(^2\). Right: DSATUR colouring with 5 colours.}\label{fig:lines}
+\end{figure}
+
+\subsection{Dijkstra on the example graph (exercise 2)}
+The arcs and weights were read from the figure of the statement. \code{single\_source\_dijkstra} from
+\(s\) gives \(d(c)=5\), \(d(d)=7\), \(d(a)=8\), \(d(b)=9\), with the tree \(s\to c\to a\to b\) and
+\(c\to d\) (Figure~\ref{fig:dij}). The direct arc \(s\to a\) (10) is not used: going through \(c\) costs
+\(5+3=8\).
+
+\begin{figure}[H]\centering
+\includegraphics[height=6cm]{pw2_ex2_dijkstra.png}\hspace{0.6cm}
+\includegraphics[height=6cm]{pw2_ex3_shortest_paths.png}
+\caption{Left: distances from \(s\) and shortest-path tree (red). Right: fastest routes in the metro.}\label{fig:dij}
+\end{figure}
+
+\subsection{Shortest route between two stations (exercise 3)}
+A station has one node per line. A virtual source is linked (weight 0) to all the nodes of the departure
+station and all the nodes of the arrival station are linked to a virtual target; Dijkstra on the
+\code{time} attribute between the two virtual nodes gives the fastest route, transfers (120\,s) included.
+The route is drawn over the faded network in the colours of its lines and cut into legs:
+\begin{itemize}
+\item Grande Arche de la Défense \(\rightarrow\) Bibliothèque François Mitterand: 20.7 min, line 1 to
+  Châtelet (14 stops), then line 14 (4 stops);
+\item Porte de Clignancourt \(\rightarrow\) Mairie d'Issy: 21.7 min, line 4 to Montparnasse (19 stops),
+  then line 12 (8 stops).
+\end{itemize}
+Because of the one-way arcs, Michel Ange Molitor \(\rightarrow\) Javel takes 108\,s but the return trip takes
+186\,s through the loop of Porte d'Auteuil.
+
+\subsection{Communities: ground truth and modularity (exercises 4--7)}
+\code{planted\_partition\_graph(4, 10, 0.7, 0.03)} gives 4 groups of 10 nodes. On average a node has
+\(0.7\times 9=6.3\) neighbours in its group and \(0.03\times 30=0.9\) outside; 126 edges are expected inside
+the groups and 18 between them. As long as \(p_{in}\gg p_{out}\) the groups are dense and weakly connected:
+they are communities. When \(p_{out}\) approaches \(p_{in}\) the graph becomes an ordinary random graph.
+
+The statement gives no seed, but gives the modularity expected for its graph. We looked for the seed that
+reproduces it: seed 31816 (144 edges, 19 between groups). Our function
+\[
+Q=\sum_{c}\Big(\frac{L_c}{m}-\Big(\frac{D_c}{2m}\Big)^2\Big)
+\]
+(\(L_c\): edges inside community \(c\), \(D_c\): sum of its degrees, \(m\): number of edges) gives
+0.6175491898148148, equal to NetworkX's \code{modularity} and to the reference 0.6175491898148149 up to the
+last floating-point digit. Without any edge between the groups \(Q\) would be \(1-4\cdot(1/4)^2=0.75\).
+
+Figure~\ref{fig:q} (left) shows \(Q\) of the planted groups as a function of \(p_{out}\) (\(p_{in}=0.8\),
+mean of 30 graphs per point, band \(\pm1\) s.d.). \(Q\) falls from 0.75 to about 0 when \(p_{out}=p_{in}\);
+the curve is well explained by the share of edges inside the groups minus \(1/4\) (dashed line). At
+\(p_{out}=0.24\) there are already as many edges between the groups as inside them.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\linewidth]{pw2_ex7_modularity_pout.png}\hfill
+\includegraphics[width=0.56\linewidth]{pw2_ex8_louvain.png}
+\caption{Left: modularity of the ground truth vs \(p_{out}\). Right: ground truth and Louvain communities
+(dashed edges join two communities).}\label{fig:q}
+\end{figure}
+
+\subsection{Louvain vs ground truth (exercises 8--9)}
+\code{community\_louvain.best\_partition} (python-louvain) finds exactly the 4 planted groups on the graph of
+exercise 4 (adjusted Rand index = NMI = 1, same modularity 0.6175). For 4 groups of 32 nodes and
+\(p_{in}=0.7\) (Figure~\ref{fig:lv}, 20 graphs per point):
+\begin{itemize}
+\item up to \(p_{out}\approx0.22\) Louvain recovers the planted groups exactly in all the graphs (ARI = 1) and
+  up to 0.35 it makes very few mistakes (ARI \(\approx\) 0.98), even when \(Q\) is already low (0.14): a low
+  modularity does not mean that the groups cannot be found;
+\item between 0.4 and 0.5 the detection breaks down (ARI from 0.9 to 0.2): this is the detectability threshold;
+\item beyond 0.5, Louvain's modularity is \emph{higher} than that of the planted groups: it fits the random
+  fluctuations of the graph. At \(p_{out}=p_{in}\) it still reaches \(Q=0.04\) whereas there is no structure
+  left (\(Q_{\text{truth}}\approx0\)). A positive modularity alone does not prove that communities exist.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{pw2_ex9_louvain_vs_gt.png}
+\caption{Modularity of the Louvain partition and of the ground truth (left), and their agreement (adjusted Rand index, right).}\label{fig:lv}
+\end{figure}
+
+%% ------------------------------------------------------------------
+\input{pw3_section}
+
+\end{document}

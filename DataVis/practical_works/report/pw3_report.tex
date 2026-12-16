@@ -1,0 +1,49 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\sloppy\emergencystretch=3em
+\definecolor{ink2}{HTML}{555555}
+\graphicspath{{../figures/}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small BC2.04b Data Visualization -- PW3}
+\fancyhead[R]{\small Lê Hoài Nam (2540079) -- Đào Quý Tùng (2540109)}
+\fancyfoot[C]{\small\color{ink2} page \thepage}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries PW3 -- Semantic clustering with GALACTIC}\par\vspace{4pt}
+BC2.04b Data Visualization -- Advanced, K. Bertet -- Master 2 ICT, USTH, 2026--2027\par\vspace{4pt}
+\textbf{Lê Hoài Nam} (2540079) \quad--\quad \textbf{Đào Quý Tùng} (2540109)
+\end{center}
+
+\vspace{4pt}
+\noindent The code and all the outputs are in the executed notebook \code{pw3\_galactic\_clustering.ipynb}; every figure below
+is produced by the notebook. Tools: Python 3.11, GALACTIC 0.5.2, Graphviz 14.
+
+% the content is shared with the final report; its title is the title above
+\let\realsection\section
+\renewcommand{\section}[1]{}
+\renewcommand{\subsection}[1]{\realsection{#1}}
+\input{pw3_section}
+
+\end{document}
