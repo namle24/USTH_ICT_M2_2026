@@ -28,10 +28,11 @@ for c, col in zip(COUNTRIES, COLORS):
         r = t[t.year == yr].iloc[0]
         ax.plot(r.fertility_rate, r.mean_age_mother, mk, color=col, ms=6, mec="white", mew=1)
     r = t[t.year == 2021].iloc[0]
-    ax.annotate(f"{c} 2021", (r.fertility_rate, r.mean_age_mother), xytext=(6, 2), textcoords="offset points",
+    ax.annotate(f"{c} 2021", (r.fertility_rate, r.mean_age_mother), xytext=(7, -10 if c == "China" else 3), textcoords="offset points",
                 color=INK, fontsize=8)
-ax.axvspan(1.8, 2.2, color="#eeeeee", zorder=0)
-ax.text(2.0, 33.6, "lowest mother age\nreached here (1.8-2.1)", ha="center", va="top", fontsize=7.5, color=INK2)
+ax.set_ylim(24.2, 34.2)
+ax.axvspan(1.75, 2.15, color="#eeeeee", zorder=0)
+ax.text(1.95, 34.1, "lowest mother age\nreached here (1.8-2.1)", ha="center", va="top", fontsize=7.5, color=INK2)
 ax.invert_xaxis()  # time runs left to right for most countries: fertility falls
 ax.set_xlabel("fertility rate (children per woman)  -  axis reversed")
 ax.set_ylabel("mean age of the mother at birth (years)")

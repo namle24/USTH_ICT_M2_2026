@@ -24,7 +24,7 @@ USTH_ICT_M2_2026/
 │   │   └── app_improved.py       redesigned dashboard
 │   └── project/                  project "Population and Demography"   -> DataVis/project/README.md
 │       ├── BC2.04c-Project.pdf   specification (course material)
-│       ├── data/                 raw OWID data, borders, processed tables
+│       ├── data/                 course dataset, borders, processed tables
 │       ├── src/                  data preparation and one script per visualization
 │       ├── figures/              generated figures
 │       ├── tableau/              Tableau workbooks (.twb) and their CSV extracts
@@ -55,7 +55,7 @@ Every cell has been run and the questions are answered in the notebooks. The Str
 
 ### Project: [`DataVis/project/`](DataVis/project/)
 
-Eight visualizations of the *Population and Demography* dataset (Our World in Data, countries,
+Eight visualizations of the *Population and Demography* dataset (given with the course: countries,
 1950–2021). Each one is a 2-page PDF: an information page (figure, data shown, what can be read from it)
 and a technical page (processing, algorithm, parameters, tools, limits).
 

@@ -12,6 +12,7 @@ from common import CONT_COLOR, CONTINENTS, INK, INK2, LABELS, PROFILE, TAB, head
 from tableau_twb import write_twb
 
 YEAR, MIN_POP = 2021, 1e6
+LABEL_POS = {"United Arab Emirates": (-4, -7), "Qatar": (-4, -7), "Niger": (-4, -8), "United States": (7, 4)}  # avoid overlaps
 d = load(min_pop=MIN_POP, year=YEAR).dropna(subset=PROFILE).reset_index(drop=True)
 X = StandardScaler().fit_transform(d[PROFILE])
 pca = PCA(n_components=4, random_state=0).fit(X)
@@ -41,7 +42,8 @@ for name in ["Japan", "Niger", "South Korea", "Vietnam", "Nigeria", "India", "Ch
              "Brazil", "Germany", "Qatar", "United Arab Emirates", "Bangladesh", "Ukraine"]:
     r = d[d.country == name]
     if len(r):
-        ax.annotate(name, (r.PC1.iloc[0], r.PC2.iloc[0]), xytext=(4, 3), textcoords="offset points", fontsize=7, color=INK)
+        ax.annotate(name, (r.PC1.iloc[0], r.PC2.iloc[0]), xytext=LABEL_POS.get(name, (4, 3)), textcoords="offset points",
+                    ha="right" if LABEL_POS.get(name, (4, 3))[0] < 0 else "left", fontsize=7, color=INK)
 ax.set_xlabel(f"PC1  ({var[0]:.0%} of the variance)  -  younger, more fertile  <->  older")
 ax.set_ylabel(f"PC2  ({var[1]:.0%})")
 handles = [plt.Line2D([], [], marker="o", ls="", color=CONT_COLOR[c], ms=6, label=c) for c in CONTINENTS]

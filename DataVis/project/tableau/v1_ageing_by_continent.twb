@@ -13,8 +13,8 @@
           <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
             <column datatype='string' name="continent" ordinal='0' />
             <column datatype='integer' name="year" ordinal='1' />
-            <column datatype='real' name="population_total" ordinal='2' />
-            <column datatype='real' name="pop_65plus" ordinal='3' />
+            <column datatype='integer' name="population_total" ordinal='2' />
+            <column datatype='integer' name="pop_65plus" ordinal='3' />
             <column datatype='real' name="share_65plus" ordinal='4' />
             <column datatype='real' name="share_under15" ordinal='5' />
           </columns>
@@ -22,8 +22,8 @@
       </connection>
       <column datatype='string' name='[continent]' role='dimension' type='nominal' />
       <column datatype='integer' name='[year]' role='measure' type='quantitative' />
-      <column datatype='real' name='[population_total]' role='measure' type='quantitative' />
-      <column datatype='real' name='[pop_65plus]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[population_total]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[pop_65plus]' role='measure' type='quantitative' />
       <column datatype='real' name='[share_65plus]' role='measure' type='quantitative' />
       <column datatype='real' name='[share_under15]' role='measure' type='quantitative' />
     </datasource>
@@ -37,8 +37,8 @@
           <datasource-dependencies datasource='federated.v1_ageing_by_continent_csv'>
       <column datatype='string' name='[continent]' role='dimension' type='nominal' />
       <column datatype='integer' name='[year]' role='measure' type='quantitative' />
-      <column datatype='real' name='[population_total]' role='measure' type='quantitative' />
-      <column datatype='real' name='[pop_65plus]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[population_total]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[pop_65plus]' role='measure' type='quantitative' />
       <column datatype='real' name='[share_65plus]' role='measure' type='quantitative' />
       <column datatype='real' name='[share_under15]' role='measure' type='quantitative' />
           </datasource-dependencies>

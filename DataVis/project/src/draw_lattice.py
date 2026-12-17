@@ -4,12 +4,12 @@ Reads galactic/NAME_concepts.csv (and NAME_cover.csv if present) written by gala
 A lattice of 100+ concepts cannot be read, so it is simplified first:
   - keep the top and the meet-irreducible concepts (exactly one upper cover): the groups produced by
     the splits; the other concepts are only their intersections;
-  - merge a concept into its parent when it has fewer than MIN_GAP countries less.
-Graphviz computes the layout only (dot -Tplain); the drawing is done with matplotlib. Every box shows
+  - merge a concept into its parent when it has fewer than MIN_GAP countries less (default 5).
+Graphviz computes the layout (boxes and edges) only (dot -Tplain); the drawing is done with matplotlib. Every box shows
 the number of countries, a stacked bar of their continents (length = share of all countries), the
 intervals introduced by the concept and its most populous members.
 Writes figures/NAME_lattice.png and galactic/NAME_drawn.csv (the concepts kept).
-Usage: python src/draw_lattice.py NAME "title" "subtitle"
+Usage: python src/draw_lattice.py NAME "title" "subtitle" [MIN_GAP]
 """
 import shutil
 import subprocess
@@ -18,7 +18,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyBboxPatch, PathPatch, Rectangle
+from matplotlib.path import Path as Curve
 
 from common import CONT_COLOR, CONTINENTS, INK, INK2, ROOT, save, style
 
@@ -43,7 +44,7 @@ def pretty(intro):
     return "\n".join(out)
 
 
-def main(name, title, subtitle):
+def main(name, title, subtitle, min_gap=MIN_GAP):
     G = ROOT / "galactic"
     con = pd.read_csv(G / f"{name}_concepts.csv")
     n_items = con["size"].max()
@@ -72,10 +73,10 @@ def main(name, title, subtitle):
                                  if not any((a, c) in below and (c, b) in below for c in ext)],
                                 columns=["lower", "upper"])
         # quantile cuts often peel off one or two countries at a time: merge a concept into its parent when
-        # it holds fewer than MIN_GAP countries less (its intervals are then shown on its first kept descendant)
+        # it holds fewer than min_gap countries less (its intervals are then shown on its first kept descendant)
         cov = reduce(ext)
         while True:
-            small = [(l, u) for l, u in zip(cov.lower, cov.upper) if len(ext[u]) - len(ext[l]) < MIN_GAP]
+            small = [(l, u) for l, u in zip(cov.lower, cov.upper) if len(ext[u]) - len(ext[l]) < int(min_gap)]
             if not small:
                 break
             ext.pop(small[0][0])
@@ -90,27 +91,30 @@ def main(name, title, subtitle):
     cov = cov[cov.lower.isin(keep) & cov.upper.isin(keep)]
 
     # layout by graphviz (top concept at the top)
-    dot = "digraph{rankdir=TB; ranksep=0.25; nodesep=0.3; node[shape=box,width=2.3,height=1.45,fixedsize=true];" + \
+    dot = "digraph{rankdir=TB; ranksep=0.25; nodesep=0.3; edge[dir=none]; node[shape=box,width=2.3,height=1.15,fixedsize=true];" + \
           "".join(f"c{u}->c{l};" for l, u in zip(cov.lower, cov.upper)) + \
           "".join(f"c{c};" for c in con.concept) + "}"
     plain = subprocess.run([DOT, "-Tplain"], input=dot, capture_output=True, text=True, check=True).stdout
-    pos = {}
+    pos, curves = {}, []
     for line in plain.splitlines():
         f = line.split()
         if f[0] == "graph":
             W, H = float(f[2]), float(f[3])
         if f[0] == "node":
             pos[int(f[1][1:])] = (float(f[2]), float(f[3]))
+        if f[0] == "edge":  # Bezier control points: the edges go around the boxes
+            xy = list(map(float, f[4:4 + 2 * int(f[3])]))
+            curves.append(list(zip(xy[::2], xy[1::2])))
 
     style()
     S = 0.78  # inches per layout unit: small figure, so the text stays legible once placed in the PDF
     ys = [p[1] for p in pos.values()]
-    y0, y1 = min(ys) - 0.8, max(ys) + 0.8
+    y0, y1 = min(ys) - 0.65, max(ys) + 0.65
     fig, ax = plt.subplots(figsize=(W * S + 1.6, (y1 - y0) * S + 0.6))
-    for l, u in zip(cov.lower, cov.upper):
-        (xa, ya), (xb, yb) = pos[l], pos[u]
-        ax.plot([xa, xb], [ya + 0.45, yb - 0.45], color="#b0b0b0", lw=0.8, zorder=1)
-    bw, bh = 2.22, 1.38
+    for pts in curves:
+        codes = [Curve.MOVETO] + [Curve.CURVE4] * (len(pts) - 1)
+        ax.add_patch(PathPatch(Curve(pts, codes), fc="none", ec="#a0a0a0", lw=0.9, zorder=1))
+    bw, bh = 2.22, 1.1
     for _, r in con.iterrows():
         x, y = pos[r.concept]
         ax.add_patch(FancyBboxPatch((x - bw / 2, y - bh / 2), bw, bh, boxstyle="round,pad=0.02,rounding_size=0.05",
@@ -146,7 +150,7 @@ def main(name, title, subtitle):
     ax.legend(handles, CONTINENTS, loc="upper right", fontsize=6.5, ncol=1, title="continent", title_fontsize=6.5, borderaxespad=0)
     fig.text(0.02, 1.0 + 0.45 / fig.get_figheight(), title, fontsize=9.5, fontweight="bold", color=INK, va="top")
     fig.text(0.02, 1.0 + 0.2 / fig.get_figheight(), subtitle, fontsize=7, color=INK2, va="top")
-    fig.text(0.02, -0.01, "Data: UN World Population Prospects 2024, via Our World in Data.\nConcept lattice computed "
+    fig.text(0.02, -0.01, "Data: Population and Demography Dataset (course files).\nConcept lattice computed "
              "with Galactic (interval descriptions, quantile cuts chosen by class entropy, recursive).",
              fontsize=6, color=INK2, va="top")
     save(fig, name + "_lattice")
@@ -157,4 +161,4 @@ def main(name, title, subtitle):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

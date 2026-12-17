@@ -9,7 +9,7 @@
 \textbf{Data shown.} For each continent and each year from 1950 to 2021, the share of the population aged 65 and over:
 the number of people aged 65+ in all countries of the continent divided by the total population of these countries
 (sum of the five age groups 0--4, 5--14, 15--24, 25--64, 65+). The share is therefore weighted by population: China
-weighs more than Mongolia. 237 countries and territories are included (every row of the dataset with an ISO-3 country
+weighs more than Mongolia. 235 countries and territories are included (every entry of the dataset with an ISO-3 country
 code; regional aggregates such as ``World'' or ``High-income countries'' are excluded so that nobody is counted twice).
 Continents follow the Our World in Data definition (6 continents).
 
@@ -20,26 +20,29 @@ Continents follow the Our World in Data definition (6 continents).
 \item \textbf{Africa has not aged at all}: 3.3\,\% in 1950, 3.5\,\% in 2021. Its line is flat for 70 years, because
   fertility stayed high and each generation is larger than the previous one.
 \item \textbf{Asia and South America started ageing late but fast}: both were at or below 4.3\,\% until 1980 and nearly doubled
-  their share after 1990 (9.3\,\% and 9.7\,\% in 2021). Because Asia is so populous, it already has 437 million
-  people aged 65+, three times more than Europe (145 million), although its share is half.
-\item North America and Oceania follow almost the same path (13.4\,\% and 12.8\,\%), five to six points under Europe.
-\item \textbf{Europe's line dips between 1980 and 1985} (12.4\,\% $\rightarrow$ 11.9\,\%) before rising again. The people
+  their share after 1990 (9.4\,\% each in 2021). Because Asia is so populous, it already has 440 million
+  people aged 65+, three times more than Europe (144 million), although its share is half.
+\item North America and Oceania follow almost the same path (13.6\,\% and 12.7\,\%), six to seven points under Europe.
+\item \textbf{Europe's line dips between 1980 and 1984} (12.4\,\% $\rightarrow$ 11.9\,\%) before rising again. The people
   turning 65 in those years were born in 1915--1920, during the First World War, when births collapsed: a small
   cohort entering the 65+ group lowers the share for a few years. History is visible in the curve.
 \end{itemize}
 \textbf{Message.} Ageing is not a single world trend: in 2021 the gap between the oldest and youngest continents
-(15.9 points) is more than three times larger than in 1950 (4.7 points).
+(15.9 points) is more than three times larger than in 1950 (4.8 points).
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} UN World Population Prospects 2024 (estimates), as published by Our World in Data (files
-\code{population-by-age-group.csv} for the five age groups and \code{continents-according-to-our-world-in-data.csv}
-for the continent of each country). Download and preparation: \code{src/prepare\_data.py}, which builds one tidy table
-\code{data/processed/demography.csv} (one row per country and year, 1950--2021, 17\,125 rows).
+\textbf{Source data.} \code{population-and-demography\_population\_both.csv}, from the course's Population and Demography
+Dataset. The file gives no 65+ column and its age groups overlap (under 5, under 15, under 25, 15 to 64\dots), so the five
+groups are obtained by differences, e.g.\ $\text{pop}_{65+} = \text{pop} - \text{pop}_{<15} - \text{pop}_{15\text{--}64}$.
+Additional data: the continent and ISO-3 code of each country (Our World in Data,
+\code{data/geo/countries\_continents.csv}). Preparation: \code{src/prepare\_data.py}, which builds one tidy table
+\code{data/processed/demography.csv} (one row per country and year, 1950--2021, 16\,920 rows).
 
 \textbf{Processing} (\code{src/v1\_ageing.py}).
 \begin{enumerate}
-\item Keep the rows with an ISO-3 code (countries and territories) and a continent; drop aggregates.
+\item Keep the rows with an ISO-3 code (countries and territories) and a continent; drop the 18 aggregates
+  (``World'', ``Africa (UN)''\dots) and Kosovo, which has no official ISO-3 code.
 \item Group by continent and year and \emph{sum} the population of each age group (sum of people, not mean of
   shares, so that the result is population-weighted).
 \item Compute $\text{share}_{65+} = 100 \times \text{pop}_{65+} / \sum_{\text{groups}} \text{pop}$.

@@ -36,6 +36,6 @@ ax.set_ylim(0, 21)
 ax.set_ylabel("population aged 65+ (% of total)")
 header(ax, "Europe has aged fastest; Africa has not aged at all",
        "Share of the population aged 65 and over, by continent (population-weighted), 1950-2021")
-source(fig, "237 countries and territories.")
+source(fig, f"{d.code.nunique()} countries and territories.")
 save(fig, "v1_ageing_by_continent")
 print(out[out.year.isin([1950, 2021])].pivot(index="continent", columns="year", values="share_65plus"))

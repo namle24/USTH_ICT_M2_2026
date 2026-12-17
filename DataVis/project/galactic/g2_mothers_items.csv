@@ -1,94 +1,93 @@
 code,country,share_births_under20,share_births_35plus,mean_age_mother,class
-AFG,Afghanistan,10.61,16.79,28.2,Asia
-DZA,Algeria,1.5,31.43,31.76,Africa
-AGO,Angola,20.77,15.94,26.87,Africa
-ARG,Argentina,9.41,19.93,28.86,South America
-AUS,Australia,1.71,26.47,31.58,Oceania
-AZE,Azerbaijan,8.23,7.65,26.79,Asia
-BGD,Bangladesh,19.86,6.97,25.27,Asia
-BEL,Belgium,1.24,20.81,31.14,Europe
-BEN,Benin,12.17,15.01,27.61,Africa
-BOL,Bolivia,14.79,14.63,27.3,South America
-BRA,Brazil,13.64,16.98,27.79,South America
-BFA,Burkina Faso,15.4,16.48,27.48,Africa
-BDI,Burundi,8.36,21.07,29.09,Africa
-KHM,Cambodia,9.83,13.95,27.75,Asia
-CMR,Cameroon,17.53,13.91,26.94,Africa
-CAN,Canada,1.46,25.23,31.58,North America
-TCD,Chad,17.59,15.27,27.01,Africa
-CHL,Chile,2.73,26.86,31.02,South America
-CHN,China,2.1,15.51,29.67,Asia
-COL,Colombia,18.5,11.46,26.3,South America
-CIV,Cote d'Ivoire,14.44,18.28,28.01,Africa
-CUB,Cuba,15.56,9.98,26.54,North America
-CZE,Czechia,1.77,22.19,31.06,Europe
-COD,Democratic Republic of Congo,14.16,18.11,27.88,Africa
-DOM,Dominican Republic,13.35,10.67,26.87,North America
-ECU,Ecuador,16.93,13.37,26.89,South America
-EGY,Egypt,8.95,12.05,27.57,Africa
-ETH,Ethiopia,12.53,13.72,27.29,Africa
-FRA,France,1.4,24.38,31.3,Europe
-DEU,Germany,1.47,26.55,31.77,Europe
-GHA,Ghana,11.53,18.84,28.46,Africa
-GRC,Greece,2.52,34.85,32.56,Europe
-GTM,Guatemala,18.25,11.28,26.2,North America
-GIN,Guinea,19.66,12.48,26.42,Africa
-HTI,Haiti,11.8,19.45,28.49,North America
-HND,Honduras,19.19,12.13,26.27,North America
-IND,India,3.86,8.13,27.23,Asia
-IDN,Indonesia,6.52,17.56,28.84,Asia
-IRN,Iran,6.3,21.63,29.73,Asia
-IRQ,Iraq,11.79,14.19,27.45,Asia
-ITA,Italy,1.03,34.62,32.73,Europe
-JPN,Japan,0.73,30.0,32.18,Asia
-JOR,Jordan,4.29,16.6,29.12,Asia
-KAZ,Kazakhstan,3.12,18.22,29.32,Asia
-KEN,Kenya,12.44,11.69,26.93,Africa
-MDG,Madagascar,23.29,13.13,26.01,Africa
-MWI,Malawi,21.58,12.78,26.1,Africa
-MYS,Malaysia,2.11,24.24,30.89,Asia
-MLI,Mali,20.17,15.02,26.72,Africa
-MEX,Mexico,16.72,10.93,26.51,North America
-MAR,Morocco,6.05,22.37,29.72,Africa
-MOZ,Mozambique,23.5,14.13,26.21,Africa
-MMR,Myanmar,8.38,18.65,28.58,Asia
-NPL,Nepal,18.47,4.62,24.74,Asia
-NLD,Netherlands,0.62,23.13,31.69,Europe
-NER,Niger,19.95,14.24,26.61,Africa
-NGA,Nigeria,14.69,16.35,27.55,Africa
-PRK,North Korea,0.13,4.3,28.7,Asia
-PAK,Pakistan,7.83,12.65,27.75,Asia
-PNG,Papua New Guinea,10.7,18.67,28.35,Oceania
-PER,Peru,11.96,18.76,28.38,South America
-PHL,Philippines,9.81,15.73,28.12,Asia
-POL,Poland,1.77,20.59,30.67,Europe
-PRT,Portugal,1.96,33.48,32.27,Europe
-ROU,Romania,9.39,15.85,28.76,Europe
-RUS,Russia,3.46,21.64,30.19,Europe
-RWA,Rwanda,6.1,22.41,29.54,Africa
-SAU,Saudi Arabia,2.23,19.09,29.98,Asia
-SEN,Senegal,11.52,18.52,28.23,Africa
-SOM,Somalia,15.4,15.5,27.16,Africa
-ZAF,South Africa,11.13,18.01,28.2,Africa
-KOR,South Korea,0.24,34.64,33.34,Asia
-SSD,South Sudan,22.92,18.93,26.75,Africa
-ESP,Spain,1.65,40.07,33.25,Europe
-LKA,Sri Lanka,4.13,18.04,29.55,Asia
-SDN,Sudan,11.53,17.05,28.04,Africa
-SWE,Sweden,0.59,23.51,31.6,Europe
-SYR,Syria,11.46,14.01,27.27,Asia
-TWN,Taiwan,1.25,31.48,32.29,Asia
-TZA,Tanzania,17.83,15.88,27.05,Africa
-THA,Thailand,10.12,17.93,28.56,Asia
-TUN,Tunisia,1.03,27.38,31.56,Africa
-TUR,Turkey,3.73,15.68,29.09,Asia
-UGA,Uganda,18.43,11.15,26.21,Africa
-UKR,Ukraine,4.69,17.82,29.38,Europe
-GBR,United Kingdom,2.28,25.23,31.12,Europe
-USA,United States,4.07,19.97,29.93,North America
-UZB,Uzbekistan,4.21,8.02,27.14,Asia
-VEN,Venezuela,22.53,10.99,25.72,South America
-VNM,Vietnam,8.06,11.34,27.8,Asia
-YEM,Yemen,10.83,17.78,28.21,Asia
-ZMB,Zambia,19.97,14.98,26.76,Africa
-ZWE,Zimbabwe,18.56,17.02,26.95,Africa
+AFG,Afghanistan,13.5,12.03,26.79,Asia
+DZA,Algeria,1.89,30.65,31.63,Africa
+AGO,Angola,19.86,16.1,27.02,Africa
+ARG,Argentina,10.88,18.88,28.53,South America
+AUS,Australia,1.98,25.67,31.41,Oceania
+AZE,Azerbaijan,10.29,7.56,26.48,Asia
+BGD,Bangladesh,21.46,7.04,25.19,Asia
+BEL,Belgium,1.44,20.38,30.96,Europe
+BEN,Benin,13.79,15.46,27.51,Africa
+BOL,Bolivia,14.65,15.28,27.46,South America
+BRA,Brazil,13.43,16.77,27.83,South America
+BFA,Burkina Faso,17.48,15.55,27.09,Africa
+BDI,Burundi,8.51,23.17,29.37,Africa
+KHM,Cambodia,10.41,11.61,27.35,Asia
+CMR,Cameroon,17.72,13.86,26.88,Africa
+CAN,Canada,1.87,24.14,31.28,North America
+TCD,Chad,17.78,15.51,27.04,Africa
+CHL,Chile,6.47,20.89,29.57,South America
+CHN,China,3.76,15.64,29.54,Asia
+COL,Colombia,17.09,13.16,26.8,South America
+CIV,Cote d'Ivoire,18.24,15.47,27.04,Africa
+CUB,Cuba,15.6,9.54,26.41,North America
+CZE,Czechia,2.23,21.45,30.84,Europe
+COD,Democratic Republic of Congo,14.22,17.58,27.8,Africa
+DOM,Dominican Republic,15.93,10.06,26.36,North America
+ECU,Ecuador,17.09,13.58,26.94,South America
+EGY,Egypt,8.67,12.15,27.38,Africa
+ETH,Ethiopia,12.27,15.11,27.65,Africa
+FRA,France,2.68,23.3,30.86,Europe
+DEU,Germany,1.81,25.51,31.5,Europe
+GHA,Ghana,12.33,19.41,28.51,Africa
+GRC,Greece,2.94,32.69,32.17,Europe
+GTM,Guatemala,16.8,12.65,26.66,North America
+GIN,Guinea,18.88,14.31,26.86,Africa
+HTI,Haiti,11.62,19.45,28.48,North America
+HND,Honduras,18.19,11.86,26.3,North America
+IND,India,4.59,10.21,27.54,Asia
+IDN,Indonesia,8.37,16.4,28.41,Asia
+IRN,Iran,7.19,21.93,29.93,Asia
+IRQ,Iraq,11.83,15.07,27.57,Asia
+ITA,Italy,1.34,32.98,32.42,Europe
+JPN,Japan,0.97,27.35,31.73,Asia
+JOR,Jordan,5.51,16.88,28.89,Asia
+KAZ,Kazakhstan,3.36,18.89,29.33,Asia
+KEN,Kenya,13.83,12.77,27.03,Africa
+MDG,Madagascar,22.13,12.98,26.15,Africa
+MWI,Malawi,22.5,13.49,26.1,Africa
+MYS,Malaysia,2.41,23.19,30.81,Asia
+MLI,Mali,20.97,15.3,26.69,Africa
+MEX,Mexico,16.07,11.38,26.67,North America
+MAR,Morocco,6.02,24.29,30.01,Africa
+MOZ,Mozambique,26.38,13.84,25.91,Africa
+MMR,Myanmar,8.32,19.32,28.73,Asia
+NPL,Nepal,16.98,5.36,25.09,Asia
+NLD,Netherlands,0.77,22.28,31.45,Europe
+NER,Niger,20.96,14.79,26.5,Africa
+NGA,Nigeria,15.17,17.35,27.65,Africa
+PRK,North Korea,0.58,5.22,28.75,Asia
+PAK,Pakistan,8.13,10.88,27.48,Asia
+PER,Peru,14.35,17.3,27.9,South America
+PHL,Philippines,10.32,15.35,27.85,Asia
+POL,Poland,2.35,20.89,30.53,Europe
+PRT,Portugal,2.43,31.05,31.85,Europe
+ROU,Romania,9.37,16.37,28.82,Europe
+RUS,Russia,3.85,20.26,29.99,Europe
+RWA,Rwanda,6.09,22.05,29.5,Africa
+SAU,Saudi Arabia,2.55,26.49,30.77,Asia
+SEN,Senegal,11.27,20.63,28.59,Africa
+SOM,Somalia,15.31,14.73,27.07,Africa
+ZAF,South Africa,12.51,15.0,27.78,Africa
+KOR,South Korea,0.87,30.62,32.72,Asia
+SSD,South Sudan,21.96,21.24,27.43,Africa
+ESP,Spain,2.09,37.99,32.87,Europe
+LKA,Sri Lanka,4.48,17.64,29.4,Asia
+SDN,Sudan,12.53,17.36,28.08,Africa
+SWE,Sweden,0.84,22.58,31.33,Europe
+SYR,Syria,12.18,17.35,27.69,Asia
+TWN,Taiwan,1.32,29.28,31.99,Asia
+TZA,Tanzania,19.51,16.38,27.0,Africa
+THA,Thailand,10.47,17.64,28.53,Asia
+TUN,Tunisia,1.39,25.62,31.27,Africa
+TUR,Turkey,4.24,15.52,28.97,Asia
+UGA,Uganda,18.17,11.63,26.31,Africa
+UKR,Ukraine,4.66,18.24,29.37,Europe
+GBR,United Kingdom,2.83,23.74,30.8,Europe
+USA,United States,4.65,19.14,29.69,North America
+UZB,Uzbekistan,2.49,8.75,27.53,Asia
+VEN,Venezuela,24.62,11.48,25.68,South America
+VNM,Vietnam,8.15,11.42,27.75,Asia
+YEM,Yemen,9.71,17.21,28.31,Asia
+ZMB,Zambia,19.83,14.94,26.73,Africa
+ZWE,Zimbabwe,18.36,14.35,26.6,Africa

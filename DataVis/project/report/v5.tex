@@ -14,18 +14,19 @@ countries (Japan, Australia, the Philippines\dots) have no edge.
 
 \textbf{What the visualization shows.}
 \begin{itemize}
-\item \textbf{Neighbours look alike.} 65\,\% of the borders join two countries of the same group. If the groups were
-  shuffled at random among the countries, only 21\,\% would (mean of 500 random shuffles; the highest of the 500 is
-  under 27\,\%). The numeric assortativity of the median age over the network is 0.84 (1 would mean that neighbours
+\item \textbf{Neighbours look alike.} 63\,\% of the borders join two countries of the same group. If the groups were
+  shuffled at random among the countries, only 21\,\% would (mean of 500 random shuffles; 99\,\% of the shuffles
+  stay under 27\,\%). The numeric assortativity of the median age over the network is 0.84 (1 would mean that neighbours
   always have the same median age).
 \item Large homogeneous regions appear as grey meshes: sub-Saharan Africa (light blue nodes, short grey edges),
   Western and Central Europe (dark nodes).
-\item \textbf{The demographic frontiers are few and concentrated.} The largest gaps are around China: Afghanistan--China
-  (21 years of difference in median age), Pakistan--China (18), Tajikistan--China (16), Laos--China, Nepal--China.
-  Others: Morocco--Spain (15, the land borders of Ceuta and Melilla), Laos--Thailand (15), Iraq--Kuwait (15),
-  Greece--Turkey (13).
+\item \textbf{The demographic frontiers are few and concentrated.} Six of the ten largest gaps are on the borders of China:
+  Afghanistan--China (21 years of difference in median age), Pakistan--China (18), Tajikistan--China (17), Nepal--China,
+  Kyrgyzstan--China, Laos--China. Others: Iraq--Kuwait (18), Laos--Thailand (15), Morocco--Spain (15, the land borders of
+  Ceuta and Melilla), Greece--Turkey (14).
 \item Most frontiers separate a country that went through its fertility decline early (China, Thailand, Spain) from a
-  neighbour where it started late or has barely started (Afghanistan, Pakistan, Laos, Morocco).
+  neighbour where it started late or has barely started (Afghanistan, Pakistan, Laos, Morocco). Kuwait is a special
+  case: its median age is raised by immigrant workers of working age, as in Qatar (V3).
 \end{itemize}
 \textbf{Message.} Demographic profiles are spatially continuous; the exceptions are a handful of sharp frontiers,
 most of them on the edges of China.
@@ -34,11 +35,11 @@ most of them on the edges of China.
 \pagetitle{Technical page}
 \textbf{Source data.}
 \begin{itemize}
-\item Nodes: \code{tableau/v4\_kmeans\_2021.csv} (output of V4: group of each country) and the 2021 median age from
-  \code{data/processed/demography.csv}.
-\item Edges: list of land borders by GeoDataSource (\code{data/geo/country\_borders.csv}, pairs of ISO-2 codes,
+\item Nodes: \code{tableau/v4\_kmeans\_2021.csv} (output of V4: group of each country) and the 2021 median age,
+  calculated from the age groups of the course dataset (see V3).
+\item Edges (additional data): list of land borders by GeoDataSource (\code{data/geo/country\_borders.csv}, pairs of ISO-2 codes,
   public on GitHub), restricted in \code{prepare\_data.py} to pairs of countries present in the dataset
-  (\code{data/processed/borders.csv}, 321 pairs, 290 between the 160 countries kept here).
+  (\code{data/processed/borders.csv}, 320 pairs, 290 between the 160 countries kept here).
 \item Positions: country centroids from the Google DSPL country table (\code{data/geo/country\_centroids.csv});
   South Sudan, missing from that table (it predates 2011), was added by hand (7.3\textdegree N, 30.0\textdegree E).
   ISO-2 / ISO-3 matching with \code{pycountry}; care was needed for Namibia, whose ISO-2 code ``NA'' is read as a

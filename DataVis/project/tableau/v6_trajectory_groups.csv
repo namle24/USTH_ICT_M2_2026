@@ -1,5 +1,5 @@
 trajectory,countries,mean_1950,minimum,year_of_minimum,mean_2021,largest
-flat,59,27.4,27.2,2004,27.6,"['India', 'Pakistan', 'Nigeria']"
-falling until ~2010,32,28.5,26.3,2010,27.1,"['Brazil', 'Bangladesh', 'Vietnam']"
-"long low, then rising",33,27.9,26.1,1982,29.8,"['China', 'Indonesia', 'Russia']"
-"early U-turn, strong rise",36,28.1,26.5,1975,31.6,"['United States', 'Japan', 'Germany']"
+flat,53,27.4,27.3,2010,27.6,"['India', 'Pakistan', 'Nigeria']"
+falling until ~2010,37,28.2,26.5,2010,27.1,"['Brazil', 'Bangladesh', 'Mexico']"
+"long low, then rising",22,28.0,25.7,1980,29.6,"['China', 'Russia', 'Turkey']"
+"early U-turn, strong rise",48,27.9,26.7,1976,31.0,"['United States', 'Indonesia', 'Japan']"

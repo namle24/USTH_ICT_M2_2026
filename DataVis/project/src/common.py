@@ -68,7 +68,7 @@ def header(ax, title, subtitle):
 
 
 def source(fig, extra="", y=-0.03):
-    fig.text(0.01, y, "Data: UN World Population Prospects 2024, via Our World in Data. " + extra,
+    fig.text(0.01, y, "Data: Population and Demography Dataset (course files). " + extra,
              color=INK2, fontsize=7)
 
 

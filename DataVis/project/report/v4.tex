@@ -15,17 +15,17 @@ not in the study (under one million inhabitants, or no data, e.g.\ Greenland, We
 \textbf{What the visualization shows.}
 \begin{itemize}
 \item \textbf{Group 1 is almost entirely sub-Saharan Africa} (40 of 42 countries; plus Afghanistan and Yemen):
-  median age 18, 4.5 children per woman, 16\,\% of births to mothers under 20.
-\item \textbf{Group 2 is the middle of the transition} (39 countries: South Asia, Central America, the Andes, Egypt,
-  South Africa): 2.5 children, median age 25, but still 12\,\% of births to teenage mothers.
-\item \textbf{Group 3 is the surprise: North Africa, the Middle East and Central Asia} (16 countries: Iran, Algeria,
-  Morocco, Saudi Arabia, Kazakhstan\dots). Its fertility (2.2) is close to group 2, but births to teenagers are rare
-  (2.4\,\%) and mothers are older on average (30.8 years, more than in group 4): births come late, yet women still
+  median age 19, 4.6 children per woman, 17\,\% of births to mothers under 20.
+\item \textbf{Group 2 is the middle of the transition} (38 countries: South and South-East Asia, Central America, the Andes,
+  Egypt, South Africa): 2.6 children, median age 26, but still 12\,\% of births to teenage mothers.
+\item \textbf{Group 3 is the surprise: North Africa and the Middle East} (16 countries: Iran, Algeria, Morocco,
+  Saudi Arabia, Israel\dots, joined by Kazakhstan, Mongolia and Malaysia). Its fertility (2.3) is close to group 2, but births to teenagers are rare
+  (2.8\,\%) and mothers are older on average (30.9 years, more than in group 4): births come late, yet women still
   have more than two children. A single variable (fertility or median age) would mix this group with group 2.
-\item \textbf{Groups 4 and 5 are both below replacement fertility (1.5 children)} but differ by health and by the
-  timing of births: group 4 (China, United States, Brazil, Russia, Eastern Europe, Vietnam, Thailand) has a life
-  expectancy of 74 years and mothers aged 29 on average; group 5 (Western Europe, Japan, South Korea, Canada, Australia)
-  81 years and 31.8.
+\item \textbf{Groups 4 and 5 are both below replacement fertility (1.6 and 1.5 children)} but differ by health and by the
+  timing of births: group 4 (China, United States, Brazil, Russia, Ukraine, Vietnam, Thailand) has a life
+  expectancy of 74 years and mothers aged 28.6 on average; group 5 (most of Europe, Japan, South Korea, Canada, Australia)
+  81 years and 31.5.
 \item The map is spatially very coherent: the groups form contiguous regions, although no geographic information was
   given to the algorithm. V5 measures this.
 \end{itemize}
@@ -34,7 +34,7 @@ late but still numerous births.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} \code{data/processed/demography.csv} (UN WPP 2024 via Our World in Data, see V1--V3). Country
+\textbf{Source data.} \code{data/processed/demography.csv} (course dataset and calculated indicators, see V1--V3). Country
 outlines: Natural Earth 1:110m (\code{ne\_110m\_admin\_0\_countries.geojson}, public domain), joined on the ISO-3 code;
 country centroids (Google DSPL table) for the Tableau symbol map.
 
@@ -42,7 +42,7 @@ country centroids (Google DSPL table) for the Tableau symbol map.
 \begin{enumerate}
 \item Same selection and standardisation as V3: year 2021, population $\geq 10^6$, 12 variables, z-scores.
 \item Choice of $k$: k-means for $k = 2 \dots 8$ (50 random initialisations each, \code{random\_state=0}),
-  silhouette score of each partition: 0.46, 0.36, 0.29, \textbf{0.32}, 0.31, 0.30, 0.28. $k=2$ is best but only splits
+  silhouette score of each partition: 0.46, 0.37, 0.30, \textbf{0.33}, 0.31, 0.30, 0.29. $k=2$ is best but only splits
   ``young'' from ``old'' (it repeats PC1 of V3); $k=5$ is the next local maximum and gives groups that can be
   interpreted. The silhouette curve is printed next to the map.
 \item k-means with $k=5$; groups renumbered by increasing mean median age so that the number is an order.
