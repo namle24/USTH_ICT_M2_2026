@@ -17,7 +17,8 @@ ex. & answer \\ \midrule
 8 & Age(Leia) = 23, Height(Chewbacca) = 230. For Darth Vader: Height \(>100\) true, Height \(<100\) false, Age \(>40\) true. \\
 9 & \(G\) and \{Leia, Chewbacca\}: Age \([23,204]\), Height \([150,230]\). \{Leia, Han\}: Age \([23,36]\), Height \([150,180]\). \\
 10, 11 & The closure of \{Leia, Chewbacca\} is the top. The closure of \{Leia, Boba Fett\} is \(C_2\) = \{Leia, Luke, Han, Boba Fett\}. \\
-12 & Age \(\le 36\) on \(G\) gives \(C_2\); Height \(\le 180\) on \(C_2\) gives \(C_3\) = \{Leia, Luke, Han\}, Age \([23,36]\), Height \([150,180]\). \\ \midrule
+12 & Age \(\le 36\) on \(G\) gives \(C_2\); Height \(\le 180\) on \(C_2\) gives \(C_3\) = \{Leia, Luke, Han\}, Age \([23,36]\), Height \([150,180]\). The cut at 180 is
+applied by hand: in version 0.5.2 the strategy cuts at the median, Height \(\ge 180\) (\code{lower=True}) or \(\le 172\) (\code{lower=False}). \\ \midrule
 16 & Even(1) = false, Even(8) = true, Composite(4) = true. Even and Composite are both false for 1, both true for 4 and 8. \\
 17 & \{0\} and \{0, 4\}: even, composite, square. \{0, 6\}: even, composite. \(G\): nothing. \(\emptyset\): the five properties. \\
 18, 19 & The closure of \{0, 6\} is \(C_1\) = \{0, 4, 6, 8\}, the closure of \{4\} is \(C_2\) = \{0, 4\}. \\
@@ -40,8 +41,8 @@ Age \(\in[23,36]\) and Height \(\in[150,183]\), a box that also contains Luke an
 characters, and it is the one returned by the quantile strategy on the age (selector Age \(\le 36\)). The recursive
 strategy on the height gives the 16 concepts of Figure~\ref{fig:lat} (middle).
 
-With one two-dimensional description (age, height) a set is described by its convex hull. With the same cuts (on
-age and height), the lattice has 26 concepts instead of 20: a hull can exclude a character that lies
+With one two-dimensional description (age, height) a set is described by its convex hull. Repeating exactly the cuts of
+exercise 14 gives 20 concepts instead of 16; with recursive cuts on both age and height, 26 instead of 20. A hull can exclude a character that lies
 in the box but outside the polygon, so more sets are closed. For example the box of \{Luke, Boba Fett\} contains Han, but the
 segment between them does not. The intents are harder to read (half-planes
 instead of thresholds).
@@ -49,16 +50,16 @@ instead of thresholds).
 \subsection{Boolean data: numbers (exercises 16--23)}
 \code{BooleanDescription} keeps the properties shared by all the numbers of a set. \{0, 6\} gives even and composite, hence
 \(C_1=(\{0,4,6,8\},\ \text{even}\wedge\text{composite})\), whose only proper non-empty sub-concept is
-\(C_2=(\{0,4\},\ \text{even}\wedge\text{composite}\wedge\text{square})\). Classical formal concept analysis and the
-Boolean description with the naive strategy give the same 14 concepts (Figure~\ref{fig:lat}, right).
+\(C_2=(\{0,4\},\ \text{even}\wedge\text{composite}\wedge\text{square})\). For classical formal concept analysis the context is built directly from the lists
+of properties; the Boolean description with the naive strategy gives the same 14 extents (Figure~\ref{fig:lat}, right).
 The numbers have 6 different Boolean profiles; \code{LogicalDescription}, which writes disjunctive clauses, can describe
 every union of these profiles and gives \(2^6=64\) concepts. They are too many to be read, which is why
 larger data need a selective strategy.
 
 \begin{figure}[H]\centering
-\includegraphics[width=5.9cm]{pw3_planets_lattice.pdf}\hfill
-\includegraphics[width=5.5cm]{pw3_starwars_lattice.pdf}\hfill
-\includegraphics[width=5.5cm]{pw3_numbers_lattice.pdf}
+\includegraphics[width=5.4cm]{pw3_planets_lattice.pdf}\hfill
+\includegraphics[width=4.9cm]{pw3_starwars_lattice.pdf}\hfill
+\includegraphics[width=5.1cm]{pw3_numbers_lattice.pdf}
 \caption{Concept lattices of planets (left), starwars (middle) and numbers (right). \#n is the number of objects of a
 concept; only the new objects (green) and predicates of each concept are written; a grey circle is a concept that introduces nothing new.}\label{fig:lat}
 \end{figure}
@@ -67,24 +68,26 @@ concept; only the new objects (green) and predicates of each concept are written
 The description of the whole dataset is sepal length \([4.3,7.9]\), sepal width \([2.0,4.4]\), petal length \([1.0,6.9]\)
 and petal width \([0.1,2.5]\) (cm). The strategy is recursive and selective: among all the cuts ``measurement \(\ge t\)'' and ``measurement \(\le t\)'' it
 keeps the one with the best information gain on the class (\code{Entropy}), while a concept has enough flowers
-(support). With support 45, the value of the GALACTIC iris notebook, it gives 19 concepts. The first cut
-isolates the 50 setosa (Figure~\ref{fig:iris}).
+(support). With support 45, the value of the GALACTIC iris notebook, it gives 19 concepts (Figure~\ref{fig:iris}). The first cut
+isolates the 50 setosa. Three concepts have a single class and their rules are exact: 50 setosa, 47 versicolor and a subset
+of 44 of them; together they cover 97 flowers.
 
 \begin{figure}[!t]\centering
-\includegraphics[height=11.5cm]{pw3_iris_1d.pdf}
+\includegraphics[height=10cm]{pw3_iris_1d.pdf}
 \caption{Concept lattice of iris (one interval per measurement, support 45). \$2: the 50 setosa; \$7: 47 versicolor;
 \$3: the 46 flowers with the largest petals, almost all virginica (45).}\label{fig:iris}
 \end{figure}
 
 \textbf{Computation.} With 2D hulls \code{SelectiveStrategy} did not finish in 50 minutes: GALACTIC keeps every candidate
 cut in an internal lattice completed with all the meets and joins. We wrote \code{greedy\_lattice}, which applies the
-same selection rule but evaluates each candidate separately; on exercise 24 it gives exactly the same lattice.
+same selection rule but evaluates each candidate separately; on exercise 24 it gives exactly the same lattice. It is used for both descriptions in the comparison below.
 
 \textbf{Rules.} The class belongs to the description, so it already filters the objects of a concept. Each rule
 \(D\Rightarrow c\) is therefore checked on the 150 flowers (Table~\ref{tab:iris}, support 40 to reach virginica).
 
 \begin{table}[H]\centering\small
-\caption{Best rule of each class: flowers of the class / flowers satisfying the description.}\label{tab:iris}
+\caption{Iris rules at support 40: flowers of the class / flowers satisfying the description. The first row only sums up the
+1D description; every rule is written in full in the notebook.}\label{tab:iris}
 \begin{tabular}{@{}lllll@{}}
 \toprule
  & setosa & versicolor & virginica (exact) & virginica (largest) \\ \midrule
@@ -94,17 +97,18 @@ main conditions & \(pl\le1.9,\ pw\le0.6\) & \(3.0\le pl\le4.9,\ 1.0\le pw\le1.6\
 \end{tabular}
 \end{table}
 
-(\(pl\), \(pw\): petal length and width in cm; the conditions written are those of the 1D analysis, which also
-bounds the sepals.) The last column takes the largest virginica concept of the 1D analysis (46 flowers): its box
+(\(pl\), \(pw\): petal length and width in cm; the 1D rules also
+bound the sepals.) The last column keeps the same set of flowers in both rows, the largest virginica concept of the 1D analysis (46 flowers): its box
 also contains 2 versicolor, but the convex hulls of the same 46 flowers exclude them: one by
-\(pl\ge 1.5\,sw+0.3\), the other by \(pw\ge 0.14\,sw+1.34\) (\(sw\): sepal width). In 2D the 7 rules are exact and cover
-143 flowers, against 5 exact rules out of 7 and 140 flowers in 1D. The price is about 40 inequalities per rule
+\(pl\ge 1.5\,sw+0.3\), the other by \(pw\ge 0.14\,sw+1.34\) (\(sw\): sepal width). Both analyses select the same 7 sets of flowers. Among the concepts of at least 10 flowers,
+7 rules out of 7 are exact in 2D (143 flowers covered), against 5 out of 7 in 1D (140 flowers). With the smaller concepts too, it is 8 out
+of 8 (143 flowers) against 6 out of 9 (141 flowers). The price is 39 to 49 inequalities for each of the 7 large 2D rules
 instead of 8 thresholds, and 15 minutes of computation instead of one. Such long rules follow these flowers very
 closely, so being exact here does not prove that they generalise better.
 
 \subsection{Lenses (exercises 26--27)}
-Each value of the four attributes becomes a Boolean characteristic. The quantile strategy only applies to numbers, so
-the naive strategy is used inside the selective one. The first cut is the tear production rate: \textbf{the 12 patients with a
+Each value of the four attributes becomes a Boolean characteristic. The statement asks for the quantile strategy, but it only
+applies to numbers: in both exercises the cuts are proposed by the naive strategy and ranked by entropy. The first cut is the tear production rate: \textbf{the 12 patients with a
 reduced rate all have no lenses}. The astigmatism then separates most soft lenses (5 of the 6 other non-astigmatic
 patients) from the hard ones (4 of the 6 astigmatic patients).
 
@@ -128,7 +132,7 @@ hard & astigmatic \(\wedge\) tear normal \(\wedge\) \{myope (3) or young (2)\} \
 \end{tabular}
 \end{table}
 
-\textbf{Exercise 27.} With \code{LogicalDescription} and the same cuts, the same 7 concepts are selected. It gives two exact
+\textbf{Exercise 27.} With \code{LogicalDescription} and the same cuts, \code{greedy\_lattice} selects the same 7 sets of patients. It gives two exact
 rules, \(\neg\)tear normal \(\Rightarrow\) none (12) and tear normal \(\wedge\) astigmatic \(\wedge\) myope \(\Rightarrow\) hard (3),
 which are the two main rules of exercise 26. Negations make 5 characteristics enough instead of 9, but the lattice is bigger (24 concepts against 18) and the intents contain clauses without
 information, such as \(\neg\)young \(\vee\) \(\neg\)pre-presbyopic, true for every patient. On these data the Boolean

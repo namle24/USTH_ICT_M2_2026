@@ -10,7 +10,7 @@ The practical works of the week, as executed Jupyter notebooks, and the report t
 |----|----------|-------|--------------|
 | PW1 | [`pw1_network_graphs.ipynb`](pw1_network_graphs.ipynb) | Graphviz (DOT, engines, attributes), NetworkX, graph of divisors, BFS/DFS trees, graph of the Paris metro | BFS/DFS written by hand and identical to NetworkX; metro read with its 16 lines recovered from the data |
 | PW2 | [`pw2_paths_communities.ipynb`](pw2_paths_communities.ipynb) | Metro coloured by line, degree and graph colouring; Dijkstra; Louvain communities and modularity | 5 colours (optimal: 5-cliques at Châtelet and République); fastest routes with transfers; `my_modularity` = NetworkX = reference 0.6175491898148149; Louvain vs ground truth: groups found up to p_out ≈ 0.35, mean ARI below 0.5 from 0.45 |
-| PW3 | [`pw3_galactic_clustering.ipynb`](pw3_galactic_clustering.ipynb) | GALACTIC 0.5 tutorial: categorical (planets), numerical (starwars), Boolean (numbers) descriptions and strategies; iris and lenses | paper exercises checked with GALACTIC; concept lattices; rules *description ⇒ class* checked on the data: iris (2D hulls: 7 exact rules, 143 of 150 flowers), lenses (9 rules, 24 of 24 patients) |
+| PW3 | [`pw3_galactic_clustering.ipynb`](pw3_galactic_clustering.ipynb) | GALACTIC 0.5 tutorial: categorical (planets), numerical (starwars), Boolean (numbers) descriptions and strategies; iris and lenses | paper exercises checked with GALACTIC; concept lattices; rules *description ⇒ class* checked on the data: iris (2D hulls: 7 exact rules of at least 10 flowers, 143 of 150 flowers), lenses (9 rules, 24 of 24 patients) |
 
 ## Layout
 
@@ -42,10 +42,15 @@ pip install networkx==3.6.1 matplotlib pandas numpy scikit-learn graphviz pydot 
 pip install galactic galactic-algebra-convex galactic-description-category-basic \
     galactic-description-numerical-hull galactic-description-logical-clause \
     galactic-strategy-numerical-quantile galactic-measure-entropy \
+    "galactic-algebra-concept[docs]" "galactic-algebra-kernel[docs]" \
     --extra-index-url https://www.thegalactic.org/pypi/simple/
 ```
 
 and the Graphviz programs (`dot`, `neato`, …): `conda install -c conda-forge graphviz`.
+The two `[docs]` packages contain the drawing of the lattices and of the binary tables (`...renderer`) used by PW3.
+Versions used: `galactic` 0.5.0.2, `galactic-algebra-convex` 0.5.2.0, `galactic-algebra-concept` 0.5.1.3,
+`galactic-algebra-kernel` 0.5.0.2. To check the installation: `dot -V`, then
+`python -c "from galactic.algebras.concept.renderer import ConceptRenderer"`.
 
 Run every notebook from this folder:
 
