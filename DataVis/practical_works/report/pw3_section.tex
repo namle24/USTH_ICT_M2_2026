@@ -2,8 +2,31 @@
 
 A concept is a pair (set of objects, description) that is closed: the description is satisfied by exactly these
 objects. A \emph{description} says how a set of objects is described, a \emph{strategy} proposes how to cut a concept
-into smaller ones. The paper exercises were solved by hand in the notebook, then checked with the closures
+into smaller ones. The paper exercises were solved by hand (Table~\ref{tab:paper}), then checked with the closures
 computed by GALACTIC 0.5.2.
+
+\begin{table}[H]\centering\small
+\caption{Answers to the paper exercises.}\label{tab:paper}
+\begin{tabular}{@{}lp{15.6cm}@{}}
+\toprule
+ex. & answer \\ \midrule
+1 & Size(Jupiter) = giant, Type(Earth) = telluric. For the Earth, ``Size in \{giant\}?'' is false and ``Type in \{gas, telluric\}?'' is true. \\
+2 & \(\delta(G)\): Size \(\in\) \{giant, planet\}, Type \(\in\) \{gas, ice, telluric\}. \(\delta\)(\{Jupiter, Uranus\}): Size = giant, Type \(\in\) \{gas, ice\}. \\
+3, 4 & \{Jupiter, Uranus, Earth\} takes every value: its closure is \(G\), the top concept. The closure of \{Earth\} is \(C_2\) = \{Venus, Earth, Mars\}. \\
+5 & 6 sub-concepts: the three classes of identical planets and their three unions two by two; \(C_2\) is one of them. \\ \midrule
+8 & Age(Leia) = 23, Height(Chewbacca) = 230. For Darth Vader: Height \(>100\) true, Height \(<100\) false, Age \(>40\) true. \\
+9 & \(G\) and \{Leia, Chewbacca\}: Age \([23,204]\), Height \([150,230]\). \{Leia, Han\}: Age \([23,36]\), Height \([150,180]\). \\
+10, 11 & The closure of \{Leia, Chewbacca\} is the top. The closure of \{Leia, Boba Fett\} is \(C_2\) = \{Leia, Luke, Han, Boba Fett\}. \\
+12 & Age \(\le 36\) on \(G\) gives \(C_2\); Height \(\le 180\) on \(C_2\) gives \(C_3\) = \{Leia, Luke, Han\}, Age \([23,36]\), Height \([150,180]\). \\ \midrule
+16 & Even(1) = false, Even(8) = true, Composite(4) = true. Even and Composite are both false for 1, both true for 4 and 8. \\
+17 & \{0\} and \{0, 4\}: even, composite, square. \{0, 6\}: even, composite. \(G\): nothing. \(\emptyset\): the five properties. \\
+18, 19 & The closure of \{0, 6\} is \(C_1\) = \{0, 4, 6, 8\}, the closure of \{4\} is \(C_2\) = \{0, 4\}. \\
+20 & \{0, 4\} gives \(C_2\); \{6, 8\} is not closed (its closure is \(C_1\)), so \(C_2\) is the only sub-concept. \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Three answers differ from the corrections printed in the tutorial: Type(Earth) is \emph{telluric} (``planet'' is its size),
+the upper bound of the age in exercise 11 is 36 (not 34), and \{0, 4\} also shares \emph{square} in exercise 17.
 
 \subsection{Categorical data: planets (exercises 1--7)}
 \code{CategoryDescription} describes a set by the values it takes. From \{Earth\} we get
@@ -19,7 +42,8 @@ strategy on the height gives the 16 concepts of Figure~\ref{fig:lat} (middle).
 
 With one two-dimensional description (age, height) a set is described by its convex hull. With the same cuts (on
 age and height), the lattice has 26 concepts instead of 20: a hull can exclude a character that lies
-in the box but outside the polygon, so more sets are closed. The intents are harder to read (half-planes
+in the box but outside the polygon, so more sets are closed. For example the box of \{Luke, Boba Fett\} contains Han, but the
+segment between them does not. The intents are harder to read (half-planes
 instead of thresholds).
 
 \subsection{Boolean data: numbers (exercises 16--23)}
@@ -28,24 +52,26 @@ instead of thresholds).
 \(C_2=(\{0,4\},\ \text{even}\wedge\text{composite}\wedge\text{square})\). Classical formal concept analysis and the
 Boolean description with the naive strategy give the same 14 concepts (Figure~\ref{fig:lat}, right).
 The numbers have 6 different Boolean profiles; \code{LogicalDescription}, which writes disjunctive clauses, can describe
-every union of these profiles and gives \(2^6=64\) concepts.
+every union of these profiles and gives \(2^6=64\) concepts. They are too many to be read, which is why
+larger data need a selective strategy.
 
 \begin{figure}[H]\centering
-\includegraphics[height=6.6cm]{pw3_planets_lattice.png}\hfill
-\includegraphics[height=6.6cm]{pw3_starwars_lattice.png}\hfill
-\includegraphics[height=6.6cm]{pw3_numbers_lattice.png}
+\includegraphics[width=5.9cm]{pw3_planets_lattice.pdf}\hfill
+\includegraphics[width=5.5cm]{pw3_starwars_lattice.pdf}\hfill
+\includegraphics[width=5.5cm]{pw3_numbers_lattice.pdf}
 \caption{Concept lattices of planets (left), starwars (middle) and numbers (right). \#n is the number of objects of a
-concept; only the new objects (green) and predicates of each concept are written.}\label{fig:lat}
+concept; only the new objects (green) and predicates of each concept are written; a grey circle is a concept that introduces nothing new.}\label{fig:lat}
 \end{figure}
 
 \subsection{Iris (exercises 24--25)}
-The strategy is recursive and selective: among all the cuts ``measurement \(\ge t\)'' and ``measurement \(\le t\)'' it
+The description of the whole dataset is sepal length \([4.3,7.9]\), sepal width \([2.0,4.4]\), petal length \([1.0,6.9]\)
+and petal width \([0.1,2.5]\) (cm). The strategy is recursive and selective: among all the cuts ``measurement \(\ge t\)'' and ``measurement \(\le t\)'' it
 keeps the one with the best information gain on the class (\code{Entropy}), while a concept has enough flowers
 (support). With support 45, the value of the GALACTIC iris notebook, it gives 19 concepts. The first cut
 isolates the 50 setosa (Figure~\ref{fig:iris}).
 
-\begin{figure}[H]\centering
-\includegraphics[height=8.6cm]{pw3_iris_1d.png}
+\begin{figure}[!t]\centering
+\includegraphics[height=11.5cm]{pw3_iris_1d.pdf}
 \caption{Concept lattice of iris (one interval per measurement, support 45). \$2: the 50 setosa; \$7: 47 versicolor;
 \$3: the 46 flowers with the largest petals, almost all virginica (45).}\label{fig:iris}
 \end{figure}
@@ -70,7 +96,8 @@ main conditions & \(pl\le1.9,\ pw\le0.6\) & \(3.0\le pl\le4.9,\ 1.0\le pw\le1.6\
 
 (\(pl\), \(pw\): petal length and width in cm; the conditions written are those of the 1D analysis, which also
 bounds the sepals.) The last column takes the largest virginica concept of the 1D analysis (46 flowers): its box
-also contains 2 versicolor, but the convex hulls of the same 46 flowers exclude them. In 2D the 7 rules are exact and cover
+also contains 2 versicolor, but the convex hulls of the same 46 flowers exclude them: one by
+\(pl\ge 1.5\,sw+0.3\), the other by \(pw\ge 0.14\,sw+1.34\) (\(sw\): sepal width). In 2D the 7 rules are exact and cover
 143 flowers, against 5 exact rules out of 7 and 140 flowers in 1D. The price is about 40 inequalities per rule
 instead of 8 thresholds, and 15 minutes of computation instead of one. Such long rules follow these flowers very
 closely, so being exact here does not prove that they generalise better.
@@ -81,7 +108,11 @@ the naive strategy is used inside the selective one. The first cut is the tear p
 reduced rate all have no lenses}. The astigmatism then separates most soft lenses (5 of the 6 other non-astigmatic
 patients) from the hard ones (4 of the 6 astigmatic patients).
 
-The selective strategy keeps only the best cut of each concept and gives no rule for the soft lenses. With 24 patients
+\textbf{Exercise 26.} No property is shared by the 24 patients, so the Boolean description of the whole dataset is empty. The
+selective strategy gives 18 concepts and three exact rules: tear reduced \(\Rightarrow\) none (12 patients), myope
+\(\wedge\) astigmatic \(\wedge\) tear normal \(\Rightarrow\) hard (3), and presbyopic \(\wedge\) myope \(\wedge\) not astigmatic
+\(\wedge\) tear normal \(\Rightarrow\) none (1). It keeps only the best cut of each concept and gives no rule for the soft
+lenses. With 24 patients
 the whole Boolean lattice can be computed (160 concepts); its 9 most general exact rules cover all the patients
 (Table~\ref{tab:lens}).
 
@@ -97,7 +128,8 @@ hard & astigmatic \(\wedge\) tear normal \(\wedge\) \{myope (3) or young (2)\} \
 \end{tabular}
 \end{table}
 
-With \code{LogicalDescription} and the same cuts, the same 7 concepts are selected. Negations make 5
-characteristics enough instead of 9, but the lattice is bigger (24 concepts against 18) and the intents contain clauses without
+\textbf{Exercise 27.} With \code{LogicalDescription} and the same cuts, the same 7 concepts are selected. It gives two exact
+rules, \(\neg\)tear normal \(\Rightarrow\) none (12) and tear normal \(\wedge\) astigmatic \(\wedge\) myope \(\Rightarrow\) hard (3),
+which are the two main rules of exercise 26. Negations make 5 characteristics enough instead of 9, but the lattice is bigger (24 concepts against 18) and the intents contain clauses without
 information, such as \(\neg\)young \(\vee\) \(\neg\)pre-presbyopic, true for every patient. On these data the Boolean
 description is the most readable.
