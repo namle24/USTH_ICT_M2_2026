@@ -75,7 +75,7 @@ DataVis/project/
 ## Data
 
 All the demographic data comes from the **Population_and_Demography_Dataset** given with the course,
-kept unchanged in `data/course/` (255 countries and regions, 1950–2021):
+kept unchanged in `data/course/` (254 countries and regions, 1950–2021):
 
 | File `population-and-demography_….csv` | Content | Used |
 |---|---|---|
