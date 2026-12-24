@@ -4,14 +4,14 @@
 \vizhead{V2}{The U-turn of the mother's age at birth}{Bases -- Tableau (connected scatter plot)}
 
 \pagetitle{Information page}
-\begin{center}\includegraphics[width=0.93\linewidth]{../figures/v2_mother_age.png}\end{center}
+\begin{center}\includegraphics[width=0.93\linewidth]{../figures/tableau_v2.png}\end{center}
 
 \textbf{Data shown.} Six countries chosen to cover the range of situations (South Korea, France, United States, China,
 Vietnam, Nigeria), one point per country and per year from 1950 to 2021, joined in time order.
 $x$ = total fertility rate (children per woman), axis reversed so that time runs mostly from left to right;
 $y$ = mean age of the mother at birth, \emph{computed} from the dataset's births by age of the mother (nine 5-year
 groups 10--14 \dots{} 50--54): $\bar a = \sum_g B_g\, m_g / \sum_g B_g$, with $B_g$ the births to mothers of group $g$
-and $m_g$ its mid-point (12.5, 17.5, \dots, 52.5). Circles mark 1950, squares 2021.
+and $m_g$ its mid-point (12.5, 17.5, \dots, 52.5). The labels mark 1950 and 2021.
 
 \textbf{What the visualization shows.}
 \begin{itemize}
@@ -20,7 +20,7 @@ and $m_g$ its mid-point (12.5, 17.5, \dots, 52.5). Circles mark 1950, squares 20
   32.7 in 2021, the oldest of the six.
 \item \textbf{The turn happens at about two children per woman.} The lowest mean age is reached at a fertility rate of
   1.78 (United States 1975), 1.94 (China 1991), 1.95 (France 1975), 1.96 (South Korea 1984) and 2.11 (Vietnam 1999): the
-  grey band. The turn came 16 years later in China and 24 years later in Vietnam than in France and the United States, but
+  interval between the two grey lines. The turn came 16 years later in China and 24 years later in Vietnam than in France and the United States, but
   at almost the same fertility level.
 \item \textbf{Why a U.} With six children per woman, many births are fourth or fifth children born to mothers
   in their late thirties, which keeps the mean age high. When families get smaller, these late births disappear first
@@ -57,15 +57,15 @@ country and year in \code{src/prepare\_data.py}.
 share\_births\_under20, share\_births\_35plus). The year of the minimum of the mean age and the fertility at that year
 are computed in the same script and printed (they are the numbers quoted on page 1).
 
-\textbf{Tableau.} Workbook \code{tableau/v2\_mother\_age.twb}:
+\textbf{Tableau.} Packaged workbook \code{tableau/v2\_mother\_age.twbx}: it contains the data as a Tableau extract, so it opens
+alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
 \begin{itemize}
 \item Columns \code{AVG(fertility\_rate)}, Rows \code{AVG(mean\_age\_mother)}, Marks \emph{Line}, Color
-  \code{country}, Detail \code{year}.
-\item To finish in Tableau: put \code{year} on \emph{Path} (so that the line follows time and not the $x$ value),
-  reverse the $x$ axis (Edit axis $\rightarrow$ Reversed), and add a reference band from 1.75 to 2.15 on $x$.
+  \code{country}; \code{year} on \emph{Path}, so that the line follows time and not the $x$ value.
+\item The $x$ axis is reversed (Edit axis $\rightarrow$ Reversed); two constant reference lines at 1.75 and 2.15 on $x$.
+\item Label: calculated field \code{end label}, empty except in 1950 (the year) and 2021 (country and year).
 \end{itemize}
-The figure on page 1 is rendered with matplotlib from the same CSV: \code{ax.plot} in time order, markers for 1950 and
-2021, \code{axvspan} for the band, inverted $x$ axis, labels at the 2021 point.
+The figure on page 1 is a capture of this dashboard.
 
 \textbf{Design choices.}
 \begin{itemize}

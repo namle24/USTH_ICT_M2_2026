@@ -5,3 +5,6 @@ report/*.fls
 report/*.log
 report/*.out
 galactic/*.log
+
+# Tableau recovery files
+*.twbr

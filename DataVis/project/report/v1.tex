@@ -4,7 +4,7 @@
 \vizhead{V1}{Population ageing by continent, 1950--2021}{Bases -- Tableau (line chart)}
 
 \pagetitle{Information page}
-\begin{center}\includegraphics[width=0.97\linewidth]{../figures/v1_ageing_by_continent.png}\end{center}
+\begin{center}\includegraphics[width=0.97\linewidth]{../figures/tableau_v1.png}\end{center}
 
 \textbf{Data shown.} For each continent and each year from 1950 to 2021, the share of the population aged 65 and over:
 the number of people aged 65+ in all countries of the continent divided by the total population of these countries
@@ -50,18 +50,17 @@ Additional data: the continent and ISO-3 code of each country (Our World in Data
   columns continent, year, population\_total, pop\_65plus, share\_65plus, share\_under15).
 \end{enumerate}
 
-\textbf{Tableau.} Workbook \code{tableau/v1\_ageing\_by\_continent.twb}, connected to the CSV above (text file
-connection, relative path, so the CSV must stay next to the workbook).
+\textbf{Tableau.} Packaged workbook \code{tableau/v1\_ageing\_by\_continent.twbx}: it contains the data as a Tableau extract, so it opens
+alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
 \begin{itemize}
-\item Columns: \code{YEAR(year)} as a continuous dimension; Rows: \code{AVG(share\_65plus)} (one value per
+\item Columns: \code{year}, continuous; Rows: \code{AVG(share\_65plus)} (one value per
   continent and year, so AVG = the value itself).
-\item Marks: \emph{Line}; Color: \code{continent}.
-\item To finish in Tableau: Label $\rightarrow$ \emph{line ends}, so that each line is named directly, and a title
-  that states the finding.
+\item Marks: \emph{Line}; Color: \code{continent}, with one fixed colour per continent.
+\item Label: calculated field \code{end label}, which is empty except in 2021, where it returns the name of the
+  continent and its value. Asia and South America both end at 9.4\,\%, so they share one label.
+\item The $x$ axis is extended after 2021 only to leave room for these labels. Dashboard of $1400\times800$ pixels.
 \end{itemize}
-The figure on the information page is the same chart rendered with matplotlib from the same CSV
-(so that the report can be rebuilt without Tableau): end labels with the 2021 value, a dot at the last point,
-no legend (the lines are named), light grid.
+The figure on the information page is a capture of this dashboard.
 
 \textbf{Design choices.}
 \begin{itemize}

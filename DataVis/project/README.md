@@ -54,7 +54,7 @@ DataVis/project/
 │   ├── download_data.py     downloads data/geo (optional, the files are already here)
 │   ├── prepare_data.py      builds data/processed/ from the course dataset
 │   ├── common.py            paths, palette, loading, figure helpers, world map
-│   ├── tableau_twb.py       writes the Tableau workbooks (.twb)
+│   ├── tableau_twb.py       writes the Tableau workbooks (.twbx)
 │   ├── v1_ageing.py         V1
 │   ├── v2_mother_age.py     V2
 │   ├── v3_pca.py            V3
@@ -64,7 +64,7 @@ DataVis/project/
 │   ├── galactic_lattice.py  V7, V8: runs Galactic and exports the lattice
 │   └── draw_lattice.py      V7, V8: simplifies and draws the lattice
 ├── figures/                 PNG figures included in the PDFs
-├── tableau/                 data extracts (CSV) and Tableau workbooks (.twb), network export (.gexf)
+├── tableau/                 data extracts (CSV) and Tableau workbooks (.twbx), network export (.gexf)
 ├── galactic/                Galactic inputs and outputs (items, concepts, cover relation, drawn concepts, logs)
 └── report/
     ├── preamble.tex         shared LaTeX layout (header with the student name, page numbering)
@@ -178,20 +178,18 @@ V7 and V8 explain this simplification.
 
 ## Tableau
 
-For each Tableau visualization (V1, V2, V3, V4, V6), `tableau/` holds two files:
+For each Tableau visualization (V1, V2, V3, V4, V6), `tableau/` holds:
 
-- the data extract (`*.csv`), produced by the Python script;
-- a workbook (`*.twb`) connected to it by a relative path, with the shelves already set (Columns,
-  Rows, mark type, Color, Detail).
+- a packaged workbook (`*.twbx`), with its data inside as a Tableau extract, so it opens alone;
+- the same data as CSV (`*.csv`), produced by the Python script.
 
-To open a workbook:
+Open the `.twbx` with Tableau Desktop or Tableau Public; the last tab (V1, V2...) is the dashboard shown in the
+PDF. The workbooks were opened and captured with Tableau Public 2025.1. The map of V4 needs an internet connection
+for its grey background.
 
-1. Keep the CSV next to its `.twb`.
-2. Open the `.twb` with Tableau Desktop or Tableau Public.
-3. Follow the formatting steps (labels, titles, colours) listed on the technical page of the PDF.
-
-The figures in the PDFs are drawn with matplotlib from the same extracts and the same encodings, so that
-the report can be rebuilt without Tableau.
+The PDFs use the Tableau captures (`figures/tableau_v*.png`). The scripts also draw each chart with matplotlib
+(`figures/v*.png`), from the same data, as a check that does not need Tableau. After a change of the data, the
+captures must be taken again by hand.
 
 `tableau/v5_borders_network.gexf` is the border network of V5. It can be opened in Gephi.
 

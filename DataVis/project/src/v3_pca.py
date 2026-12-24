@@ -9,7 +9,7 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
 from common import CONT_COLOR, CONTINENTS, INK, INK2, LABELS, PROFILE, TAB, header, load, save, source, style
-from tableau_twb import write_twb
+from tableau_twb import Sheet, Source, write_twbx
 
 YEAR, MIN_POP = 2021, 1e6
 LABEL_POS = {"United Arab Emirates": (-4, -7), "Qatar": (-4, -7), "Niger": (-4, -8), "United States": (7, 4)}  # avoid overlaps
@@ -28,9 +28,34 @@ load_ = pd.DataFrame(pca.components_[:2].T, index=PROFILE, columns=["PC1", "PC2"
 out = d[["country", "code", "continent", "population", "PC1", "PC2", *PROFILE]]
 out.to_csv(TAB / "v3_pca_2021.csv", index=False, float_format="%.4g")
 load_.round(3).to_csv(TAB / "v3_pca_loadings.csv")
-write_twb(TAB / "v3_pca_2021.twb", "v3_pca_2021.csv", out, "PCA 2021", cols="PC1", rows="PC2",
-          mark="Circle", color="continent", detail=["country"], cols_agg="avg", rows_agg="avg",
-          title=f"PCA of the 2021 demographic profile (PC1 {var[0]:.0%}, PC2 {var[1]:.0%} of the variance)")
+NAMED = ["Japan", "Niger", "South Korea", "Vietnam", "Nigeria", "India", "China", "United States",
+         "Brazil", "Germany", "Qatar", "United Arab Emirates", "Bangladesh", "Ukraine"]
+src = Source("v3_pca_2021.csv", out, colors={"continent": CONT_COLOR}, calcs={
+    "label": ("string", "IF " + " OR ".join(f'[country] = "{n}"' for n in NAMED)
+              + ' THEN (IF [country] = "United Arab Emirates" THEN "UAE" ELSE [country] END) END'),
+    "size": ("real", "SQRT([population])")})
+sh = Sheet("PCA 2021", src, "One axis summarises most of the demographic diversity of the world",
+           f"PCA of 12 standardised variables, {len(d)} countries with 1M+ inhabitants, {YEAR} (size = population)")
+x, y, color = sh.f("PC1", "avg"), sh.f("PC2", "avg"), sh.f("continent")
+sh.cols, sh.rows = x, y
+sh.axis_opt(x, "cols", f"PC1 ({var[0]:.0%} of the variance):  younger, more fertile  <->  older")
+sh.axis_opt(y, "rows", f"PC2 ({var[1]:.0%})")
+sh.pane("Circle", [("color", color), ("size", sh.f("size", "sum")), ("lod", sh.f("country")),
+                   ("text", sh.f("label", "attr"))], labels={"mark-labels-cull": "false"}, size=1.6)
+bars = load_.rename_axis("variable").reset_index().round(3)
+bars["variable"] = bars["variable"].map({**LABELS, "share_births_under20": "births < 20", "share_births_20_34": "births 20-34",
+                                          "share_births_35plus": "births 35+", "mean_age_mother": "age of mother"})
+sl = Sheet("Loadings", Source("v3_pca_loadings.csv", bars), "What each axis measures", "loadings (births: % by age of mother)")
+v, p1, p2 = sl.f("variable"), sl.f("PC1", "avg"), sl.f("PC2", "avg")
+sl.rows, sl.cols = v, f"({p1} + {p2})"
+sl.sort_by(v, p1)
+sl.axis_opt(p1, "cols", "PC1")
+sl.axis_opt(p2, "cols", "PC2")
+sl.pane("Bar", style=[("mark-color", "#257de0")])
+write_twbx(TAB / "v3_pca_2021.twbx", [sh, sl],
+           dict(name="V3", size=(1400, 800), zones=[(sh.name, "", 0, 0, 64000, 100000),
+                (sl.name, "", 64000, 0, 36000, 76000),
+                (sh.name, f" pane-specification-id='0' param='{color}' type-v2='color'", 64000, 76000, 36000, 24000)]))
 
 style()
 fig, (ax, axl) = plt.subplots(1, 2, figsize=(10, 4.9), gridspec_kw={"width_ratios": [2.3, 1], "wspace": 0.55})

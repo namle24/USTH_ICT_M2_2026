@@ -2,7 +2,7 @@
 import matplotlib.pyplot as plt
 
 from common import CONT_COLOR, CONTINENTS, INK, POP_AGES, TAB, header, load, save, source, style
-from tableau_twb import write_twb
+from tableau_twb import Sheet, Source, write_twbx
 
 d = load()
 pop_cols = [f"pop_{a}" for a in POP_AGES]
@@ -12,9 +12,24 @@ g["share_65plus"] = (100 * g["pop_65plus"] / g["population_total"]).round(2)
 g["share_under15"] = (100 * (g["pop_0_4"] + g["pop_5_14"]) / g["population_total"]).round(2)
 out = g[["continent", "year", "population_total", "pop_65plus", "share_65plus", "share_under15"]]
 out.to_csv(TAB / "v1_ageing_by_continent.csv", index=False)
-write_twb(TAB / "v1_ageing_by_continent.twb", "v1_ageing_by_continent.csv", out, "Ageing by continent",
-          cols="year", rows="share_65plus", mark="Line", color="continent", cols_agg=None, rows_agg="avg",
-          title="Share of the population aged 65 and over, by continent, 1950-2021")
+# Tableau: the 2021 value is written at the end of each line (Asia and South America both end at 9.4 %)
+tenths = "INT(ROUND([share_65plus] * 10))"
+src = Source("v1_ageing_by_continent.csv", out, colors={"continent": CONT_COLOR}, calcs={"end label": ("string", (
+    'IF [year] = 2021 THEN (IF [continent] = "Asia" THEN "Asia, South America" '
+    'ELSEIF [continent] <> "South America" THEN [continent] END) '
+    f'+ "  " + STR(INT({tenths} / 10)) + "." + STR({tenths} % 10) + " %" END'))})
+sh = Sheet("Ageing by continent", src, "Europe has aged fastest; Africa has not aged at all",
+           "Share of the population aged 65 and over, by continent (population-weighted), 1950-2021")
+x, y, color = sh.f("year"), sh.f("share_65plus", "avg"), sh.f("continent")
+sh.cols, sh.rows = x, y
+sh.axis_opt(x, "cols", "year", 1950, 2040)
+sh.axis_opt(y, "rows", "population aged 65+ (% of total)", 0, 21)
+sh.pane("Line", [("color", color), ("text", sh.f("end label", "attr"))],
+        labels={"mark-labels-mode": "all", "mark-labels-cull": "false"},
+        align={"text-align": "right", "vertical-align": "center"})
+write_twbx(TAB / "v1_ageing_by_continent.twbx", [sh],
+           dict(name="V1", size=(1400, 800), zones=[(sh.name, "", 0, 0, 86000, 100000),
+                (sh.name, f" pane-specification-id='0' param='{color}' type-v2='color'", 86000, 0, 14000, 100000)]))
 
 style()
 fig, ax = plt.subplots(figsize=(7.2, 4.2))

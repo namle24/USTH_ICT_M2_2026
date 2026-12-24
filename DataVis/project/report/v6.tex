@@ -4,13 +4,13 @@
 \vizhead{V6}{Four trajectories of the age of mothers, 1950--2021}{Advanced -- clustering (hierarchical, of time series) and Tableau}
 
 \pagetitle{Information page}
-\begin{center}\includegraphics[width=\linewidth]{../figures/v6_trajectories.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../figures/tableau_v6.png}\end{center}
 
 \textbf{Data shown.} For each of the 160 countries with at least one million inhabitants, the yearly series of the
 mean age of mothers at birth from 1950 to 2021 (72 values, computed from births by age of mother, see V2). The
 countries are grouped by the \emph{shape} of their series into four clusters; each panel shows one cluster: one thin
-grey line per country and, in colour, the mean curve of the cluster. Under each curve: the three most populous members
-and the continents most represented.
+grey line per country and, in colour, the mean curve of the cluster. The number of countries is given above each panel;
+the examples below are the most populous members.
 
 \textbf{What the visualization shows.}
 \begin{itemize}
@@ -58,10 +58,12 @@ a complete series 1950--2021 (no missing year).
   fertility\_rate, trajectory, code, continent; 11\,520 rows) and \code{v6\_trajectory\_groups.csv} (summary).
 \end{enumerate}
 
-\textbf{Tableau.} Workbook \code{tableau/v6\_trajectories.twb}: Columns \code{year}, Rows
-\code{AVG(mean\_age\_mother)}, Marks \emph{Line}, Color \code{trajectory}, Detail \code{country}. To get the small
-multiples of page 1: drag \code{trajectory} to Columns (one pane per cluster), set the line colour to light grey and
-add a reference line / second layer with the average per cluster.
+\textbf{Tableau.} Packaged workbook \code{tableau/v6\_trajectories.twbx}: it contains the data as a Tableau extract, so it opens
+alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
+Columns: \code{cluster} (name and number of countries, calculated field) then \code{year}; Rows:
+\code{AVG(mean\_age\_mother)} twice, on a dual synchronised axis. First layer: \emph{Line}, light grey, \code{country}
+on Detail (one line per country). Second layer: thicker \emph{Line}, \code{cluster} on Color and no country, so AVG is the
+mean of the cluster. The figure on page 1 is a capture of the dashboard.
 
 \textbf{Design choices.}
 \begin{itemize}

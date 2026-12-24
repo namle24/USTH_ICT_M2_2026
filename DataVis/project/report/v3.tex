@@ -4,14 +4,14 @@
 \vizhead{V3}{A map of demographic profiles: PCA of 160 countries in 2021}{Bases -- dimensionality reduction (PCA) and Tableau}
 
 \pagetitle{Information page}
-\begin{center}\includegraphics[width=\linewidth]{../figures/v3_pca_2021.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../figures/tableau_v3.png}\end{center}
 
 \textbf{Data shown.} The 160 countries with at least one million inhabitants in 2021 (smaller territories are left
 out so that micro-states do not weigh as much as China). Each country is described by 12 variables of its 2021
 demographic profile: the share of the population in each of the 5 age groups (0--4, 5--14, 15--24, 25--64, 65+), the
 share of births to mothers under 20, 20--34 and 35+, the mean age of mothers at birth, the fertility rate, life
 expectancy at birth and the median age. The left panel places each country on the first two principal components
-(dot size = population, colour = continent); the right panel shows the weight (loading) of each variable on each axis.
+(dot area grows with population, colour = continent); the right panel shows the weight (loading) of each variable on each axis.
 
 \textbf{What the visualization shows.}
 \begin{itemize}
@@ -63,10 +63,13 @@ Main loadings: PC1 $+0.33$ median age, $+0.31$ share aged 25--64, $+0.31$ life e
 $-0.32$ share aged 0--4, $-0.30$ fertility; PC2 $+0.62$ share of births to mothers 20--34, $-0.62$ share of births to
 mothers 35+, $-0.38$ mean age of mothers.
 
-\textbf{Tableau.} Workbook \code{tableau/v3\_pca\_2021.twb}: Columns \code{AVG(PC1)}, Rows \code{AVG(PC2)}, Marks
-\emph{Circle}, Color \code{continent}, Detail \code{country} (one mark per country; the tooltip shows the name). To
-finish in Tableau: Size \code{SUM(population)}, and a second sheet with the loadings (bar chart) on a dashboard.
-The figure on page 1 is rendered with matplotlib from the same files.
+\textbf{Tableau.} Packaged workbook \code{tableau/v3\_pca\_2021.twbx}: it contains the data as a Tableau extract, so it opens
+alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
+Sheet 1: Columns \code{AVG(PC1)}, Rows \code{AVG(PC2)}, Marks \emph{Circle}, Color \code{continent}, Detail
+\code{country}, Size \code{SQRT(population)} (the square root keeps small countries visible next to China and India),
+Label: a calculated field that returns the name of 14 countries only. Sheet 2: Rows \code{variable}, sorted by PC1;
+Columns \code{AVG(PC1)} and \code{AVG(PC2)}; Marks \emph{Bar}. The two sheets are placed on one dashboard; the figure
+on page 1 is a capture of it.
 
 \textbf{Design choices.}
 \begin{itemize}
@@ -75,7 +78,7 @@ The figure on page 1 is rendered with matplotlib from the same files.
 \item The axis titles give the share of variance, so the reader knows PC2 is much less important than PC1.
 \item Only 14 countries are labelled (the largest and the extremes) to avoid overlapping labels; all others are
   available in the Tableau tooltip and in the CSV.
-\item Same continent colours as V1 (validated palette); the legend is placed under the plot so it does not hide points.
+\item Same continent colours as V1 (validated palette); the legend is placed outside the plot so it does not hide points.
 \end{itemize}
 
 \textbf{Limits.} The shares are not independent (the five age shares sum to 100\,\%), which is one reason why PC1

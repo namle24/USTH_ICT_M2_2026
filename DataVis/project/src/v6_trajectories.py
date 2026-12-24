@@ -10,7 +10,7 @@ from scipy.cluster.hierarchy import fcluster, linkage
 from sklearn.metrics import silhouette_score
 
 from common import CONT_COLOR, INK, INK2, TAB, load, save, source, style
-from tableau_twb import write_twb
+from tableau_twb import Sheet, Source, write_twbx
 
 K = 4
 d = load(min_pop=1e6)
@@ -38,9 +38,21 @@ long = d[d.country.isin(wide.index)][["country", "year", "mean_age_mother", "fer
 long["trajectory"] = long.country.map(dict(zip(wide.index, (names[c] for c in lab))))
 long = long.merge(meta, left_on="country", right_index=True)
 long.to_csv(TAB / "v6_trajectories.csv", index=False, float_format="%.4g")
-write_twb(TAB / "v6_trajectories.twb", "v6_trajectories.csv", long, "Trajectories", cols="year",
-          rows="mean_age_mother", mark="Line", color="trajectory", detail=["country"], cols_agg=None,
-          rows_agg="avg", title="Mean age of mothers at birth, 1950-2021, coloured by trajectory cluster")
+counts = {f"{t} ({(lab == c).sum()})": COLORS[t] for t in ORDER for c, n in names.items() if n == t}
+src = Source("v6_trajectories.csv", long, colors={"cluster": counts}, calcs={"cluster": ("string",
+             '[trajectory] + " (" + STR({FIXED [trajectory] : COUNTD([country])}) + ")"')})
+sh = Sheet("Trajectories", src, "Four ways the age of mothers has moved since 1950",
+           "Hierarchical clustering (Ward) of the shape of 160 national trajectories; grey: each country, colour: group mean")
+cl, x, y = sh.f("cluster"), sh.f("year"), sh.f("mean_age_mother", "avg")
+sh.cols, sh.rows = f"({cl} / {x})", f"({y} + {y})"  # two layers on a dual, synchronised axis
+sh.sort_manual(cl, list(counts))
+sh.axis_opt(x, "cols", "year", 1950, 2021)
+sh.axis_opt(y, "rows", "mean age of the mother at birth (years)", 22, 36, dual=True)
+sh.pane("Line", [("lod", sh.f("country"))], style=[("mark-color", "#cfcfcf")], size=0.3,
+        attrs=f" id='1' y-axis-name='{y}'")
+sh.pane("Line", [("color", cl)], size=1.5, attrs=f" id='2' y-axis-name='{y}' y-index='1'")
+write_twbx(TAB / "v6_trajectories.twbx", [sh],
+           dict(name="V6", size=(1400, 700), zones=[(sh.name, "", 0, 0, 100000, 100000)]))
 
 style()
 fig, axes = plt.subplots(1, 4, figsize=(11, 3.9), sharey=True)

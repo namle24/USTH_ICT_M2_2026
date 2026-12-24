@@ -12,7 +12,7 @@ from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
 from common import INK, INK2, PROFILE, TAB, header, load, save, source, style, world_map
-from tableau_twb import write_twb
+from tableau_twb import Sheet, Source, write_twbx
 
 K = 5
 RAMP = ["#b6d5f8", "#6aabf1", "#257de0", "#1757ac", "#0e3d7e"]  # sequential blue, light = young
@@ -34,9 +34,37 @@ prof.to_csv(TAB / "v4_kmeans_profiles.csv")
 
 out = d[["country", "code", "continent", "latitude", "longitude", "population", "cluster", "cluster_name", *PROFILE]]
 out.to_csv(TAB / "v4_kmeans_2021.csv", index=False, float_format="%.4g")
-write_twb(TAB / "v4_kmeans_2021.twb", "v4_kmeans_2021.csv", out, "k-means map", cols="longitude", rows="latitude",
-          mark="Circle", color="cluster_name", detail=["country"], cols_agg="avg", rows_agg="avg",
-          title="k-means (k = 5) on the 2021 demographic profile: one dot per country at its centroid")
+group = '[cluster_name] + " (" + STR({FIXED [cluster_name] : COUNTD([country])}) + ")"'
+src = Source("v4_kmeans_2021.csv", out, calcs={"group": ("string", group)}, geo={"code": "[Country].[ISO3166_3]"},
+             colors={"group": {f"group {c} ({n})": RAMP[c - 1] for c, n in prof.countries.items()}})
+sh = Sheet("k-means map", src, "Five demographic groups; North Africa and the Middle East form one of their own",
+           "k-means (k = 5) on 12 standardised variables, 160 countries with 1M+ inhabitants, 2021 (light grey: not clustered)")
+sh.map = True
+sh.cols, sh.rows = f"[{src.id}].[Longitude (generated)]", f"[{src.id}].[Latitude (generated)]"
+sh.pane("Multipolygon", [("color", sh.f("group")), ("lod", sh.f("code")), ("lod", sh.f("country")),
+                         ("geometry", f"[{src.id}].[Geometry (generated)]")],
+        style=[("has-stroke", "true"), ("stroke-color", "#ffffff"), ("mark-transparency", "255")])
+sp = Sheet("Group profiles", src, "Mean profile of each group (number of countries)", title_size=15)
+g_ = sp.f("group")
+shown = {"median_age": "median age", "fertility_rate": "children / woman", "life_expectancy": "life expectancy",
+         "share_pop_65plus": "% aged 65+", "share_births_under20": "% births, mother < 20"}
+refs = {sp.f(m, "avg"): t for m, t in shown.items()}
+sp.rows, sp.cols = g_, "(" + " + ".join(refs) + ")"
+for r, t in refs.items():
+    sp.axis_opt(r, "cols", t)
+sp.formats = dict.fromkeys(refs, "n0.0")
+sp.pane("Bar", [("color", g_)], labels={"mark-labels-cull": "false"})
+sil = pd.DataFrame({"k": list(scores), "silhouette": [round(v, 3) for v in scores.values()]})
+sil.to_csv(TAB / "v4_silhouette.csv", index=False)
+sk = Sheet("Silhouette", Source("v4_silhouette.csv", sil), "Silhouette by k", title_size=15)
+kx, ky = sk.f("k"), sk.f("silhouette", "avg")
+sk.cols, sk.rows = kx, ky
+sk.axis_opt(kx, "cols", "number of groups k")
+sk.axis_opt(ky, "rows", "")
+sk.pane("Line", style=[("mark-color", INK2), ("mark-markers-mode", "all")])
+write_twbx(TAB / "v4_kmeans_2021.twbx", [sh, sp, sk],
+           dict(name="V4", size=(1400, 900), zones=[(sh.name, "", 0, 0, 100000, 66000),
+                (sp.name, "", 0, 66000, 80000, 34000), (sk.name, "", 80000, 66000, 20000, 34000)]))
 
 style()
 fig = plt.figure(figsize=(10, 5.6))

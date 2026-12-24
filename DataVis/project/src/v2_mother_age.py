@@ -5,7 +5,7 @@ Connected scatter: x = fertility rate (children per woman), y = mean age of the 
 import matplotlib.pyplot as plt
 
 from common import INK, INK2, TAB, header, load, save, source, style
-from tableau_twb import write_twb
+from tableau_twb import Sheet, Source, write_twbx
 
 COUNTRIES = ["South Korea", "France", "United States", "China", "Vietnam", "Nigeria"]
 COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
@@ -14,10 +14,23 @@ d = load()
 s = d[d.country.isin(COUNTRIES)][["country", "year", "fertility_rate", "mean_age_mother",
                                    "share_births_under20", "share_births_35plus"]].round(3)
 s.to_csv(TAB / "v2_mother_age.csv", index=False)
-write_twb(TAB / "v2_mother_age.twb", "v2_mother_age.csv", s, "Mother age vs fertility",
-          cols="fertility_rate", rows="mean_age_mother", mark="Line", color="country", detail=["year"],
-          cols_agg="avg", rows_agg="avg",
-          title="Mean age of the mother at birth against the fertility rate, 1950-2021 (put YEAR on Path)")
+src = Source("v2_mother_age.csv", s, colors={"country": dict(zip(COUNTRIES, COLORS))}, calcs={"end label": ("string", (
+    'IF [year] = 2021 THEN (IF [country] = "United States" THEN "USA" ELSE [country] END) + " 2021" '
+    'ELSEIF [year] = 1950 THEN "1950" END'))})
+sh = Sheet("Mother age vs fertility", src, "As fertility falls, mothers first get younger, then older",
+           "Mean age of the mother at birth vs. fertility rate, one point per year 1950-2021 "
+           "(grey lines: 1.75 and 2.15 children)")
+x, y, color = sh.f("fertility_rate", "avg"), sh.f("mean_age_mother", "avg"), sh.f("country")
+sh.cols, sh.rows = x, y
+sh.axis_opt(x, "cols", "fertility rate (children per woman), axis reversed", -0.4, 7.8, reverse=True)
+sh.axis_opt(y, "rows", "mean age of the mother at birth (years)", 24, 34)
+sh.pane("Line", [("color", color), ("path", sh.f("year", kind="ok")), ("text", sh.f("end label", "attr"))],
+        labels={"mark-labels-mode": "all", "mark-labels-cull": "false"},
+        align={"text-align": "right", "vertical-align": "center"},
+        lines=[sh.constant_line(x, 1.75, 0), sh.constant_line(x, 2.15, 1)])
+write_twbx(TAB / "v2_mother_age.twbx", [sh],
+           dict(name="V2", size=(1400, 800), zones=[(sh.name, "", 0, 0, 86000, 100000),
+                (sh.name, f" pane-specification-id='0' param='{color}' type-v2='color'", 86000, 0, 14000, 100000)]))
 
 style()
 fig, ax = plt.subplots(figsize=(7.2, 4.6))

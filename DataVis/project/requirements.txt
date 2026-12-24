@@ -9,6 +9,7 @@ matplotlib==3.11.2
 networkx==3.6.1
 pycountry==26.2.16
 beautifulsoup4==4.15.0
+tableauhyperapi==0.0.27579
 
 # Galactic (V7, V8)
 galactic-algebra-concept==0.5.1.3
