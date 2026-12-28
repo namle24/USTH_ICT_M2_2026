@@ -6,72 +6,52 @@
 \pagetitle{Information page}
 \begin{center}\includegraphics[width=0.97\linewidth]{../figures/tableau_v1.png}\end{center}
 
-\textbf{Data shown.} For each continent and each year from 1950 to 2021, the share of the population aged 65 and over:
-the number of people aged 65+ in all countries of the continent divided by the total population of these countries
-(sum of the five age groups 0--4, 5--14, 15--24, 25--64, 65+). The share is therefore weighted by population: China
-weighs more than Mongolia. 235 countries and territories are included (every entry of the dataset with an ISO-3 country
-code; regional aggregates such as ``World'' or ``High-income countries'' are excluded so that nobody is counted twice).
-Continents follow the Our World in Data definition (6 continents).
+\textbf{Question.} How fast has each continent aged since 1950?
 
-\textbf{What the visualization shows.}
+\textbf{Data.} Share of the population aged 65 and over, for each continent and each year from 1950 to 2021. It is the
+number of people aged 65+ in the continent divided by its total population, so large countries weigh more. The figure
+covers 235 countries and territories, in the 6 continents of Our World in Data.
+
+\textbf{Results.}
 \begin{itemize}
-\item \textbf{Europe is the oldest continent and has aged the fastest}: 7.9\,\% of Europeans were 65 or older in 1950,
-  19.4\,\% in 2021, about one person in five.
-\item \textbf{Africa has not aged at all}: 3.3\,\% in 1950, 3.5\,\% in 2021. Its line is flat for 70 years, because
-  fertility stayed high and each generation is larger than the previous one.
-\item \textbf{Asia and South America started ageing late but fast}: both were at or below 4.3\,\% until 1980 and nearly doubled
-  their share after 1990 (9.4\,\% each in 2021). Because Asia is so populous, it already has 440 million
-  people aged 65+, three times more than Europe (144 million), although its share is half.
-\item North America and Oceania follow almost the same path (13.6\,\% and 12.7\,\%), six to seven points under Europe.
-\item \textbf{Europe's line dips between 1980 and 1984} (12.4\,\% $\rightarrow$ 11.9\,\%) before rising again. The people
-  turning 65 in those years were born in 1915--1920, during the First World War, when births collapsed: a small
-  cohort entering the 65+ group lowers the share for a few years. History is visible in the curve.
+\item \textbf{Europe is the oldest continent and aged the fastest}: from 7.9\,\% in 1950 to 19.4\,\% in 2021.
+\item \textbf{Africa has not aged}: 3.3\,\% in 1950, 3.5\,\% in 2021. Fertility stayed high, so each generation is larger
+  than the previous one.
+\item \textbf{Asia and South America started late}: at most 4.3\,\% until 1980, 9.4\,\% in 2021. In numbers, Asia already
+  has three times more people aged 65+ than Europe (440 against 144 million).
+\item \textbf{Europe's line dips between 1980 and 1984} (12.4\,\% to 11.9\,\%). The people who turned 65 in those years were
+  born in 1915--1920, when the First World War reduced births.
 \end{itemize}
-\textbf{Message.} Ageing is not a single world trend: in 2021 the gap between the oldest and youngest continents
-(15.9 points) is more than three times larger than in 1950 (4.8 points).
+\textbf{Conclusion.} The continents are moving apart: the gap between the oldest and the youngest grew from 4.8 points in
+1950 to 15.9 points in 2021.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} \code{population-and-demography\_population\_both.csv}, from the course's Population and Demography
-Dataset. The file gives no 65+ column and its age groups overlap (under 5, under 15, under 25, 15 to 64\dots), so the five
-groups are obtained by differences, e.g.\ $\text{pop}_{65+} = \text{pop} - \text{pop}_{<15} - \text{pop}_{15\text{--}64}$.
-Additional data: the continent and ISO-3 code of each country (Our World in Data,
-\code{data/geo/countries\_continents.csv}). Preparation: \code{src/prepare\_data.py}, which builds one tidy table
-\code{data/processed/demography.csv} (one row per country and year, 1950--2021, 16\,920 rows).
+\textbf{Source.} \code{population-and-demography\_population\_both.csv} (course dataset) and the continent of each country
+(Our World in Data).
 
-\textbf{Processing} (\code{src/v1\_ageing.py}).
+\textbf{Processing} (\code{src/prepare\_data.py}, \code{src/v1\_ageing.py}).
 \begin{enumerate}
-\item Keep the rows with an ISO-3 code (countries and territories) and a continent; drop the 18 aggregates
-  (``World'', ``Africa (UN)''\dots) and Kosovo, which has no official ISO-3 code.
-\item Group by continent and year and \emph{sum} the population of each age group (sum of people, not mean of
-  shares, so that the result is population-weighted).
-\item Compute $\text{share}_{65+} = 100 \times \text{pop}_{65+} / \sum_{\text{groups}} \text{pop}$.
-\item Write the extract \code{tableau/v1\_ageing\_by\_continent.csv} (6 continents $\times$ 72 years = 432 rows;
-  columns continent, year, population\_total, pop\_65plus, share\_65plus, share\_under15).
+\item The age groups of the file overlap and none is ``65+'', so it is obtained by difference:
+  $\text{pop}_{65+} = \text{pop} - \text{pop}_{<15} - \text{pop}_{15\text{--}64}$.
+\item Keep the countries and territories with an ISO-3 code. This removes 18 aggregates (``World'', ``Africa (UN)''\dots), which
+  would count people twice, and Kosovo, which has no official code.
+\item Sum the populations by continent and year, then compute $100 \times \text{pop}_{65+} / \text{pop}$. Averaging the shares
+  of the countries instead would give Mongolia the same weight as China.
+\item Export 432 rows (6 continents $\times$ 72 years).
 \end{enumerate}
 
-\textbf{Tableau.} Packaged workbook \code{tableau/v1\_ageing\_by\_continent.twbx}: it contains the data as a Tableau extract, so it opens
-alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
-\begin{itemize}
-\item Columns: \code{year}, continuous; Rows: \code{AVG(share\_65plus)} (one value per
-  continent and year, so AVG = the value itself).
-\item Marks: \emph{Line}; Color: \code{continent}, with one fixed colour per continent.
-\item Label: calculated field \code{end label}, which is empty except in 2021, where it returns the name of the
-  continent and its value. Asia and South America both end at 9.4\,\%, so they share one label.
-\item The $x$ axis is extended after 2021 only to leave room for these labels. Dashboard of $1400\times800$ pixels.
-\end{itemize}
-The figure on the information page is a capture of this dashboard.
+\textbf{Tableau} (\code{tableau/v1\_ageing\_by\_continent.twbx}). Columns: \code{year} (continuous); Rows:
+\code{AVG(share\_65plus)}; Marks: \emph{Line}; Color: \code{continent}. The labels come from a calculated field that is empty
+except in 2021. Asia and South America both end at 9.4\,\%, so they share one label.
 
 \textbf{Design choices.}
 \begin{itemize}
-\item Line chart: the task is change over time for a few categories; position on a common scale is the most
-  accurate visual channel for comparing values.
-\item The $y$ axis starts at 0 so that ratios between continents are not exaggerated.
-\item The six continent colours are a fixed categorical palette, used with the same meaning in V3 and in the
-  lattices of V7--V8. It was checked for colour-vision deficiency (smallest $\Delta E$ between adjacent colours
-  11.8 for protanopia); since some colours have a low contrast on white, every line is also labelled with text.
+\item A line chart, because the question is about change over time for a few categories.
+\item The $y$ axis starts at 0, so that ratios between continents are not exaggerated.
+\item The palette was checked for colour-vision deficiency, and each line is also named in the chart.
 \end{itemize}
 
-\textbf{Limits.} Values after the last census of a country are UN estimates. A continent mixes very different
-countries; V3 and V4 look at countries one by one.
+\textbf{Limits.} Recent values are UN estimates, not census counts. A continent hides large differences between its
+countries: V3 and V4 look at them one by one.
 \end{document}

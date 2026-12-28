@@ -6,81 +6,59 @@
 \pagetitle{Information page}
 \begin{center}\includegraphics[width=\linewidth]{../figures/tableau_v3.png}\end{center}
 
-\textbf{Data shown.} The 160 countries with at least one million inhabitants in 2021 (smaller territories are left
-out so that micro-states do not weigh as much as China). Each country is described by 12 variables of its 2021
-demographic profile: the share of the population in each of the 5 age groups (0--4, 5--14, 15--24, 25--64, 65+), the
-share of births to mothers under 20, 20--34 and 35+, the mean age of mothers at birth, the fertility rate, life
-expectancy at birth and the median age. The left panel places each country on the first two principal components
-(dot area grows with population, colour = continent); the right panel shows the weight (loading) of each variable on each axis.
+\textbf{Question.} What are the main differences between the demographic profiles of countries?
 
-\textbf{What the visualization shows.}
+\textbf{Data.} The 160 countries with at least one million inhabitants in 2021, described by 12 variables: five age groups
+(\% of the population), three groups of births by age of the mother (\%), mean age of mothers, fertility rate, life
+expectancy and median age. Left: countries on the first two principal components (colour: continent, size: population). Right:
+weight of each variable on the two axes.
+
+\textbf{Results.}
 \begin{itemize}
-\item \textbf{One axis is enough for most of the story}: PC1 alone keeps 72\,\% of the variance of the 12 variables
-  (86\,\% with PC2). It is the demographic transition: on the right, old populations with long lives and few children
-  (Hong Kong, Japan, South Korea, Italy); on the left, young populations with high fertility and many teenage mothers
-  (Central African Republic, Niger, Chad, Mali). The variables split into two opposite blocks on PC1.
-\item \textbf{Continents occupy different stretches of this axis} (median PC1: Africa $-3.4$, Asia $+0.4$, Europe
-  $+3.4$), but Asia and the Americas spread over the whole width: Asia contains both Afghanistan and Japan.
-\item \textbf{PC2 tells two kinds of ``old'' countries apart}: the \emph{timing} of births. At the top, countries where
-  births are concentrated between 20 and 34 (North Korea: 94\,\% of births; India 85\,\%; China 81\,\%; Vietnam 80\,\%).
-  At the bottom, countries of late motherhood, where 38--40\,\% of babies have a mother aged 35 or more (Hong Kong,
-  Ireland, Spain). Ukraine and Ireland are close on PC1 (3.0 and 3.2) but 4.5 units apart on PC2 (1.0 and $-3.5$).
-\item \textbf{Outliers have a reason}: Qatar and the United Arab Emirates sit among the old countries although only
-  1.4--1.8\,\% of their population is 65+; their profile is dominated by people aged 25--64 (73--75\,\% of the
-  population), mostly immigrant workers, not by ageing.
+\item \textbf{One axis carries most of the information.} PC1 keeps 72\,\% of the variance. It opposes young countries with high
+  fertility (Niger, Chad, Mali) to old countries with long lives (Japan, South Korea, Italy).
+\item \textbf{Continents overlap on this axis.} Africa is on the left (median PC1 $-3.4$) and Europe on the right ($+3.4$),
+  but Asia covers the whole width, from Afghanistan to Japan.
+\item \textbf{PC2 (14\,\%) is the timing of births.} At the top, births are concentrated between 20 and 34 (India 85\,\%, China
+  81\,\%). At the bottom, 38--40\,\% of births are to mothers aged 35 or more (Hong Kong, Ireland, Spain).
+\item \textbf{Exceptions: Qatar and the United Arab Emirates} are among the old countries with fewer than 2\,\% of people aged 65+.
+  About 74\,\% of their population is aged 25--64, mostly immigrant workers.
 \end{itemize}
-\textbf{Message.} Demographic diversity is essentially one-dimensional (the stage of the transition); the second
-dimension, much smaller, is the age at which women have their children.
+\textbf{Conclusion.} Demographic diversity has one main dimension, from young to old. The age at which women have children
+comes second.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} Course dataset (population, female population, births and deaths files), prepared by
-\code{src/prepare\_data.py} into \code{data/processed/demography.csv}. Shares are computed from counts:
-$\text{share}_g = 100\,\text{pop}_g / \sum \text{pop}$ and likewise for births by age of mother; the mean age of mothers and
-the fertility rate are defined in V2. Two more indicators are \textbf{calculated}, since the dataset does not give them:
+\textbf{Source.} Course dataset (population, births and deaths), prepared by \code{src/prepare\_data.py}. The mean age of mothers and the
+fertility rate are defined in V2. Two other indicators are calculated:
 \begin{itemize}
-\item \emph{median age}: the age below which half of the population is found, by linear interpolation inside the age group
-  that contains it (groups 0, 1--4, 5--9, 10--14, 15--19, 20--24, 25--29, then 10-year groups);
-\item \emph{life expectancy at birth}: period life table on the death rates $m_x = D_x / P_x$ of the groups 0, 1--4, 5--9,
-  10--14, 15--19, then 10-year groups up to 90+. The probability of dying in a group of width $n$ is
-  $q_x = n m_x / (1 + (n - a_x) m_x)$, with $a_x = n/2$ (0.1 and 1.5 years for the first two groups); life expectancy is
+\item \emph{Median age}: linear interpolation inside the age group that contains half of the population.
+\item \emph{Life expectancy at birth}: period life table. In an age group of width $n$ with death rate $m_x$, the probability of
+  dying is $q_x = n m_x / (1 + (n - a_x) m_x)$, with $a_x = n/2$ (0.1 and 1.5 years for the groups 0 and 1--4). Life expectancy is
   the sum of the years lived in all groups.
 \end{itemize}
 
-\textbf{Processing} (\code{src/v3\_pca.py}, scikit-learn 1.9).
+\textbf{Processing} (\code{src/v3\_pca.py}, scikit-learn).
 \begin{enumerate}
-\item Select year 2021 and the countries with population $\geq 10^6$ in 2021: 160 countries, no missing value.
-\item Standardise each variable (\code{StandardScaler}: mean 0, standard deviation 1). Without this step the variables
-  with large values (life expectancy, around 70) would dominate the shares of births under 20 (a few \%).
-\item \code{PCA(n\_components=4)}. Explained variance: PC1 72.5\,\%, PC2 13.7\,\%, PC3 6.4\,\%, PC4 3.7\,\%. Two axes
-  keep 86.1\,\%, so a 2-D plot is a faithful summary.
-\item The sign of a component is arbitrary; PC1 is oriented so that the loading of the median age is positive
-  (older countries on the right).
-\item Export \code{tableau/v3\_pca\_2021.csv} (country, code, continent, population, PC1, PC2 and the 12 variables)
-  and \code{tableau/v3\_pca\_loadings.csv}.
+\item Select 2021 and the countries with at least $10^6$ inhabitants: 160 countries, no missing value.
+\item Standardise the variables, otherwise those with large values (life expectancy) would dominate.
+\item Apply the PCA. Explained variance: 72.5\,\%, 13.7\,\%, 6.4\,\% and 3.7\,\%. Two axes keep 86.1\,\%.
+\item The sign of an axis is arbitrary: PC1 is oriented so that old countries are on the right.
 \end{enumerate}
-Main loadings: PC1 $+0.33$ median age, $+0.31$ share aged 25--64, $+0.31$ life expectancy, $-0.33$ share aged 5--14,
-$-0.32$ share aged 0--4, $-0.30$ fertility; PC2 $+0.62$ share of births to mothers 20--34, $-0.62$ share of births to
-mothers 35+, $-0.38$ mean age of mothers.
+Main loadings. PC1: median age $+0.33$, life expectancy $+0.31$, ages 5--14 $-0.33$, fertility $-0.30$. PC2: births at 20--34
+$+0.62$, births at 35+ $-0.62$, mean age of mothers $-0.38$.
 
-\textbf{Tableau.} Packaged workbook \code{tableau/v3\_pca\_2021.twbx}: it contains the data as a Tableau extract, so it opens
-alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
-Sheet 1: Columns \code{AVG(PC1)}, Rows \code{AVG(PC2)}, Marks \emph{Circle}, Color \code{continent}, Detail
-\code{country}, Size \code{SQRT(population)} (the square root keeps small countries visible next to China and India),
-Label: a calculated field that returns the name of 14 countries only. Sheet 2: Rows \code{variable}, sorted by PC1;
-Columns \code{AVG(PC1)} and \code{AVG(PC2)}; Marks \emph{Bar}. The two sheets are placed on one dashboard; the figure
-on page 1 is a capture of it.
+\textbf{Tableau} (\code{tableau/v3\_pca\_2021.twbx}). Sheet 1: Columns \code{AVG(PC1)}, Rows \code{AVG(PC2)}, Marks \emph{Circle}, Color
+\code{continent}, Detail \code{country}, Size \code{SQRT(population)}. Sheet 2: bar chart of the loadings, sorted by PC1. Both
+are on one dashboard.
 
 \textbf{Design choices.}
 \begin{itemize}
-\item PCA rather than t-SNE/UMAP: the axes stay linear combinations of the variables, so they can be named and read
-  (the loading panel); distances along PC1 have a meaning.
-\item The axis titles give the share of variance, so the reader knows PC2 is much less important than PC1.
-\item Only 14 countries are labelled (the largest and the extremes) to avoid overlapping labels; all others are
-  available in the Tableau tooltip and in the CSV.
-\item Same continent colours as V1 (validated palette); the legend is placed outside the plot so it does not hide points.
+\item PCA rather than t-SNE or UMAP: its axes are combinations of the variables, so they can be named.
+\item The square root of the population keeps small countries visible next to China and India.
+\item Only 14 countries are labelled, to avoid overlaps. The others are in the Tableau tooltip.
 \end{itemize}
 
-\textbf{Limits.} The shares are not independent (the five age shares sum to 100\,\%), which is one reason why PC1
-is so strong. A country's position is relative to the other 159 countries of 2021.
+\textbf{Limits.} The five age shares sum to 100\,\%, which strengthens PC1. The position of a country is relative to the
+159 others.
 \end{document}

@@ -4,75 +4,58 @@
 \vizhead{V7}{Concept lattice of countries by age structure and health}{Advanced -- clustering with Galactic (concept lattice)}
 
 \pagetitle{Information page}
-\begin{center}\includegraphics[height=0.5\textheight]{../figures/g1_structure_lattice.png}\end{center}
+\begin{center}\includegraphics[height=0.56\textheight]{../figures/g1_structure_lattice.png}\end{center}
 
-\textbf{Data shown.} The 92 countries with at least 10 million inhabitants in 2021, each described by three numbers:
-median age, life expectancy at birth and fertility rate. Galactic groups them into \emph{concepts}: a concept is a group
-of countries together with the intervals that describe all of them (e.g.\ ``fertility $\geq 3.38$, life expectancy
-$\leq 61.8$, median age $\leq 20.2$''). The splits are chosen so that the groups are as homogeneous as possible in
-\emph{continent}. Concepts are ordered by inclusion (a box is contained in the boxes above it). Each box gives the
-number of countries, the coloured bar of their continents (bar length proportional to the number of countries), the
-intervals that are new compared with the box above, and the most populous members (as many as fit, up to three). The diagram is a simplified view: 12 of the
-93 concepts of the lattice, the groups produced by the splits; the others are their intersections (technical page).
+\textbf{Question.} Are the continents demographically homogeneous?
 
-\textbf{What the visualization shows.}
+\textbf{Data.} The 92 countries with at least 10 million inhabitants in 2021, described by median age, life expectancy and fertility
+rate. Each box is a \emph{concept}: a group of countries and the intervals that describe all of them. A box is included in the
+boxes above it, and shows only its new intervals. The bar gives the continents of its countries. The diagram keeps 12 of
+the 93 concepts (see the technical page).
+
+\textbf{Results.}
 \begin{itemize}
-\item \textbf{Continents are pure only at the two ends.} Following the left branch down, the groups become
-  entirely African: 52 countries (fertility $\geq 2.1$, median age $\leq 32.7$; 32 African), then 34 (29 African), then a
-  core of 18 (fertility $\geq 3.38$, life expectancy $\leq 61.8$, median age $\leq 20.2$), all in sub-Saharan Africa. These
-  three rules leave out Afghanistan and Yemen only by their life expectancy (62 and 64 years).
-\item On the right branch, the oldest group (21 countries: fertility $\leq 1.78$, median age $\geq 39.8$) holds all
-  15 European countries of the study, completed by Japan, South Korea, Taiwan, Thailand, Canada and Cuba.
-\item \textbf{The middle cannot be separated by continent.} The concept at the bottom centre mixes Asia and the
-  Americas: 12 countries with a fertility of at most 2.04 and a life expectancy between 72.8 and 78.2 years, 7 Asian (China,
-  Vietnam, Iran, Turkey\dots), 4 South American (Brazil, Colombia, Argentina, Ecuador) and the United States. With these three
-  variables, they fall in the same box.
-\item The intervals are readable descriptions of the groups, which is the main difference from k-means (V4): each
-  group comes with its own rule.
+\item \textbf{Young end: Africa.} On the left branch, the groups become more and more African: 32 of 52 countries, 29 of 34, then 18 of
+  18 (fertility $\geq 3.38$, life expectancy $\leq 61.8$, median age $\leq 20.2$).
+\item \textbf{Old end: Europe.} The oldest group (21 countries: fertility $\leq 1.78$, median age $\geq 39.8$) holds all 15 European
+  countries, with Japan, South Korea, Taiwan, Thailand, Canada and Cuba.
+\item \textbf{The middle is mixed.} The group at the bottom centre (12 countries: fertility $\leq 2.04$, life expectancy
+  72.8--78.2 years) joins 7 Asian countries (China, Vietnam, Iran, Turkey\dots), 4 from South America (Brazil, Colombia,
+  Argentina, Ecuador) and the United States.
 \end{itemize}
-\textbf{Message.} The continent is a good demographic label for Africa and Europe only; elsewhere, countries of
-different continents share the same profile.
+\textbf{Conclusion.} The continent describes the demography of sub-Saharan Africa and Europe well. Elsewhere, countries of different
+continents share the same profile.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} \code{data/processed/demography.csv} (course dataset), year 2021, countries
-with population $\geq 10^7$: 92 countries. Columns used: \code{median\_age}, \code{life\_expectancy},
-\code{fertility\_rate} (calculated from the age groups, deaths and births, see V2 and V3) and \code{continent}. Input file for Galactic: \code{galactic/g1\_structure\_items.csv}.
+\textbf{Source.} \code{data/processed/demography.csv}, year 2021, 92 countries with at least $10^7$ inhabitants. The three variables are
+defined in V2 and V3.
 
-\textbf{Processing with Galactic} (\code{src/galactic\_lattice.py}, same API as the course's iris notebook).
+\textbf{Processing with Galactic} (\code{src/galactic\_lattice.py}, based on the iris notebook of the course).
 \begin{enumerate}
-\item \code{DataFileRegistry().load} on the CSV; \code{ItemUniverse} (one item per country).
-\item One \code{Number} characteristic per variable and one \code{String} characteristic for the continent.
-\item Descriptions: one \code{NumericalDescription} (convex hull = interval) per variable. The continent is
-  \emph{not} a description: it is only used to score the splits, so every concept is described by intervals of
-  demographic variables only. \code{PredicateUniverse}, \code{Context}, \code{GaloisConnection}, top \code{Concept}.
-\item Strategy: \code{QuantileStrategy(cutoff="*", quantile="*")} on each variable, combined by
-  \code{CompositeStrategy}; \code{SelectiveStrategy(measure=Entropy(category=continent), ratio=1)} keeps the cuts that
-  reduce the entropy of the continent most; \code{RecursiveStrategy(support=12)} repeats the process inside each new
-  concept as long as it has at least 12 countries.
-\item \code{ExtensibleLattice([top]).extend(concepts)}: 12 concepts from the strategy, closed under intersection into a
-  lattice of 93 concepts (17 minutes of computation).
-\item Exports: \code{g1\_structure\_concepts.csv} (each concept: size, intent, introduced intervals, continents,
-  countries), \code{g1\_structure\_cover.csv} (covering relation, \code{lattice.cover}).
+\item Describe each country by one interval per variable (\code{NumericalDescription}). The continent is not part of the
+  description: it is only the class used to choose the cuts.
+\item Test the quantile cuts of each variable (\code{QuantileStrategy}) and keep the one that reduces the entropy of the continent
+  most (\code{SelectiveStrategy} with \code{Entropy}).
+\item Repeat inside each new group that has at least 12 countries (\code{RecursiveStrategy}, \code{support=12}).
+\item Build the lattice (\code{ExtensibleLattice}): 12 concepts from the strategy, 93 once their intersections are added. The computation
+  takes 17 minutes.
 \end{enumerate}
 
-\textbf{Drawing} (\code{src/draw\_lattice.py}). A Hasse diagram of 93 boxes cannot be read, so the diagram is
-simplified in two steps that keep the structure:
+\textbf{Simplification and drawing} (\code{src/draw\_lattice.py}). 93 boxes cannot be read, so:
 \begin{enumerate}
-\item keep the top and the \emph{meet-irreducible} concepts (exactly one upper cover). In a lattice obtained by closing
-  a set of groups under intersection, every meet-irreducible element is one of these groups; the other concepts are
-  intersections and add no new information;
-\item merge a concept into its parent when it contains fewer than 5 countries less (quantile cuts often peel off
-  one or two extreme countries at a time).
+\item keep the top and the concepts with exactly one upper neighbour. These are groups produced by the cuts; the others are
+  intersections of them;
+\item merge a concept with its parent when they differ by fewer than 5 countries;
+\item compute the positions with Graphviz and draw the boxes with matplotlib.
 \end{enumerate}
-The order between the kept concepts is the transitive reduction of extent inclusion. Graphviz (\code{dot -Tplain})
-gives the layout (positions and edge routes) only; boxes, bars and text are drawn with matplotlib. The kept concepts are listed in
-\code{galactic/g1\_structure\_drawn.csv}.
 
-\textbf{Design choices.} The continent bar uses the colours of V1/V3 (validated palette) in a fixed order, so purity is
-visible at a glance; the bar length encodes the size of the concept. Only the \emph{introduced} intervals are written
-in each box, since a box inherits the intervals of the boxes above it.
+\textbf{Design choices.}
+\begin{itemize}
+\item The bar uses the continent colours of V1 and V3, so a homogeneous group is seen at once. Its length is the size of the group.
+\item Galactic rather than k-means: each group comes with its own rule, while k-means gives only a number.
+\end{itemize}
 
-\textbf{Limits.} The lattice depends on the class used to choose the cuts (here the continent) and on the support
-(12); a smaller support gives a deeper lattice and a much longer computation.
+\textbf{Limits.} The lattice depends on the class (the continent) and on the support. A smaller support gives more groups, but a
+much longer computation.
 \end{document}

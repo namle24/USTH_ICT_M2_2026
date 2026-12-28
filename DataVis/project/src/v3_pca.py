@@ -1,7 +1,4 @@
-"""V3 (Bases, dimensionality reduction + Tableau): PCA of the 2021 demographic profile of 160 countries.
-
-12 standardised variables (age structure, age of mothers, fertility, life expectancy, median age),
-projected on the first two principal components."""
+"""V3 (Bases, dimensionality reduction + Tableau): PCA of 160 countries in 2021, 12 variables."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -12,12 +9,12 @@ from common import CONT_COLOR, CONTINENTS, INK, INK2, LABELS, PROFILE, TAB, head
 from tableau_twb import Sheet, Source, write_twbx
 
 YEAR, MIN_POP = 2021, 1e6
-LABEL_POS = {"United Arab Emirates": (-4, -7), "Qatar": (-4, -7), "Niger": (-4, -8), "United States": (7, 4)}  # avoid overlaps
+LABEL_POS = {"United Arab Emirates": (-4, -7), "Qatar": (-4, -7), "Niger": (-4, -8), "United States": (7, 4)}
 d = load(min_pop=MIN_POP, year=YEAR).dropna(subset=PROFILE).reset_index(drop=True)
 X = StandardScaler().fit_transform(d[PROFILE])
 pca = PCA(n_components=4, random_state=0).fit(X)
 Z = pca.transform(X)
-# the sign of a component is arbitrary: orient PC1 so that older populations are on the right
+# orient PC1 so that older populations are on the right
 sign = np.sign(pca.components_[0][PROFILE.index("median_age")])
 Z[:, 0] *= sign
 pca.components_[0] *= sign
@@ -63,8 +60,7 @@ for c in CONTINENTS:
     s = d[d.continent == c]
     ax.scatter(s.PC1, s.PC2, s=np.sqrt(s.population) / 120 + 8, color=CONT_COLOR[c], alpha=0.85,
                edgecolor="white", linewidth=0.6, label=c)
-for name in ["Japan", "Niger", "South Korea", "Vietnam", "Nigeria", "India", "China", "United States",
-             "Brazil", "Germany", "Qatar", "United Arab Emirates", "Bangladesh", "Ukraine"]:
+for name in NAMED:
     r = d[d.country == name]
     if len(r):
         ax.annotate(name, (r.PC1.iloc[0], r.PC2.iloc[0]), xytext=LABEL_POS.get(name, (4, 3)), textcoords="offset points",
@@ -76,7 +72,7 @@ ax.legend(handles=handles, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5
 header(ax, "One axis summarises most of the demographic diversity of the world",
        f"PCA of 12 standardised demographic variables, {len(d)} countries with 1M+ inhabitants, {YEAR} (size = population)")
 
-# loadings: what each axis means
+# loadings
 order = load_["PC1"].sort_values().index
 yy = np.arange(len(order))
 axl.barh(yy - 0.2, load_.loc[order, "PC1"], height=0.4, color="#257de0", label="PC1")

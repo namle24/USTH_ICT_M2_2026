@@ -1,16 +1,4 @@
-"""Build one tidy table (country x year, 1950-2021) from the course dataset.
-
-Sources:
-  data/course/*.csv  the Population_and_Demography_Dataset given with the course (7 files)
-  data/geo/*.csv     continent and ISO-3 code of each country, land borders, country centroids
-
-Every demographic variable is computed from the course files. Three usual indicators are not in
-them and are calculated here: median age (interpolation), fertility rate (sum of the fertility
-rates by age) and life expectancy at birth (period life table).
-
-Output: data/processed/demography.csv  (+ data/processed/borders.csv for the network)
-Usage:  python src/prepare_data.py
-"""
+"""Build data/processed/demography.csv (one row per country and year) and borders.csv from the raw files."""
 from pathlib import Path
 
 import numpy as np
@@ -30,9 +18,7 @@ def read(name):
 
 
 def age_table(p, prefix):
-    """Population by age group, as counts per elementary group, from the columns of the course file.
-
-    The group 20-29 is cut in 20-24 and 25-29 thanks to the column 'under the age of 25'."""
+    """Population by separate age groups (20-29 is split with the column 'under the age of 25')."""
     c = lambda s: p[f"{prefix} {s}"]
     t = pd.DataFrame({
         0: c("of children under the age of 1"), 1: c("aged 1 to 4 years"), 5: c("aged 5 to 9 years"),
@@ -59,10 +45,9 @@ def median_age(t):
 
 
 def fertility_rate(births, women):
-    """Children per woman: sum over the age groups of (births / women) x width of the group.
+    """Children per woman: sum of births / women x width of the age group.
 
-    The women aged 30-39 and 40-49 are given as 10-year groups, so the births are grouped in the
-    same way. Births before 15 (and after 50) are added to the first (last) group."""
+    Women aged 30-49 are only given by 10-year groups, so the births are grouped in the same way."""
     b = births
     groups = [(b["10_14"] + b["15_19"], women[15], 5), (b["20_24"], women[20], 5), (b["25_29"], women[25], 5),
               (b["30_34"] + b["35_39"], women[30], 10),
@@ -71,7 +56,7 @@ def fertility_rate(births, women):
 
 
 def life_expectancy(deaths, pop):
-    """Life expectancy at birth: period life table on the age groups 0, 1-4, 5-9, ..., 90-99, 100+."""
+    """Life expectancy at birth from a period life table."""
     c = lambda s: deaths[f"Deaths {s}"]
     p = pop.copy()
     p[20] = p[20] + p[25]
@@ -82,7 +67,7 @@ def life_expectancy(deaths, pop):
         d[a] = c(f"aged {a} to {a + 9} years")
     d[100] = deaths["deaths__all__100plus__records"]
     d = d.reindex(p.index)
-    # last group = 90 and over: the numbers above 100 are too small to give a rate
+    # last group: 90 and over
     d[90] += d.pop(100)
     p[90] += p.pop(100)
     starts = list(p.columns)
@@ -111,7 +96,7 @@ def main():
     df["population"] = both["Population"]
     df["population_density"] = read("density")["Population density"]
 
-    # age structure: the five groups are differences of the cumulated columns of the file
+    # age structure, by differences because the groups of the file overlap
     u5, u15, u25 = (both[f"Population {s}"] for s in (
         "of children under the age of 5", "of children under the age of 15", "under the age of 25"))
     working = both["Population aged 15 to 64 years"]
@@ -129,7 +114,7 @@ def main():
     df["fertility_rate"] = fertility_rate(b, age_table(women, "Female population"))
     df["life_expectancy"] = life_expectancy(deaths, ages)
 
-    # shares (in %), the comparable quantities between countries of different sizes
+    # shares in %
     tot = df[[f"pop_{a}" for a in POP_AGES]].sum(axis=1)
     for a in POP_AGES:
         df[f"share_pop_{a}"] = 100 * df[f"pop_{a}"] / tot
@@ -142,14 +127,14 @@ def main():
     df["mean_age_mother"] = sum(b[a] * m for a, m in mid.items()) / btot
     df["dependency_ratio"] = 100 * (u15 + df["pop_65plus"]) / working
 
-    # countries only: the regions ("World", "Africa (UN)", "High-income countries"...) have no ISO-3 code
+    # keep the countries only: regions have no ISO-3 code
     df = df.reset_index().rename(columns={"Country name": "country", "Year": "year"})
     ref = pd.read_csv(GEO / "countries_continents.csv")
     df = df.merge(ref, on="country", how="left")
     dropped = sorted(df.loc[df["code"].isna(), "country"].unique())
     df = df[df["code"].notna()]
 
-    # ISO-2 code and centroid (for maps and the border network)
+    # ISO-2 code and centroid
     def iso2(c):
         x = pycountry.countries.get(alpha_3=c)
         return x.alpha_2 if x else None
@@ -157,7 +142,7 @@ def main():
     cen = pd.read_csv(GEO / "country_centroids.csv", keep_default_na=False)[["country", "latitude", "longitude"]]
     cen = cen.rename(columns={"country": "iso2"})
     cen = cen[cen["latitude"] != ""].astype({"latitude": float, "longitude": float})
-    # the DSPL table predates South Sudan (2011): approximate centroid added by hand
+    # South Sudan is missing from the table
     cen = pd.concat([cen, pd.DataFrame([{"iso2": "SS", "latitude": 7.3, "longitude": 30.0}])], ignore_index=True)
     df = df.merge(cen, on="iso2", how="left")
 
@@ -166,7 +151,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT / "demography.csv", index=False, float_format="%.6g")
 
-    # land borders between countries present in the table (undirected, one row per pair)
+    # land borders, one row per pair of countries
     bo = pd.read_csv(GEO / "country_borders.csv", keep_default_na=False)
     bo = bo[(bo["country_border_code"] != "")]
     keep = set(df["iso2"].dropna())

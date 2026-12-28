@@ -1,14 +1,8 @@
-"""Concept-lattice clustering of countries with Galactic (used by V7 and V8).
-
-Each country is an item described by a few numerical variables (convex hulls = intervals) and a class.
-Galactic splits the countries with quantile cuts on each variable, keeps the cut that lowers the entropy
-of the class most (SelectiveStrategy), and repeats inside each group while it holds at least `support`
-countries (RecursiveStrategy). The result is a lattice of concepts: a concept is a group of countries
-(extent) and the intervals that describe all of them (intent).
+"""Concept lattice of countries with Galactic (V7 and V8).
 
 Usage: python src/galactic_lattice.py NAME YEAR MIN_POP SUPPORT CLASS VAR [VAR ...] [--hasse]
-Writes: galactic/NAME_items.csv, NAME_concepts.csv, NAME_cover.csv
-(and NAME_hasse_galactic.dot with --hasse: Galactic's own drawing, slow on 100+ concepts)
+Writes galactic/NAME_items.csv, NAME_concepts.csv and NAME_cover.csv.
+--hasse also exports the diagram of Galactic (slow on large lattices).
 """
 import sys
 import time
@@ -38,7 +32,7 @@ def run(name, year, min_pop, support, klass, variables, hasse=False):
     items = d[["code", "country", *variables, klass]].rename(columns={klass: "class"}).reset_index(drop=True)
     items[variables] = items[variables].round(2)
     path = OUT / f"{name}_items.csv"
-    # Galactic reads every column; give it only the variables and the class (row number = item id)
+    # item id = row number
     items[[*variables, "class"]].to_csv(path, index=False)
     print(f"{name}: {len(items)} countries, year {year}, variables {variables}, class {klass}", flush=True)
 
@@ -46,8 +40,7 @@ def run(name, year, min_pop, support, klass, variables, hasse=False):
     numbers = [Number(components=(Component(expr=v),), name=v, cache=len(items) + 10) for v in variables]
     cls = String(components=(Component(expr="class"),), name="class")
     descriptions = [NumericalDescription(space=(n,)) for n in numbers]
-    # the class is only used to score the cuts (entropy); it is not part of the descriptions,
-    # so every concept is described by intervals of the demographic variables only
+    # the class only scores the cuts, it is not a description
     context = Context(universe, PredicateUniverse(descriptions=tuple(descriptions)))
     top = Concept(GaloisConnection(context))
     cuts = CompositeStrategy(strategies=tuple(QuantileStrategy(description=x, cutoff="*", quantile="*")
@@ -59,7 +52,7 @@ def run(name, year, min_pop, support, klass, variables, hasse=False):
     lattice.extend(concepts)
     print(f"{len(concepts)} concepts from the strategy, {len(lattice)} in the lattice, {time.time() - t0:.0f} s", flush=True)
 
-    # table of concepts (item ids are the row numbers of items.csv) and the covering relation
+    # concepts and covering relation
     concepts = list(lattice)
     index = {c: i for i, c in enumerate(concepts)}
     rows = []
@@ -75,10 +68,10 @@ def run(name, year, min_pop, support, klass, variables, hasse=False):
     pd.DataFrame(rows).to_csv(OUT / f"{name}_concepts.csv", index=False)
     edges = pd.DataFrame([(index[x], index[y]) for x, y in lattice.cover], columns=["lower", "upper"])
     edges.to_csv(OUT / f"{name}_cover.csv", index=False)
-    items.to_csv(path, index=False)  # rewrite with names for readers
+    items.to_csv(path, index=False)  # with the country names
     print("wrote", OUT / f"{name}_concepts.csv", f"{len(edges)} cover edges", flush=True)
 
-    if hasse:  # Galactic's own Hasse diagram, as a reference (the figures use src/draw_lattice.py)
+    if hasse:
         graph = ConceptHasseDiagramDrawer(domain_renderer=ConceptRenderer(display_items=False)).draw(lattice)
         (OUT / f"{name}_hasse_galactic.dot").write_text(graph.digraph.source, encoding="utf-8")
         print("wrote", OUT / f"{name}_hasse_galactic.dot", flush=True)

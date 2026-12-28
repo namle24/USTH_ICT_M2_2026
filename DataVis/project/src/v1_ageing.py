@@ -12,7 +12,7 @@ g["share_65plus"] = (100 * g["pop_65plus"] / g["population_total"]).round(2)
 g["share_under15"] = (100 * (g["pop_0_4"] + g["pop_5_14"]) / g["population_total"]).round(2)
 out = g[["continent", "year", "population_total", "pop_65plus", "share_65plus", "share_under15"]]
 out.to_csv(TAB / "v1_ageing_by_continent.csv", index=False)
-# Tableau: the 2021 value is written at the end of each line (Asia and South America both end at 9.4 %)
+# Tableau workbook (Asia and South America share one label, both end at 9.4 %)
 tenths = "INT(ROUND([share_65plus] * 10))"
 src = Source("v1_ageing_by_continent.csv", out, colors={"continent": CONT_COLOR}, calcs={"end label": ("string", (
     'IF [year] = 2021 THEN (IF [continent] = "Asia" THEN "Asia, South America" '
@@ -38,7 +38,7 @@ for c in CONTINENTS:
     s = g[g.continent == c]
     ax.plot(s.year, s.share_65plus, color=CONT_COLOR[c], lw=2)
     ends.append([c, s.share_65plus.iloc[-1]])
-# direct labels at the line ends, nudged apart when they would overlap
+# labels at the end of the lines, moved apart when they overlap
 ends.sort(key=lambda e: e[1])
 for i in range(1, len(ends)):
     ends[i][1] = max(ends[i][1], ends[i - 1][1] + 0.85)

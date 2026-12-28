@@ -6,81 +6,57 @@
 \pagetitle{Information page}
 \begin{center}\includegraphics[width=\linewidth]{../figures/tableau_v4.png}\end{center}
 
-\textbf{Data shown.} The same 160 countries and 12 variables as V3 (2021 demographic profile: age structure, age of
-mothers at birth, fertility, life expectancy, median age). Countries are grouped by k-means into 5 groups, numbered from
-the youngest (1) to the oldest (5) median age; the map colours each country by its group (light = young, dark = old);
-the bars under the map give the mean profile of each group, with its number of countries. Grey countries are
-not in the study (under one million inhabitants, or no data, e.g.\ Greenland, Western Sahara).
+\textbf{Question.} Which countries share the same demographic profile?
 
-\textbf{What the visualization shows.}
+\textbf{Data.} The 160 countries and 12 variables of V3, grouped by k-means into five groups, numbered from the youngest (1) to
+the oldest (5). The bars give the mean profile of each group. Countries in grey have fewer than one million inhabitants or no data.
+
+\textbf{Results.}
 \begin{itemize}
-\item \textbf{Group 1 is almost entirely sub-Saharan Africa} (40 of 42 countries; plus Afghanistan and Yemen):
-  median age 19, 4.6 children per woman, 17\,\% of births to mothers under 20.
-\item \textbf{Group 2 is the middle of the transition} (38 countries: South and South-East Asia, Central America, the Andes,
-  Egypt, South Africa): 2.6 children, median age 26, but still 12\,\% of births to teenage mothers.
-\item \textbf{Group 3 is the surprise: North Africa and the Middle East} (16 countries: Iran, Algeria, Morocco,
-  Saudi Arabia, Israel\dots, joined by Kazakhstan, Mongolia and Malaysia). Its fertility (2.3) is close to group 2, but births to teenagers are rare
-  (2.8\,\%) and mothers are older on average (30.9 years, more than in group 4): births come late, yet women still
-  have more than two children. A single variable (fertility or median age) would mix this group with group 2.
-\item \textbf{Groups 4 and 5 are both below replacement fertility (1.6 and 1.5 children)} but differ by health and by the
-  timing of births: group 4 (China, United States, Brazil, Russia, Ukraine, Vietnam, Thailand) has a life
-  expectancy of 74 years and mothers aged 28.6 on average; group 5 (most of Europe, Japan, South Korea, Canada, Australia)
-  81 years and 31.5.
-\item The map is spatially very coherent: the groups form contiguous regions, although no geographic information was
-  given to the algorithm. V5 measures this.
+\item \textbf{Group 1 (42 countries): sub-Saharan Africa}, plus Afghanistan and Yemen. Median age 19, 4.6 children per woman.
+\item \textbf{Group 2 (38): the middle of the transition}, for example India, Indonesia, Egypt and South Africa. 2.6 children, but
+  12\,\% of births to mothers under 20.
+\item \textbf{Group 3 (16): North Africa and the Middle East} (Iran, Algeria, Morocco, Saudi Arabia\dots), with Kazakhstan, Mongolia
+  and Malaysia. Fertility is close to group 2 (2.3), but births before 20 are rare (2.8\,\%) and mothers are older (30.9 years).
+\item \textbf{Groups 4 (30) and 5 (34): low fertility} (1.6 and 1.5 children). Group 4 (China, United States, Brazil, Russia,
+  Vietnam) has a life expectancy of 74 years and mothers aged 28.7. Group 5 (most of Europe, Japan, South Korea, Canada,
+  Australia) has 81 years and 31.5.
 \end{itemize}
-\textbf{Message.} Five demographic worlds; the least expected one, a band from Morocco to Kazakhstan, is defined by
-late but still numerous births.
+\textbf{Conclusion.} The groups form large regions although the algorithm does not know the geography. The least expected one, from
+Morocco to Kazakhstan, combines late births with more than two children per woman.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} \code{data/processed/demography.csv} (course dataset and calculated indicators, see V1--V3). Country
-outlines: Natural Earth 1:110m (\code{ne\_110m\_admin\_0\_countries.geojson}, public domain), joined on the ISO-3 code;
-country centroids (Google DSPL table). They are used in V5; the Tableau map uses its own outlines (Mapbox, OpenStreetMap).
+\textbf{Source.} \code{data/processed/demography.csv}, same variables as V3.
 
 \textbf{Processing} (\code{src/v4\_kmeans.py}, scikit-learn).
 \begin{enumerate}
-\item Same selection and standardisation as V3: year 2021, population $\geq 10^6$, 12 variables, z-scores.
-\item Choice of $k$: k-means for $k = 2 \dots 8$ (50 random initialisations each, \code{random\_state=0}),
-  silhouette score of each partition: 0.46, 0.37, 0.30, \textbf{0.33}, 0.31, 0.30, 0.29. $k=2$ is best but only splits
-  ``young'' from ``old'' (it repeats PC1 of V3); $k=5$ is the next local maximum and gives groups that can be
-  interpreted. The silhouette curve is shown under the map.
-\item k-means with $k=5$; groups renumbered by increasing mean median age so that the number is an order.
-\item Group profiles: mean of the raw (not standardised) variables in each group (\code{tableau/v4\_kmeans\_profiles.csv}).
-\item Export \code{tableau/v4\_kmeans\_2021.csv} (country, code, continent, latitude, longitude, population, cluster,
-  cluster\_name, 12 variables).
+\item Same selection and standardisation as V3.
+\item k-means for $k = 2$ to $8$, with 50 random starts each. Silhouette: 0.46, 0.37, 0.30, \textbf{0.33}, 0.31, 0.30, 0.29.
+\item Choice of $k = 5$. The best score, $k = 2$, only separates young from old, as PC1 does in V3. $k = 5$ is the next local
+  maximum and its groups can be interpreted.
+\item Number the groups by mean median age, and compute the mean of the original variables in each group.
 \end{enumerate}
 
-\textbf{Tableau.} Packaged workbook \code{tableau/v4\_kmeans\_2021.twbx}: it contains the data as a Tableau extract, so it opens
-alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
-\begin{itemize}
-\item Map: \code{code} has the geographic role \emph{Country/Region} (ISO 3166-1 alpha-3); generated longitude and latitude
-  on Columns and Rows, Marks \emph{Map}, Color \code{group}, Detail \code{code} and \code{country}. The calculated field
-  \code{group} adds the number of countries with \code{\{FIXED [cluster\_name] : COUNTD([country])\}}.
-\item Profiles: Rows \code{group}, Columns the averages of five variables, Marks \emph{Bar}, same colours.
-\item Silhouette: line chart of \code{tableau/v4\_silhouette.csv}. The three sheets are on one dashboard, captured on page 1.
-\end{itemize}
+\textbf{Tableau} (\code{tableau/v4\_kmeans\_2021.twbx}). Map: geographic role \emph{Country/Region} on the ISO-3 code, Marks
+\emph{Map}, Color \code{group}. Profiles: Rows \code{group}, Columns the averages of five variables, Marks \emph{Bar}. Silhouette: line
+chart. The three sheets are on one dashboard.
 
 \textbf{Design choices.}
 \begin{itemize}
-\item The groups are ordered (by median age), so the colour scale is \emph{sequential} (one hue, light to dark), not
-  categorical: the reader sees the order without reading the legend.
-\item The legend is the profile chart: a colour alone says nothing about what a group is.
-\item A choropleth map gives too much visual weight to large, sparsely populated countries (Russia, Canada); this is
-  acceptable here because the message is the spatial pattern, and population is shown in V3.
+\item The groups are ordered, so the colours go from light to dark in a single hue.
+\item The profile chart replaces the legend: it shows what defines each group.
 \end{itemize}
 
-\textbf{Limits.} k-means assumes compact, similarly sized groups and depends on the standardisation; the silhouette
-values (around 0.3) show that the groups overlap: the transition is a continuum cut into five parts, not five
-separate species.
-
-\textbf{Robustness} (printed by the script).
+\textbf{Robustness.}
 \begin{itemize}
-\item \emph{Random start}: with 20 other seeds (50 initialisations each), $k=5$ gives exactly the same groups 11 times, and
-  almost the same ones otherwise (adjusted Rand index $\geq 0.97$, 1 = identical). $k=3$ gives the same groups 20 times out of
-  20: it is more stable, but it hides group 3, the main finding of the map.
-\item \emph{Year}: 2021 values are affected by COVID-19 mortality (life expectancy). The same method on 2019 gives a close
-  result (adjusted Rand index 0.88): 9 of the 160 countries are in another group. Six of them (Argentina, Indonesia, Lebanon,
-  Myanmar, Sri Lanka, Turkey) were in group 3 in 2019, so the border of this group is the least certain one.
+\item \emph{Random start.} With 20 other seeds, $k = 5$ gives the same groups 11 times and almost the same ones otherwise
+  (adjusted Rand index at least 0.97, where 1 means identical). $k = 3$ is more stable (20 out of 20) but less detailed.
+\item \emph{Year.} COVID-19 changed mortality in 2021. With the data of 2019, 9 of the 160 countries change group (adjusted Rand
+  index 0.88). Six of them were in group 3 in 2019 (Argentina, Indonesia, Lebanon, Myanmar, Sri Lanka, Turkey), so the limit of
+  this group is the least certain.
 \end{itemize}
+
+\textbf{Limits.} A silhouette around 0.3 means that the groups overlap: k-means cuts a continuous transition into five parts. The
+map also gives more visual weight to large countries, whatever their population.
 \end{document}

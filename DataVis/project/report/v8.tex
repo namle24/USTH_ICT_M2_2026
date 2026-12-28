@@ -4,75 +4,52 @@
 \vizhead{V8}{Concept lattice of countries by the age of mothers at birth}{Advanced -- clustering with Galactic (concept lattice)}
 
 \pagetitle{Information page}
-\begin{center}\includegraphics[height=0.44\textheight]{../figures/g2_mothers_lattice.png}\end{center}
+\begin{center}\includegraphics[height=0.56\textheight]{../figures/g2_mothers_lattice.png}\end{center}
 
-\textbf{Data shown.} The same 92 countries as V7 (10 million inhabitants or more, 2021), described this time only by
-\emph{when} women have their children: the share of births to mothers under 20, the share of births to mothers aged
-35 or more, and the mean age of mothers at birth (all computed from births by 5-year age group of the mother). Galactic
-builds groups described by intervals of these three variables, choosing the splits that best separate continents. The
-diagram shows 13 of the 635 concepts of the lattice, read as in V7: size, continent bar, new intervals, most
-populous members.
+\textbf{Question.} Which countries have their children at the same ages?
 
-\textbf{What the visualization shows.}
+\textbf{Data.} The 92 countries of V7 in 2021, described by the share of births to mothers under 20, the share of births to mothers aged
+35 or more, and the mean age of mothers. The boxes are read as in V7. The diagram keeps 13 of the 635 concepts.
+
+\textbf{Results.}
 \begin{itemize}
-\item \textbf{Early births join Africa and Latin America.} The concept ``births to mothers under 20
-  $\geq 10.9\,\%$'' (44 countries) contains 26 African countries, 13 of Latin America and the Caribbean (Brazil, Mexico,
-  Colombia, Peru, Venezuela, Cuba, Haiti\dots) and only 5 Asian ones (Bangladesh, Nepal, Iraq, Syria, Afghanistan). Teenage motherhood is shared across
-  the Atlantic, while fertility (V7) separates the two regions.
-\item \textbf{Births at every age.} Below it, 29 countries combine many young \emph{and} many older mothers
-  ($\geq 12.3\,\%$ under 20 and $\geq 12.8\,\%$ at 35+): 24 African countries plus Brazil, Colombia, Peru, Bolivia and
-  Ecuador. The purely African core (15 countries, mean age $\leq 27.4$ and $\geq 17.5\,\%$ of births to teenagers) sits at the
-  bottom.
-\item \textbf{Late births join Europe and the Maghreb.} The concept of late motherhood (25 countries: mean age $\geq
-  29.7$, $\geq 19.1\,\%$ of births at 35+, $\leq 7.2\,\%$ under 20) holds 13 European countries, the United States,
-  Canada, Australia, Japan, South Korea, Taiwan, \emph{and} Algeria, Morocco, Tunisia, Saudi Arabia, Iran and
-  Malaysia. The last six belong to group 3 of the k-means of V4, seen here from another angle: Algerian mothers are on average older than
-  French ones (31.6 vs 30.9 years; 31\,\% of births at 35+ vs 23\,\%) although fertility is higher (2.9 vs 1.8).
-\item \textbf{A limit made visible}: late births do not always mean postponed births. In Rwanda and Burundi 22--23\,\% of
-  births are at 35+, as in France, but with 3.9 and 5.2 children per woman many of them are likely to be the later-born
-  children of large families. Rwanda is kept out
-  of the concept only by its mean age (29.5, just under the 29.7 of the rule), Burundi also by its births under 20 (8.5\,\%).
-\item India and Pakistan stay in the middle concept (41 countries, mean age $\leq 29.5$, $\leq 19.5\,\%$ of births at 35+;
-  both 27.5 years): most births are between 20 and 34, few before or after.
+\item \textbf{Early births join Africa and Latin America.} The group with at least 10.9\,\% of births under 20 (44 countries) has 26
+  countries of Africa, 13 of Latin America and the Caribbean, and only 5 of Asia.
+\item \textbf{Early and late births can go together.} Inside it, 29 countries also have at least 12.8\,\% of births at 35 or more: 24 in
+  Africa, with Brazil, Colombia, Peru, Bolivia and Ecuador.
+\item \textbf{Late births join Europe and the Maghreb.} The group of late births (25 countries, mean age $\geq 29.7$) has 13
+  European countries, Japan, the United States\dots{} and also Algeria, Morocco, Tunisia, Saudi Arabia, Iran and Malaysia.
+\item \textbf{Late births do not mean few children.} Algerian mothers are older than French ones (31.6 against 30.9 years), with more
+  children (2.9 against 1.8).
 \end{itemize}
-\textbf{Message.} The timing of births draws a different map from age structure: South America goes with Africa,
-the Maghreb and Iran with Europe.
+\textbf{Conclusion.} The timing of births gives another map than the age structure of V7: South America is close to Africa, and the
+Maghreb and Iran are close to Europe.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} \code{data/processed/demography.csv}, year 2021, the 92 countries of V7 (births file of the course dataset). Variables:
-\code{share\_births\_under20} $= 100\,(B_{10\text{--}14} + B_{15\text{--}19}) / \sum_g B_g$,
-\code{share\_births\_35plus} $= 100\,(B_{35\text{--}39} + \dots + B_{50\text{--}54}) / \sum_g B_g$ and
-\code{mean\_age\_mother} (births-weighted mean of the group mid-points, see V2); class: \code{continent}. Input file:
-\code{galactic/g2\_mothers\_items.csv}.
+\textbf{Source.} \code{data/processed/demography.csv}, year 2021, the 92 countries of V7. The variables are calculated from the births
+by age of the mother: shares of the births under 20 and at 35 or more, and mean age (formula in V2).
 
-\textbf{Processing with Galactic} (\code{src/galactic\_lattice.py}, identical settings to V7, only the variables change).
-\begin{enumerate}
-\item \code{ItemUniverse} from the CSV; three \code{Number} characteristics and their \code{NumericalDescription}
-  (intervals); the continent as a \code{String} characteristic used only by the entropy measure.
-\item \code{CompositeStrategy} of three \code{QuantileStrategy(cutoff="*", quantile="*")};
-  \code{SelectiveStrategy} with
-  \code{measure=Entropy(category=continent)} and \code{ratio=1}; \code{RecursiveStrategy(support=12)}.
-\item \code{ExtensibleLattice}: 13 concepts from the strategy, 635 concepts once closed under intersection
-  (22 minutes).
-\item Exports \code{g2\_mothers\_concepts.csv}, \code{g2\_mothers\_cover.csv}
-  and the list of the drawn concepts \code{g2\_mothers\_drawn.csv}.
-\end{enumerate}
+\textbf{Processing with Galactic} (\code{src/galactic\_lattice.py}). Same method and parameters as V7: intervals on the three
+variables, quantile cuts chosen by the entropy of the continent, support of 12 countries. The strategy gives 13 concepts, and the
+lattice has 635 concepts once the intersections are added (22 minutes).
 
-\textbf{Drawing} (\code{src/draw\_lattice.py}, as in V7): top + meet-irreducible concepts (the groups produced by the
-splits; the others are their intersections), concepts that differ from their parent by fewer than 8 countries merged (5 in V7; this
-lattice is larger),
-order = transitive reduction of extent inclusion, layout by Graphviz, drawing by matplotlib.
+\textbf{Simplification and drawing} (\code{src/draw\_lattice.py}). As in V7, but a concept is merged with its parent when they
+differ by fewer than 8 countries instead of 5, because this lattice is larger.
 
-\textbf{Why Galactic here, and what it adds to V4.} k-means gives a partition and centroids; the reader must guess
-what defines a group. A concept lattice gives \emph{overlapping} groups, each with an explicit rule (the intent),
-organised from general to specific. The overlap matters: a country can belong to ``many teenage mothers'' and to
-``many mothers over 35'' at the same time, which is exactly the ``births at every age'' concept above.
+\textbf{What Galactic adds to V4.}
+\begin{itemize}
+\item \emph{Rules}: each group is defined by its intervals, while the k-means groups must be interpreted afterwards.
+\item \emph{Overlaps}: a country can be in several groups. Brazil has many young mothers and many mothers over 35, which a partition
+  cannot show.
+\end{itemize}
 
-\textbf{Design choices.} Same box design and colours as V7 so the two lattices can be compared side by side; only the
-intervals introduced by each concept are printed.
+\textbf{Design choices.} Same boxes and colours as V7, so the two lattices can be compared.
 
-\textbf{Limits.} The descriptions are intervals on each variable separately (convex hulls), so a group is a box in
-the 3-variable space; diagonal patterns cannot be captured. The entropy criterion favours splits that isolate one
-continent, which is a choice of point of view: with the k-means groups of V4 as the class, the cuts would differ.
+\textbf{Limits.}
+\begin{itemize}
+\item A group is defined by one interval per variable, so relations between two variables are not captured.
+\item The cuts are chosen to separate the continents. With another class, for example the groups of V4, they would be different.
+\item The intervals are strict: Rwanda is outside the group of late births only because its mean age is 29.5 instead of 29.7.
+\end{itemize}
 \end{document}

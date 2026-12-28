@@ -1,8 +1,4 @@
-"""V5 (Adv, network graph): countries linked by a land border, coloured by their k-means group (V4).
-
-Nodes: 160 countries (1M+ inhabitants) placed at their centroid, size = population.
-Edges: land borders (GeoDataSource list), width/colour = gap in median age between the two neighbours.
-Reads tableau/v4_kmeans_2021.csv, so run v4_kmeans.py first."""
+"""V5 (Adv, network graph): land borders between the countries of V4 (run v4_kmeans.py first)."""
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
@@ -11,7 +7,7 @@ from matplotlib.collections import LineCollection
 
 from common import INK, INK2, ROOT, TAB, header, load, save, source, style, world_map
 
-RAMP = ["#b6d5f8", "#6aabf1", "#257de0", "#1757ac", "#0e3d7e"]  # same groups and colours as V4
+RAMP = ["#b6d5f8", "#6aabf1", "#257de0", "#1757ac", "#0e3d7e"]
 GAP_RAMP = plt.matplotlib.colors.LinearSegmentedColormap.from_list("gap", ["#d9d9d9", "#f4a582", "#b2182b"])
 
 d = load(min_pop=1e6, year=2021).merge(pd.read_csv(TAB / "v4_kmeans_2021.csv")[["code", "cluster"]], on="code")
@@ -25,12 +21,12 @@ for iso, r in d.iterrows():
 for a, c in zip(b.iso2_a, b.iso2_b):
     if a in G and c in G:
         G.add_edge(a, c, gap=round(abs(d.median_age[a] - d.median_age[c]), 2))
-nx.write_gexf(G, TAB / "v5_borders_network.gexf")  # for Gephi
+nx.write_gexf(G, TAB / "v5_borders_network.gexf")
 edges = pd.DataFrame([(G.nodes[a]["country"], G.nodes[c]["country"], e["gap"]) for a, c, e in G.edges(data=True)],
                      columns=["country_a", "country_b", "median_age_gap"]).sort_values("median_age_gap", ascending=False)
 edges.to_csv(TAB / "v5_border_gaps.csv", index=False)
 
-# how much more often than chance do neighbours share a group? (500 random relabellings)
+# share of borders inside a group, compared with 500 random permutations of the groups
 same = np.mean([G.nodes[a]["cluster"] == G.nodes[c]["cluster"] for a, c in G.edges()])
 rng = np.random.default_rng(0)
 nodes = list(G.nodes)
@@ -45,7 +41,7 @@ fig, ax = plt.subplots(figsize=(10, 5.6))
 world_map(ax, {}, {}, edge="#f4f4f4", missing="#f4f4f4")
 pos = {n: (G.nodes[n]["lon"], G.nodes[n]["lat"]) for n in G}
 gaps = np.array([G.edges[e]["gap"] for e in G.edges()])
-order = np.argsort(gaps)  # draw the large gaps last, on top
+order = np.argsort(gaps)  # large gaps on top
 segs = [[pos[a], pos[c]] for a, c in G.edges()]
 lc = LineCollection([segs[i] for i in order], colors=GAP_RAMP(gaps[order] / gaps.max()),
                     linewidths=0.6 + 2.6 * gaps[order] / gaps.max(), zorder=2)
@@ -54,7 +50,7 @@ for k in range(1, 6):
     ns = [n for n in G if G.nodes[n]["cluster"] == k]
     ax.scatter([pos[n][0] for n in ns], [pos[n][1] for n in ns], s=[np.sqrt(G.nodes[n]["population"]) / 90 + 6 for n in ns],
                color=RAMP[k - 1], edgecolor="white", linewidth=0.7, zorder=3, label=f"group {k}")
-# a few of the largest gaps, one per region (China's other gaps are drawn but not labelled)
+# one label per region
 LABELLED = {("Afghanistan", "China"): (25, 48), ("Morocco", "Spain"): (-60, -22), ("Laos", "Thailand"): (45, -22),
             ("Iraq", "Kuwait"): (-15, -38), ("Greece", "Turkey"): (-95, 62)}
 for (ca, cb_), off in LABELLED.items():

@@ -1,9 +1,4 @@
-"""V4 (Bases, classical clustering + Tableau): k-means on the 2021 demographic profile, shown on a world map.
-
-Same 12 standardised variables as V3. k = 5: the silhouette is highest for k = 2 (a trivial split
-young / old), and has a second, local maximum at k = 5 (see the side panel).
-Clusters are renumbered by increasing median age, so the colour (one hue, light -> dark) reads as
-an order: stage 1 = youngest populations."""
+"""V4 (Bases, classical clustering + Tableau): k-means on the 12 variables of V3, shown on a map."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -15,12 +10,13 @@ from common import INK, INK2, PROFILE, TAB, header, load, save, source, style, w
 from tableau_twb import Sheet, Source, write_twbx
 
 K = 5
-RAMP = ["#b6d5f8", "#6aabf1", "#257de0", "#1757ac", "#0e3d7e"]  # sequential blue, light = young
+RAMP = ["#b6d5f8", "#6aabf1", "#257de0", "#1757ac", "#0e3d7e"]
 
 d = load(min_pop=1e6, year=2021).dropna(subset=PROFILE).reset_index(drop=True)
 X = StandardScaler().fit_transform(d[PROFILE])
 scores = {k: silhouette_score(X, KMeans(k, n_init=50, random_state=0).fit_predict(X)) for k in range(2, 9)}
 km = KMeans(K, n_init=50, random_state=0).fit(X)
+# number the groups by median age
 order = d.groupby(km.labels_)["median_age"].mean().sort_values().index
 rank = {old: new + 1 for new, old in enumerate(order)}
 d["cluster"] = [rank[x] for x in km.labels_]
@@ -73,7 +69,7 @@ world_map(ax, dict(zip(d.code, d.cluster)), dict(zip(range(1, K + 1), RAMP)))
 header(ax, "Five demographic groups; North Africa and the Middle East form one of their own",
        "k-means (k = 5) on 12 standardised variables, 160 countries with 1M+ inhabitants, 2021; "
        "groups numbered by median age (grey: not clustered)")
-# legend = the profile of each group
+# legend with the profile of each group
 for i, (c, r) in enumerate(prof.iterrows()):
     y = 0.19 - i * 0.042
     fig.patches.append(plt.Rectangle((0.02, y), 0.018, 0.028, color=RAMP[c - 1], transform=fig.transFigure))
@@ -93,7 +89,7 @@ save(fig, "v4_kmeans_2021")
 print({k: round(v, 3) for k, v in scores.items()})
 print(prof.to_string())
 
-# robustness: other random seeds, and the same method on 2019 (before COVID-19)
+# robustness: other seeds, then the data of 2019
 for k in (3, K):
     ref = KMeans(k, n_init=50, random_state=0).fit_predict(X)
     ari = [adjusted_rand_score(ref, KMeans(k, n_init=50, random_state=s).fit_predict(X)) for s in range(1, 21)]

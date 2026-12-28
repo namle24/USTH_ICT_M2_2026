@@ -13,7 +13,7 @@ TAB = ROOT / "tableau"
 FIG.mkdir(exist_ok=True)
 TAB.mkdir(exist_ok=True)
 
-# fixed order, one colour per continent (validated for colour-vision deficiency, light background)
+# one colour per continent, the same in all figures
 CONTINENTS = ["Africa", "Asia", "Europe", "North America", "Oceania", "South America"]
 CONT_COLOR = dict(zip(CONTINENTS, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]))
 INK, INK2, GRID = "#222222", "#666666", "#e6e6e6"
@@ -21,7 +21,7 @@ INK, INK2, GRID = "#222222", "#666666", "#e6e6e6"
 POP_AGES = ["0_4", "5_14", "15_24", "25_64", "65plus"]
 BIRTH_AGES = ["10_14", "15_19", "20_24", "25_29", "30_34", "35_39", "40_44", "45_49", "50_54"]
 
-# demographic profile of a country in one year, used by PCA, k-means and Galactic
+# the 12 variables of V3 and V4
 PROFILE = ([f"share_pop_{a}" for a in POP_AGES]
            + ["share_births_under20", "share_births_20_34", "share_births_35plus", "mean_age_mother",
               "fertility_rate", "life_expectancy", "median_age"])
@@ -62,7 +62,6 @@ def save(fig, name):
 
 
 def header(ax, title, subtitle):
-    """Title (the finding) and subtitle (what is plotted), left-aligned above the plot area."""
     ax.text(0, 1.11, title, transform=ax.transAxes, color=INK, fontsize=11, fontweight="bold", va="bottom")
     ax.text(0, 1.03, subtitle, transform=ax.transAxes, color=INK2, fontsize=8.5, va="bottom")
 
@@ -73,7 +72,7 @@ def source(fig, extra="", y=-0.03):
 
 
 def world_map(ax, values, colors, edge="white", missing="#ececec"):
-    """Draw the Natural Earth 1:110m countries; `values` maps ISO-3 code -> key of `colors`."""
+    """World map; `values` maps an ISO-3 code to a key of `colors`."""
     import json
     from matplotlib.patches import Polygon
     geo = json.load(open(ROOT / "data/geo/ne_110m_admin_0_countries.geojson", encoding="utf-8"))

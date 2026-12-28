@@ -1,7 +1,4 @@
-"""V2 (Bases, Tableau): the U-turn of the mother's age at birth while fertility falls, 1950-2021.
-
-Connected scatter: x = fertility rate (children per woman), y = mean age of the mother at birth
-(computed from births by 5-year age group of the mother, mid-points 12.5 ... 52.5)."""
+"""V2 (Bases, Tableau): mean age of mothers against fertility rate, six countries, 1950-2021."""
 import matplotlib.pyplot as plt
 
 from common import INK, INK2, TAB, header, load, save, source, style
@@ -46,7 +43,7 @@ for c, col in zip(COUNTRIES, COLORS):
 ax.set_ylim(24.2, 34.2)
 ax.axvspan(1.75, 2.15, color="#eeeeee", zorder=0)
 ax.text(1.95, 34.1, "lowest mother age\nreached here (1.8-2.1)", ha="center", va="top", fontsize=7.5, color=INK2)
-ax.invert_xaxis()  # time runs left to right for most countries: fertility falls
+ax.invert_xaxis()
 ax.set_xlabel("fertility rate (children per woman)  -  axis reversed")
 ax.set_ylabel("mean age of the mother at birth (years)")
 ax.plot([], [], "o", color=INK2, label="1950"); ax.plot([], [], "s", color=INK2, label="2021")

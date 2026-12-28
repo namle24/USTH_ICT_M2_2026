@@ -7,10 +7,8 @@ The goal is to produce eight visualizations of the *Population and Demography* d
 (countries, 1950–2021, age groups, births by age of the mother). Each visualization is delivered as a
 **2-page PDF** in `report/`:
 
-- an **information page**: the figure, a precise description of the data shown, and the information
-  that can be read from it;
-- a **technical page**: the processing done to get the figure (selection, computations, algorithm,
-  parameters, tools, design choices, limits).
+- an **information page**: question, figure, data, results, conclusion;
+- a **technical page**: source, processing, tools, design choices, limits.
 
 ## The eight visualizations
 
@@ -158,9 +156,8 @@ latexmk -c                       # remove the LaTeX build files
 
 On Windows, set `PYTHONIOENCODING=utf-8` if the console fails on characters such as `≥`.
 
-Each script prints the numbers quoted in the PDFs: the shares of V1, the explained variance of V3, the
-silhouette scores of V4 and V6, the network statistics of V5. The computations are deterministic: the
-random seeds are fixed, so the figures are rebuilt identically.
+Each script prints the main numbers quoted in the PDFs. The random seeds are fixed, so the figures are rebuilt
+identically.
 
 ### Galactic parameters (V7, V8)
 
@@ -171,10 +168,7 @@ random seeds are fixed, so the figures are rebuilt identically.
 - it splits the countries with quantile cuts, keeping the cut that lowers the entropy of `CLASS` most;
 - it repeats the splitting inside each group that has at least `SUPPORT` countries.
 
-The `--hasse` option also exports Galactic's own Hasse diagram (`.dot`). This export is slow on
-lattices of more than 100 concepts and is not needed for the figures. `draw_lattice.py` keeps the
-meet-irreducible concepts (the groups produced by the splits) and draws them. The technical pages of
-V7 and V8 explain this simplification.
+`draw_lattice.py` then draws a simplified lattice, as explained in the technical pages of V7 and V8.
 
 ## Tableau
 
@@ -195,9 +189,7 @@ captures must be taken again by hand.
 
 ## Reading the figures
 
-All figures use the same validated colour-blind-safe palette:
+Colours have the same meaning in all the figures:
 
 - **Continents** always have the same colour in V1, V3, V7 and V8.
 - **Ordered groups** (the V4 groups, from youngest to oldest) use a single-hue blue ramp.
-
-Every figure has a title that states its message, a subtitle that describes the data, and a source line.

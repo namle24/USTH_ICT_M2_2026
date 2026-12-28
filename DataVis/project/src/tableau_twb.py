@@ -1,8 +1,6 @@
-"""Write packaged Tableau workbooks (.twbx): a .twb (XML) and its data as a Tableau extract (.hyper).
+"""Write packaged Tableau workbooks (.twbx): the XML workbook and its data as an extract (.hyper).
 
-Tableau Public only opens workbooks whose data is an extract, so each CSV is copied into one. The XML
-holds the parts Tableau needs: the connection, the columns, one "column instance" per field used on a shelf (field + aggregation), the worksheets
-(shelves, marks, encodings, axes) and a dashboard of fixed size.
+Tableau Public only opens workbooks whose data is an extract.
 """
 from xml.sax.saxutils import escape, quoteattr
 

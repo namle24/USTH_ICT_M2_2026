@@ -6,79 +6,55 @@
 \pagetitle{Information page}
 \begin{center}\includegraphics[width=0.93\linewidth]{../figures/tableau_v2.png}\end{center}
 
-\textbf{Data shown.} Six countries chosen to cover the range of situations (South Korea, France, United States, China,
-Vietnam, Nigeria), one point per country and per year from 1950 to 2021, joined in time order.
-$x$ = total fertility rate (children per woman), axis reversed so that time runs mostly from left to right;
-$y$ = mean age of the mother at birth, \emph{computed} from the dataset's births by age of the mother (nine 5-year
-groups 10--14 \dots{} 50--54): $\bar a = \sum_g B_g\, m_g / \sum_g B_g$, with $B_g$ the births to mothers of group $g$
-and $m_g$ its mid-point (12.5, 17.5, \dots, 52.5). The labels mark 1950 and 2021.
+\textbf{Question.} How does the age of mothers change when fertility falls?
 
-\textbf{What the visualization shows.}
+\textbf{Data.} Six countries at different stages, one point per year from 1950 to 2021, joined in time order. $x$: fertility rate
+(children per woman), reversed so that time runs mostly from left to right. $y$: mean age of the mother at birth. Both are
+calculated from the births by age of the mother.
+
+\textbf{Results.}
 \begin{itemize}
-\item \textbf{Mothers first got younger, then older.} In all five countries whose fertility fell below 2.2, the
-  mean age of mothers first \emph{decreased} and then increased. South Korea: 29.3 years in 1950, 25.8 in 1984,
-  32.7 in 2021, the oldest of the six.
-\item \textbf{The turn happens at about two children per woman.} The lowest mean age is reached at a fertility rate of
-  1.78 (United States 1975), 1.94 (China 1991), 1.95 (France 1975), 1.96 (South Korea 1984) and 2.11 (Vietnam 1999): the
-  interval between the two grey lines. The turn came 16 years later in China and 24 years later in Vietnam than in France and the United States, but
-  at almost the same fertility level.
-\item \textbf{Why a U.} With six children per woman, many births are fourth or fifth children born to mothers
-  in their late thirties, which keeps the mean age high. When families get smaller, these late births disappear first
-  and the mean age falls. Once most women have one or two children, the only remaining lever is \emph{when} they have
-  them: first births are postponed, and the mean age rises.
-\item \textbf{Vietnam is still near the bottom of the U} (27.7 years in 2021, 1.9 children), almost two years younger than
-  China (29.5 years), whose fertility has fallen much further (1.2 children).
-\item \textbf{Nigeria has not entered the U}: fertility fell from 6.5 to 5.3, and the mean age of mothers stayed
-  around 27--28 years.
+\item \textbf{Mothers first got younger, then older}, in the five countries whose fertility fell below 2.2. In South Korea
+  the mean age was 29.3 years in 1950, 25.8 in 1984 and 32.7 in 2021.
+\item \textbf{The turn comes at about two children per woman}, between the two grey lines: 1.78 in the United States (1975),
+  1.94 in China (1991), 1.95 in France (1975), 1.96 in South Korea (1984) and 2.11 in Vietnam (1999). The dates differ by
+  24 years, the fertility level hardly at all.
+\item \textbf{Vietnam is still near the bottom of the U}: 27.7 years in 2021, against 29.5 in China.
+\item \textbf{Nigeria has not entered it}: fertility fell from 6.5 to 5.3 and the mean age stayed around 27--28 years.
 \end{itemize}
-\textbf{Message.} The age of mothers is not a simple ``modernisation'' trend: it is a U-shaped function of fertility,
-and its turning point is remarkably stable across very different countries.
+\textbf{Interpretation.} In large families, many children are born to mothers in their late thirties. When families get
+smaller, these births disappear first and the mean age falls. Later, women postpone their first child and it rises.
+
+\textbf{Conclusion.} The age of mothers follows a U as fertility falls, with a similar turning point in very different countries.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.} Course dataset: \code{population-and-demography\_births.csv} (births by 5-year age group of the
-mother, 10--14 to 50--54) and \code{population-and-demography\_population\_female.csv} (women by age group), joined by
-country and year in \code{src/prepare\_data.py}.
+\textbf{Source.} Births by age group of the mother (\code{births.csv}) and women by age group (\code{population\_female.csv}),
+from the course dataset.
 
-\textbf{Calculated data} (in \code{prepare\_data.py}).
+\textbf{Calculated data} (\code{src/prepare\_data.py}).
 \begin{itemize}
-\item \code{births\_total} = sum of the nine groups;
-\item \code{mean\_age\_mother} = mean of the group mid-points weighted by the births (formula on page 1). Using
-  mid-points assumes births are evenly spread inside each 5-year group; the error on the mean is well under a year;
-\item \code{fertility\_rate}: the dataset has no fertility rate, so it is computed as the sum, over the age groups of
-  the mothers, of $n_g B_g / W_g$ ($B_g$ births, $W_g$ women of the group, $n_g$ its width in years). Groups: 15--19,
-  20--24, 25--29, 30--39, 40--49; the women of 30--39 and 40--49 are only given by 10-year groups, so the births are
-  grouped in the same way. The few births before 15 and after 50 are added to the first and last groups;
-\item \code{share\_births\_under20}, \code{share\_births\_35plus} (used in V7--V8).
+\item \emph{Mean age of the mother}: $\bar a = \sum_g B_g\, m_g / \sum_g B_g$, where $B_g$ is the number of births to mothers of the
+  5-year group $g$ and $m_g$ the middle of the group (12.5, 17.5, \dots, 52.5).
+\item \emph{Fertility rate}: $\sum_g n_g B_g / W_g$, where $W_g$ is the number of women of the group and $n_g$ its width in years. The
+  file gives women aged 30--39 and 40--49 only by 10-year groups, so the births are grouped in the same way.
 \end{itemize}
 
-\textbf{Processing} (\code{src/v2\_mother\_age.py}). Filter the six countries; write
-\code{tableau/v2\_mother\_age.csv} (6 $\times$ 72 = 432 rows: country, year, fertility\_rate, mean\_age\_mother,
-share\_births\_under20, share\_births\_35plus). The year of the minimum of the mean age and the fertility at that year
-are computed in the same script and printed (they are the numbers quoted on page 1).
+\textbf{Processing} (\code{src/v2\_mother\_age.py}). Select the six countries, export 432 rows (6 $\times$ 72 years), and find for
+each country the year of the lowest mean age and its fertility rate.
 
-\textbf{Tableau.} Packaged workbook \code{tableau/v2\_mother\_age.twbx}: it contains the data as a Tableau extract, so it opens
-alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_twb.py}. 
-\begin{itemize}
-\item Columns \code{AVG(fertility\_rate)}, Rows \code{AVG(mean\_age\_mother)}, Marks \emph{Line}, Color
-  \code{country}; \code{year} on \emph{Path}, so that the line follows time and not the $x$ value.
-\item The $x$ axis is reversed (Edit axis $\rightarrow$ Reversed); two constant reference lines at 1.75 and 2.15 on $x$.
-\item Label: calculated field \code{end label}, empty except in 1950 (the year) and 2021 (country and year).
-\end{itemize}
-The figure on page 1 is a capture of this dashboard.
+\textbf{Tableau} (\code{tableau/v2\_mother\_age.twbx}). Columns: \code{AVG(fertility\_rate)}, reversed axis; Rows:
+\code{AVG(mean\_age\_mother)}; Marks: \emph{Line}; Color: \code{country}; Path: \code{year}, so that the line follows time and not
+$x$. Two reference lines at 1.75 and 2.15. A calculated field labels 1950 and 2021 only.
 
 \textbf{Design choices.}
 \begin{itemize}
-\item A connected scatter plot shows the \emph{relation} between two variables and its evolution in one view; two
-  separate time series would hide that the turn happens at the same fertility level.
-\item Six countries only: with more lines the plot becomes unreadable (``spaghetti''). The countries were chosen to
-  span early decliners (France, United States), fast decliners (South Korea, China), a country in the middle of the
-  transition (Vietnam) and one before it (Nigeria). V6 extends the analysis to all 160 countries.
-\item Colours: the same validated 6-colour categorical palette as V1, assigned in a fixed order; every line is also
-  labelled by name.
+\item A connected scatter plot shows both variables and time in one view. Two separate time series would hide that the turn
+  happens at the same fertility level.
+\item Six countries only, to keep the lines readable: early decline (France, United States), fast decline (South Korea, China),
+  recent decline (Vietnam) and high fertility (Nigeria). V6 covers 160 countries.
 \end{itemize}
 
-\textbf{Limits.} The curves are not smoothed. The horizontal zigzag of China around 1959--1963 is real: fertility
-fell to 3.9 in 1961 during the famine and rebounded to 7.5 in 1963. Values for the 1950s are reconstructions, not
-registered births. The 10-year groups make the fertility rate slightly approximate.
+\textbf{Limits.} Values for the 1950s are reconstructions. The 10-year groups make the fertility rate approximate. The jump of China
+around 1961 is real: fertility fell to 3.9 during the famine and rose to 7.5 in 1963.
 \end{document}

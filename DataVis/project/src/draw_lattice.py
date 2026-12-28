@@ -1,15 +1,8 @@
-"""Draw a Galactic concept lattice (V7, V8) as a readable Hasse diagram.
+"""Draw a simplified Hasse diagram of a lattice computed by galactic_lattice.py (V7 and V8).
 
-Reads galactic/NAME_concepts.csv (and NAME_cover.csv if present) written by galactic_lattice.py.
-A lattice of 100+ concepts cannot be read, so it is simplified first:
-  - keep the top and the meet-irreducible concepts (exactly one upper cover): the groups produced by
-    the splits; the other concepts are only their intersections;
-  - merge a concept into its parent when it has fewer than MIN_GAP countries less (default 5).
-Graphviz computes the layout (boxes and edges) only (dot -Tplain); the drawing is done with matplotlib. Every box shows
-the number of countries, a stacked bar of their continents (length = share of all countries), the
-intervals introduced by the concept and its most populous members.
-Writes figures/NAME_lattice.png and galactic/NAME_drawn.csv (the concepts kept).
 Usage: python src/draw_lattice.py NAME "title" "subtitle" [MIN_GAP]
+Keeps the top and the concepts with one upper neighbour, and merges a concept with its parent when
+they differ by fewer than MIN_GAP countries. Writes figures/NAME_lattice.png and galactic/NAME_drawn.csv.
 """
 import shutil
 import subprocess
@@ -23,7 +16,7 @@ from matplotlib.path import Path as Curve
 
 from common import CONT_COLOR, CONTINENTS, INK, INK2, ROOT, save, style
 
-# graphviz from the conda environment when it is not on the PATH
+# graphviz of the conda environment if it is not on the PATH
 DOT = shutil.which("dot") or str(Path(sys.prefix) / "Library/bin/dot.exe")
 
 MIN_GAP = 5
@@ -51,17 +44,9 @@ def main(name, title, subtitle, min_gap=MIN_GAP):
     d = pd.read_csv(ROOT / "data/processed/demography.csv", keep_default_na=False, na_values=[""])
     pop = d[d.year == 2021].set_index("country")["population"].to_dict()
     con = con[con["size"] > 0]  # drop the empty bottom concept
-    if (G / f"{name}_cover.csv").exists():
-        cov = pd.read_csv(G / f"{name}_cover.csv")
-    else:  # same relation, recomputed from the extents (the order of a concept lattice is extent inclusion)
-        ext = {r.concept: frozenset(r.countries.split("; ")) for r in con.itertuples()}
-        lt = {(a, b) for a in ext for b in ext if ext[a] < ext[b]}
-        cov = pd.DataFrame([(a, b) for a, b in lt if not any((a, c) in lt and (c, b) in lt for c in ext)],
-                           columns=["lower", "upper"])
+    cov = pd.read_csv(G / f"{name}_cover.csv")
     if len(con) > 25:
-        # Too many concepts to read: keep the top and the meet-irreducible concepts (exactly one upper cover).
-        # Every meet-irreducible concept is one of the groups produced by the splitting strategy; the other
-        # concepts are only their intersections. Edges = transitive reduction of extent inclusion.
+        # keep the top and the concepts with exactly one upper neighbour
         n_up = cov.groupby("lower").size()
         top = con.loc[con["size"].idxmax(), "concept"]
         con = con[(con.concept == top) | con.concept.map(n_up).eq(1)].copy()
@@ -72,8 +57,7 @@ def main(name, title, subtitle, min_gap=MIN_GAP):
             return pd.DataFrame([(a, b) for a, b in below
                                  if not any((a, c) in below and (c, b) in below for c in ext)],
                                 columns=["lower", "upper"])
-        # quantile cuts often peel off one or two countries at a time: merge a concept into its parent when
-        # it holds fewer than min_gap countries less (its intervals are then shown on its first kept descendant)
+        # merge a concept with its parent when they are almost the same
         cov = reduce(ext)
         while True:
             small = [(l, u) for l, u in zip(cov.lower, cov.upper) if len(ext[u]) - len(ext[l]) < int(min_gap)]
@@ -82,7 +66,7 @@ def main(name, title, subtitle, min_gap=MIN_GAP):
             ext.pop(small[0][0])
             cov = reduce(ext)
         con = con[con.concept.isin(ext)].copy()
-        # constraints new with respect to the parents in this smaller diagram
+        # intervals that are new compared with the parents
         intents = {r.concept: set(r.intent.split("; ")) for r in con.itertuples()}
         parents = cov.groupby("lower").upper.apply(list).to_dict()
         con["introduced"] = [
@@ -102,12 +86,12 @@ def main(name, title, subtitle, min_gap=MIN_GAP):
             W, H = float(f[2]), float(f[3])
         if f[0] == "node":
             pos[int(f[1][1:])] = (float(f[2]), float(f[3]))
-        if f[0] == "edge":  # Bezier control points: the edges go around the boxes
+        if f[0] == "edge":  # Bezier control points
             xy = list(map(float, f[4:4 + 2 * int(f[3])]))
             curves.append(list(zip(xy[::2], xy[1::2])))
 
     style()
-    S = 0.78  # inches per layout unit: small figure, so the text stays legible once placed in the PDF
+    S = 0.78  # inches per layout unit
     ys = [p[1] for p in pos.values()]
     y0, y1 = min(ys) - 0.65, max(ys) + 0.65
     fig, ax = plt.subplots(figsize=(W * S + 1.6, (y1 - y0) * S + 0.6))
@@ -119,7 +103,7 @@ def main(name, title, subtitle, min_gap=MIN_GAP):
         x, y = pos[r.concept]
         ax.add_patch(FancyBboxPatch((x - bw / 2, y - bh / 2), bw, bh, boxstyle="round,pad=0.02,rounding_size=0.05",
                                     fc="white", ec="#9a9a9a", lw=0.7, zorder=2))
-        # composition by continent: stacked bar whose length is proportional to the size
+        # bar of the continents, length = number of countries
         counts = dict(p.rsplit(" ", 1) for p in r.classes.split("; ")) if isinstance(r.classes, str) else {}
         x0, full = x - bw / 2 + 0.06, (bw - 0.12) * r["size"] / n_items
         for c in CONTINENTS:

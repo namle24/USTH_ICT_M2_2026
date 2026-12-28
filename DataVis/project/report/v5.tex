@@ -6,71 +6,54 @@
 \pagetitle{Information page}
 \begin{center}\includegraphics[width=\linewidth]{../figures/v5_borders_network.png}\end{center}
 
-\textbf{Data shown.} A graph whose \emph{nodes} are the 160 countries of V3--V4 (one million inhabitants or more), placed
-at their geographic centroid, sized by population and coloured by their k-means group of V4 (1 = youngest). Two
-countries are joined by an \emph{edge} when they share a land border (290 edges). The colour and width of an edge give
-the gap between the median ages of the two neighbours in 2021 (grey = similar, dark red = very different). Island
-countries (Japan, Australia, the Philippines\dots) have no edge.
+\textbf{Question.} Do neighbouring countries have similar profiles, and where are the exceptions?
 
-\textbf{What the visualization shows.}
+\textbf{Data.} A graph of the 160 countries of V4 in 2021. Each node is a country (colour: group of V4, size: population). Each of
+the 290 edges is a land border; its colour and width give the difference between the median ages of the two neighbours. Islands
+have no edge.
+
+\textbf{Results.}
 \begin{itemize}
-\item \textbf{Neighbours look alike.} 63\,\% of the borders join two countries of the same group. If the groups were
-  shuffled at random among the countries, only 21\,\% would (mean of 500 random shuffles; 99\,\% of the shuffles
-  stay under 27\,\%). The numeric assortativity of the median age over the network is 0.84 (1 would mean that neighbours
-  always have the same median age).
-\item Large homogeneous regions appear as grey meshes: sub-Saharan Africa (light blue nodes, short grey edges),
-  Western and Central Europe (dark nodes).
-\item \textbf{The demographic frontiers are few and concentrated.} Six of the ten largest gaps are on the borders of China:
-  Afghanistan--China (21 years of difference in median age), Pakistan--China (18), Tajikistan--China (17), Nepal--China,
-  Kyrgyzstan--China, Laos--China. The four others are Iraq--Kuwait (18), Laos--Thailand (15), Morocco--Spain (15, the land borders of
-  Ceuta and Melilla) and Afghanistan--Iran (15). Greece--Turkey (14) comes just after.
-\item Most frontiers separate a country that went through its fertility decline early (China, Thailand, Spain) from a
-  neighbour where it started late or has barely started (Afghanistan, Pakistan, Laos, Morocco). Kuwait is a special
-  case: its median age is raised by immigrant workers of working age, as in Qatar (V3).
+\item \textbf{Neighbours look alike.} 63\,\% of the borders join two countries of the same group, against 21\,\% if the groups were
+  placed at random. The assortativity of the median age is 0.84 (1 is the maximum).
+\item \textbf{Two regions are homogeneous}: sub-Saharan Africa (young) and Western and Central Europe (old).
+\item \textbf{The strongest frontiers are around China.} Six of the ten largest differences are on its borders, first Afghanistan
+  (21 years), Pakistan (18) and Tajikistan (17). The four others are Iraq--Kuwait (18), Laos--Thailand, Morocco--Spain (Ceuta and
+  Melilla) and Afghanistan--Iran (15 each).
 \end{itemize}
-\textbf{Message.} Demographic profiles are spatially continuous; the exceptions are a handful of sharp frontiers,
-most of them on the edges of China.
+\textbf{Interpretation.} Most of these frontiers separate a country where fertility fell early (China, Thailand, Spain) from one where
+it fell late. Kuwait is different: immigrant workers raise its median age, as in Qatar (V3).
+
+\textbf{Conclusion.} Demographic profiles change gradually from one country to the next, except at a few sharp frontiers.
 
 \newpage
 \pagetitle{Technical page}
-\textbf{Source data.}
+\textbf{Source.}
 \begin{itemize}
-\item Nodes: \code{tableau/v4\_kmeans\_2021.csv} (output of V4: group of each country) and the 2021 median age,
-  calculated from the age groups of the course dataset (see V3).
-\item Edges (additional data): list of land borders by GeoDataSource (\code{data/geo/country\_borders.csv}, pairs of ISO-2 codes,
-  public on GitHub), restricted in \code{prepare\_data.py} to pairs of countries present in the dataset
-  (\code{data/processed/borders.csv}, 320 pairs, 290 between the 160 countries kept here).
-\item Positions: country centroids from the Google DSPL country table (\code{data/geo/country\_centroids.csv});
-  South Sudan, missing from that table (it predates 2011), was added by hand (7.3\textdegree N, 30.0\textdegree E).
-  ISO-2 / ISO-3 matching with \code{pycountry}; care was needed for Namibia, whose ISO-2 code ``NA'' is read as a
-  missing value by pandas by default.
+\item \emph{Nodes}: groups of V4 and median age in 2021 (course dataset).
+\item \emph{Edges}: list of land borders of GeoDataSource (additional data).
+\item \emph{Positions}: country centroids of the Google DSPL table. South Sudan is missing from it and was added by hand.
 \end{itemize}
 
-\textbf{Processing} (\code{src/v5\_network.py}, networkx 3).
+\textbf{Processing} (\code{src/v5\_network.py}, networkx).
 \begin{enumerate}
-\item Build an undirected \code{nx.Graph}: 160 nodes with attributes (country, group, median age, population, lon,
-  lat); 290 edges with attribute \code{gap} = $|\text{median age}_a - \text{median age}_b|$.
-\item Statistics: share of edges inside a group; null model = the same graph with the group labels randomly permuted
-  500 times (\code{numpy} generator, seed 0), which keeps the graph and the group sizes; numeric assortativity
-  coefficient of the median age (\code{nx.numeric\_assortativity\_coefficient}). The graph has 19 connected components
-  (the largest one: 122 countries, Afro-Eurasia).
-\item Drawing with matplotlib: background map (Natural Earth, light grey), edges as a \code{LineCollection} sorted by
-  gap so that the large gaps are drawn on top, nodes with \code{scatter}.
-\item Exports: \code{tableau/v5\_borders\_network.gexf} (to open in Gephi) and \code{tableau/v5\_border\_gaps.csv}
-  (all 290 borders sorted by gap).
+\item Match the ISO-2 codes of the borders with the ISO-3 codes of the dataset. The code of Namibia, ``NA'', must not be read as
+  a missing value.
+\item Build an undirected graph: 160 nodes, 290 edges, with the difference of median age as edge attribute. It has 19 connected
+  components; the largest has 122 countries (Africa, Asia and Europe).
+\item Compute the share of borders inside a group. Compare it with 500 random permutations of the groups on the same graph: mean
+  21\,\%, 99th percentile 27\,\%.
+\item Compute the numeric assortativity of the median age, i.e.\ the correlation between the values at the two ends of the edges.
+\item Draw the graph with matplotlib, and export it for Gephi (\code{tableau/v5\_borders\_network.gexf}).
 \end{enumerate}
 
 \textbf{Design choices.}
 \begin{itemize}
-\item Geographic layout rather than a force-directed layout: the question is about geography, and a reader recognises
-  the countries by their position. A force layout of this graph mostly re-draws the map, with distortions.
-\item Two encodings, two questions: node colour = which group (same sequential blues as V4), edge colour = how
-  different the neighbours are (light grey $\rightarrow$ dark red, a separate scale so the two are not confused).
-\item Only five frontiers are labelled, chosen as the largest gap in each region; the other China borders are visible
-  but not labelled to avoid overlapping labels.
+\item Geographic positions rather than a force-directed layout: the question is about geography, and readers find the countries at once.
+\item Two separate colour scales: blue for the groups, grey to red for the differences. The largest differences are drawn on top.
+\item Only five frontiers are labelled, one per region, to avoid overlaps.
 \end{itemize}
 
-\textbf{Limits.} Centroids make the edges of large countries long (Russia's centroid is in Siberia, so its European
-borders cross the map). ``Proximity'' is reduced to land borders: maritime neighbours (Japan--South Korea) are not
-linked; a distance threshold between centroids would add them but also link countries that do not touch.
+\textbf{Limits.} Only land borders count, so Japan and South Korea are not neighbours. All borders have the same weight, whatever
+their length. The centroid of Russia is in Siberia, which makes its European borders look long.
 \end{document}
