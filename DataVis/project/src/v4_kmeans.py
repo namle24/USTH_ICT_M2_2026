@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
-from sklearn.metrics import silhouette_score
+from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.preprocessing import StandardScaler
 
 from common import INK, INK2, PROFILE, TAB, header, load, save, source, style, world_map
@@ -92,3 +92,18 @@ source(fig, "Map: Natural Earth 1:110m.", y=-0.01)
 save(fig, "v4_kmeans_2021")
 print({k: round(v, 3) for k, v in scores.items()})
 print(prof.to_string())
+
+# robustness: other random seeds, and the same method on 2019 (before COVID-19)
+for k in (3, K):
+    ref = KMeans(k, n_init=50, random_state=0).fit_predict(X)
+    ari = [adjusted_rand_score(ref, KMeans(k, n_init=50, random_state=s).fit_predict(X)) for s in range(1, 21)]
+    print(f"k = {k}: same groups for {sum(a > 0.9999 for a in ari)} of 20 other seeds, lowest adjusted Rand index {min(ari):.2f}")
+e = load(min_pop=1e6, year=2019).dropna(subset=PROFILE).reset_index(drop=True)
+lab = KMeans(K, n_init=50, random_state=0).fit_predict(StandardScaler().fit_transform(e[PROFILE]))
+order = e.groupby(lab)["median_age"].mean().sort_values().index
+e["cluster"] = [list(order).index(x) + 1 for x in lab]
+both = d[["country", "cluster"]].merge(e[["country", "cluster"]], on="country", suffixes=("_2021", "_2019"))
+moved = both[both.cluster_2021 != both.cluster_2019]
+print(f"2019 against 2021: adjusted Rand index {adjusted_rand_score(both.cluster_2019, both.cluster_2021):.2f}, "
+      f"{len(moved)} of {len(both)} countries in another group")
+print(moved.to_string(index=False))

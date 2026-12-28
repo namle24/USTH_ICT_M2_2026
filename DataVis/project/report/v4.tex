@@ -72,5 +72,15 @@ alone in Tableau Desktop or Tableau Public. It is written by \code{src/tableau\_
 
 \textbf{Limits.} k-means assumes compact, similarly sized groups and depends on the standardisation; the silhouette
 values (around 0.3) show that the groups overlap: the transition is a continuum cut into five parts, not five
-separate species. 2021 values are affected by COVID-19 mortality (life expectancy).
+separate species.
+
+\textbf{Robustness} (printed by the script).
+\begin{itemize}
+\item \emph{Random start}: with 20 other seeds (50 initialisations each), $k=5$ gives exactly the same groups 11 times, and
+  almost the same ones otherwise (adjusted Rand index $\geq 0.97$, 1 = identical). $k=3$ gives the same groups 20 times out of
+  20: it is more stable, but it hides group 3, the main finding of the map.
+\item \emph{Year}: 2021 values are affected by COVID-19 mortality (life expectancy). The same method on 2019 gives a close
+  result (adjusted Rand index 0.88): 9 of the 160 countries are in another group. Six of them (Argentina, Indonesia, Lebanon,
+  Myanmar, Sri Lanka, Turkey) were in group 3 in 2019, so the border of this group is the least certain one.
+\end{itemize}
 \end{document}
