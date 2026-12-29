@@ -92,7 +92,7 @@ starter code and the dataset. My work is in two repositories of their own, as as
 | Work | Repository | Content |
 |------|------------|---------|
 | **Lab sessions 1–2**: customer churn baseline (`ML_DL/labs/lab_session1.md`) | `customer-churn-mlops` (handed in as a `.zip`) | exploration notebook, logistic-regression pipeline in `src/`, saved model, tests, one-page report |
-| **Project**: MLOps chain for BBC news classification (`ML_DL/project/`) | [namle24/bbc-mlops](https://github.com/namle24/bbc-mlops) (private) | Git + Hydra + DVC + MLflow + Pandera pipeline, 5 models, quality gate, tests, 17-page report |
+| **Project**: MLOps chain for BBC news classification (`ML_DL/project/`) | [namle24/USTH-MLOPS-M2-2026-LE-Hoai-Nam](https://github.com/namle24/USTH-MLOPS-M2-2026-LE-Hoai-Nam) (private) | Git + Hydra + DVC + MLflow + Pandera pipeline, 5 models, quality gate, tests, 11-page report |
 
 ### Main results
 
